@@ -46,6 +46,6 @@ Trình duyệt chạy file trong `dist/`, nên sau khi sửa `src/` cần đóng
 
 
 ## Trình chỉnh sửa màn chơi mới
-- Tab **Màn chơi** hiển thị danh sách gọn. Bấm **Chỉnh sửa** hoặc **Tạo màn mới** để mở cửa sổ modal; các thuộc tính, lưới, địa hình và wave được chỉnh trong cùng cửa sổ có cuộn riêng.
-- Trong lưới modal, chọn **Vẽ đường** để đặt điểm xuất phát/điểm ngoặt/căn cứ; chọn **Tô địa hình** rồi chọn **Nước**, **Rừng**, **Núi** hoặc loại đất khác để tô từng ô. Chọn **Mặc định theo ô/đường đi** để xóa địa hình riêng của ô.
+- Tab **Màn chơi** giữ trình chỉnh sửa trực tiếp trên trang: danh sách màn ở bên trái, thông tin tổng quan và bản xem trước bản đồ ở khu vực chính. Các nút **Thông tin màn**, **Bản đồ & địa hình**, **Đợt quái** và **Công trình chỉ huy** mở từng modal độc lập; không đặt toàn bộ trang chỉnh sửa vào một modal.
+- Trong modal **Bản đồ & địa hình**, chọn **Vẽ đường** để đặt điểm xuất phát/điểm ngoặt/căn cứ; chọn **Tô địa hình** rồi chọn **Nước**, **Rừng**, **Núi** hoặc loại đất khác để tô từng ô. Chọn **Mặc định theo ô/đường đi** để xóa địa hình riêng của ô.
 - Công trình chỉ huy xuất hiện ở cuối đường và có thanh máu. Quái sẽ tấn công công trình khi đến gần; khi công trình bị phá hủy, trận đấu kết thúc. Có thể bật/tắt và cấu hình máu của công trình theo từng màn trong modal.

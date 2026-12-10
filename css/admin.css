@@ -279,3 +279,142 @@ body.admin.level-modal-open { overflow: hidden; }
   .admin .level-modal-footer button { flex: 1 1 auto; }
   .admin .level-modal-footer .level-delete-button { flex: 0 0 auto; }
 }
+
+
+/* Trang chỉnh sửa luôn nằm trên trang; từng nhóm cài đặt mới mở thành modal riêng */
+.admin #levels.ed { display: block; width: 100%; min-width: 0; }
+.admin .level-page { min-width: 0; }
+.admin .level-page-heading {
+  display: flex; justify-content: space-between; align-items: center; gap: 18px;
+  padding: 22px; border: 1px solid var(--border); border-radius: 16px;
+  background: linear-gradient(140deg, #1b354e, #101f32); margin-bottom: 15px;
+}
+.admin .level-page-heading h2 { margin: 6px 0; font-size: clamp(23px, 3vw, 30px); letter-spacing: -.035em; }
+.admin .level-page-heading p { max-width: 850px; margin: 0; color: #adc0d5; font-size: 13px; line-height: 1.6; }
+.admin .level-page-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); align-items: start; gap: 15px; }
+.admin .level-side-panel {
+  min-width: 0; padding: 13px; border: 1px solid var(--border); border-radius: 14px;
+  background: rgba(10, 21, 35, .92); position: sticky; top: 12px;
+}
+.admin .level-side-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.admin .level-side-heading h3 { margin: 0; font-size: 15px; }
+.admin .level-side-heading > span { padding: 4px 8px; border-radius: 7px; background: #21364d; color: #b9cde3; font-size: 11px; }
+.admin .level-search-label { display: flex; flex-direction: column; gap: 6px; color: #b3c6dc; font-size: 11px; margin-bottom: 10px; }
+.admin .level-search-label input { width: 100%; min-width: 0; }
+.admin .level-side-list { display: flex; flex-direction: column; gap: 6px; max-height: min(66vh, 760px); overflow: auto; padding-right: 2px; }
+.admin .level-side-item {
+  width: 100%; min-width: 0; display: flex; align-items: center; gap: 9px; padding: 10px;
+  border: 1px solid transparent; border-radius: 9px; background: #15283c; color: #dce8f7; text-align: left;
+}
+.admin .level-side-item[hidden] { display: none; }
+.admin .level-side-item.is-active { border-color: #d4b15c; background: #3a3529; }
+.admin .level-side-icon {
+  display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px;
+  border-radius: 9px; background: #0e1e30; font-size: 17px;
+}
+.admin .level-side-label { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.admin .level-side-label b { overflow-wrap: anywhere; font-size: 12px; }
+.admin .level-side-label small { color: #90a7c0; font-size: 10px; }
+.admin .level-draft-tag { margin-left: auto; color: #f3d286; font-size: 9px; }
+.admin .level-workspace {
+  min-width: 0; padding: 17px; border: 1px solid var(--border); border-radius: 15px;
+  background: rgba(12, 24, 39, .9);
+}
+.admin .level-workspace-heading {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
+  padding-bottom: 15px; border-bottom: 1px solid var(--border);
+}
+.admin .level-workspace-heading h2 { margin: 5px 0; font-size: clamp(21px, 2.5vw, 27px); overflow-wrap: anywhere; }
+.admin .level-workspace-heading p { margin: 0; color: #8199b3; font-size: 10px; overflow-wrap: anywhere; }
+.admin .level-workspace-main-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.admin .level-workspace-main-actions button { white-space: nowrap; }
+.admin .level-quick-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 14px 0 18px; }
+.admin .level-quick-stats > div {
+  min-width: 0; display: flex; flex-direction: column; gap: 7px; padding: 11px;
+  border: 1px solid #2f465d; border-radius: 10px; background: #122439;
+}
+.admin .level-quick-stats span { color: #92a9c2; font-size: 10px; }
+.admin .level-quick-stats b { color: #edf5ff; font-size: 13px; overflow-wrap: anywhere; }
+.admin .level-function-toolbar { padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: #101f31; }
+.admin .level-function-toolbar h3, .admin .level-inline-map-heading h3 { margin: 0 0 5px; font-size: 15px; }
+.admin .level-function-toolbar p, .admin .level-inline-map-heading p { margin: 0; color: #9db2c9; font-size: 11px; line-height: 1.5; }
+.admin .level-function-buttons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
+.admin .level-function-buttons button {
+  min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  padding: 12px; min-height: 116px; border: 1px solid #354d66; border-radius: 11px;
+  background: linear-gradient(145deg, #1b3047, #122338); color: #e7f1fd; text-align: left; white-space: normal;
+}
+.admin .level-function-buttons button:hover { border-color: #d0ad5b; background: #26384b; }
+.admin .level-function-buttons button > span { font-size: 22px; }
+.admin .level-function-buttons button > b { font-size: 12px; line-height: 1.35; }
+.admin .level-function-buttons button > small { color: #9eb5ce; font-size: 10px; line-height: 1.45; }
+.admin .level-inline-map-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 19px 0 11px; }
+.admin .level-preview-map { max-width: 100%; padding: 11px; overflow: auto; border: 1px solid #2e455d; border-radius: 12px; background: #091522; }
+.admin .level-map-grid { display: grid; grid-template-columns: repeat(var(--map-cols, 12), max-content); gap: 3px; width: max-content; }
+.admin .level-preview-grid { margin: 0 auto; }
+.admin .level-preview-cell {
+  width: clamp(19px, 2.5vw, 29px); height: clamp(19px, 2.5vw, 29px); display: grid; place-items: center;
+  border: 1px solid rgba(4, 14, 22, .35); border-radius: 4px; background: var(--terrain-color, #538f50);
+  color: #f7fbff; font-size: 10px; line-height: 1; text-shadow: 0 1px 3px #0009;
+}
+.admin .level-preview-cell.is-path { box-shadow: inset 0 0 0 2px #f5d184; }
+.admin .level-preview-cell.is-start { background: #64f0ac !important; color: #062d1e; text-shadow: none; font-weight: 900; }
+.admin .level-preview-cell.is-end { background: #ffc96b !important; color: #2e1b00; text-shadow: none; font-weight: 900; }
+.admin .level-workspace-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+.admin .level-workspace-footer > span { color: #9eb5cb; font-size: 11px; }
+.admin .level-workspace-footer > div { display: flex; flex-wrap: wrap; gap: 7px; }
+.admin .level-page-message { min-height: 1.3em; margin: 10px 0 0; color: #8de3b5; font-size: 12px; line-height: 1.5; }
+.admin .level-page-message:empty { display: none; }
+
+/* Mỗi nhóm chức năng dùng modal riêng; trang thiết kế vẫn luôn hiện phía sau */
+body.function-modal-open { overflow: hidden; }
+.admin .function-modal[hidden] { display: none !important; }
+.admin .function-modal { position: fixed; z-index: 2100; inset: 0; display: flex; align-items: center; justify-content: center; padding: clamp(8px, 2vw, 22px); }
+.admin .function-modal-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 0; background: rgba(2, 8, 15, .8); backdrop-filter: blur(7px); cursor: default; }
+.admin .function-modal-dialog {
+  position: relative; z-index: 1; display: flex; flex-direction: column; width: min(980px, 100%);
+  max-height: min(92vh, 920px); overflow: hidden; border: 1px solid #3c536d; border-radius: 17px;
+  background: #0d1a29; box-shadow: 0 28px 100px #0009;
+}
+.admin .function-modal-header {
+  flex: 0 0 auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 15px;
+  padding: 17px 21px; border-bottom: 1px solid var(--border); background: linear-gradient(130deg, #19334c, #101f32);
+}
+.admin .function-modal-header h2 { margin: 5px 0 4px; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -.03em; }
+.admin .function-modal-header p { margin: 0; color: #a9bed3; font-size: 11px; }
+.admin .function-modal-content { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 18px 21px 20px; }
+.admin .function-modal-section { padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: #122338; }
+.admin .function-modal-section > h3 { margin: 0 0 7px; font-size: 16px; }
+.admin .function-modal-section > p { margin: 0 0 15px; color: #a3b7ce; font-size: 12px; line-height: 1.55; }
+.admin .function-modal-section .level-fields { margin-top: 13px; }
+.admin .function-modal-footer { display: flex; flex: 0 0 auto; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px 21px; border-top: 1px solid var(--border); background: #101f30; }
+.admin .function-modal-footer button { min-height: 38px; }
+.admin .function-modal-footer .level-footer-spacer { flex: 1; }
+.admin .function-modal .level-modal-message { margin: 12px 0 0; font-size: 12px; line-height: 1.55; }
+@media (max-width: 1100px) {
+  .admin .level-page-layout { grid-template-columns: 220px minmax(0, 1fr); }
+  .admin .level-function-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin .level-quick-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .admin .level-page-layout { grid-template-columns: minmax(0, 1fr); }
+  .admin .level-side-panel { position: static; }
+  .admin .level-side-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); max-height: 240px; }
+  .admin .level-workspace { padding: 12px; }
+  .admin .level-workspace-heading { flex-direction: column; }
+  .admin .level-page-heading { align-items: stretch; flex-direction: column; padding: 16px; }
+  .admin .level-quick-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin .level-inline-map-heading { align-items: flex-start; flex-direction: column; }
+  .admin .function-modal { padding: 0; align-items: stretch; }
+  .admin .function-modal-dialog { width: 100%; max-height: 100dvh; max-height: 100vh; border-radius: 0; }
+  .admin .function-modal-header, .admin .function-modal-content { padding: 14px; }
+  .admin .function-modal-footer { padding: 10px 12px; }
+  .admin .function-modal-footer button { flex: 1 1 auto; }
+}
+@media (max-width: 460px) {
+  .admin .level-function-buttons { grid-template-columns: 1fr 1fr; }
+  .admin .level-function-buttons button { min-height: 105px; padding: 9px; }
+  .admin .level-quick-stats { grid-template-columns: 1fr 1fr; }
+  .admin .level-workspace-footer { align-items: flex-start; flex-direction: column; }
+  .admin .function-modal-section .level-fields { grid-template-columns: 1fr 1fr; }
+}
