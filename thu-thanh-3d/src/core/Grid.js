@@ -1,18 +1,13 @@
 import * as THREE from 'three';
+import { pathCells } from '../data/schema.js';
 
-// Toán học lưới: ô <-> toạ độ thế giới, ô nào xây được.
+// Toán học lưới: ô <-> toạ độ thế giới, ô nào xây được. Nhận 1 "level" bất kỳ.
 export class Grid {
-  constructor(map) {
-    Object.assign(this, { cols: map.cols, rows: map.rows, tile: map.tile });
-    this.waypoints = map.path.map(([c, r]) => this.toWorld(c, r));
-    this.pathCells = new Set();
+  constructor(level) {
+    Object.assign(this, { cols: level.cols, rows: level.rows, tile: level.tile || 2 });
+    this.waypoints = level.path.map(([c, r]) => this.toWorld(c, r));
+    this.pathCells = pathCells(level.path);
     this.occupied = new Set();
-    for (let i = 0; i < map.path.length - 1; i++) {
-      let [c, r] = map.path[i]; const [c2, r2] = map.path[i + 1];
-      const dc = Math.sign(c2 - c), dr = Math.sign(r2 - r);
-      while (c !== c2 || r !== r2) { this.pathCells.add(this.key(c, r)); c += dc; r += dr; }
-      this.pathCells.add(this.key(c2, r2));
-    }
   }
   key(c, r) { return c + ',' + r; }
   toWorld(c, r) { return new THREE.Vector3((c - (this.cols - 1) / 2) * this.tile, 0, (r - (this.rows - 1) / 2) * this.tile); }

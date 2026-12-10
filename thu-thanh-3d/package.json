@@ -1,0 +1,9 @@
+{
+  "name": "thu-thanh-3d",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=dist/play.js && esbuild src/menu.js --bundle --minify --format=iife --outfile=dist/menu.js && esbuild src/admin/admin.js --bundle --minify --format=iife --outfile=dist/admin.js",
+    "watch": "esbuild src/main.js --bundle --format=iife --outfile=dist/play.js --watch"
+  },
+  "devDependencies": { "esbuild": "^0.21.5", "three": "0.160.0" }
+}

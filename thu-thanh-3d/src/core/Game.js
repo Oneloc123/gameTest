@@ -1,16 +1,16 @@
 import { EventBus } from './EventBus.js';
 import { Grid } from './Grid.js';
-import { MAP, RULES } from '../config/map.js';
 import { SceneManager } from '../graphics/SceneManager.js';
 
 // Trung tâm: giữ trạng thái + danh sách thực thể + vòng lặp. Không chứa luật chơi cụ thể.
 export class Game {
-  constructor(container) {
+  constructor(container, level) {
+    this.level = level;
     this.bus = new EventBus();
-    this.grid = new Grid(MAP);
+    this.grid = new Grid(level);
     this.view = new SceneManager(container, this.grid);
-    this.gold = RULES.startGold;
-    this.lives = RULES.startLives;
+    this.gold = level.startGold;
+    this.lives = level.startLives;
     this.state = 'playing'; // playing | over | won
     this.enemies = []; this.towers = []; this.projectiles = [];
     this.systems = [];

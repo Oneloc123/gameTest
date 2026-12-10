@@ -8,8 +8,9 @@ export class SceneManager {
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x1b2430);
     this.camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
-    this.camera.position.set(0, 26, 17);
-    this.camera.lookAt(0, 0, 1);
+    const s = Math.max(grid.cols, grid.rows) * grid.tile / 2; // camera tự lùi theo cỡ bản đồ
+    this.camera.position.set(0, s * 2.2, s * 1.45);
+    this.camera.lookAt(0, 0, s * 0.08);
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
     this.renderer.shadowMap.enabled = true;
@@ -17,8 +18,9 @@ export class SceneManager {
 
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.9));
     const sun = new THREE.DirectionalLight(0xffffff, 1.1);
-    sun.position.set(8, 20, 6); sun.castShadow = true;
-    Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20 });
+    sun.position.set(s * 0.7, s * 1.7, s * 0.5); sun.castShadow = true;
+    Object.assign(sun.shadow.camera, { left: -s * 1.7, right: s * 1.7, top: s * 1.7, bottom: -s * 1.7 });
+    sun.shadow.camera.updateProjectionMatrix();
     this.scene.add(sun);
 
     this.buildGround();

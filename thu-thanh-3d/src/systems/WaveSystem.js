@@ -1,7 +1,7 @@
-import { ENEMIES, buildWave } from '../config/units.js';
-import { RULES } from '../config/map.js';
+import { ENEMIES } from '../config/units.js';
 import { Enemy } from '../entities/Enemy.js';
 
+// Đọc wave từ game.level.waves (mỗi wave = mảng nhóm {type,count,gap}).
 export class WaveSystem {
   init(game) {
     this.game = game; this.wave = 0; this.queue = []; this.time = 0; this.active = false;
@@ -11,10 +11,9 @@ export class WaveSystem {
     if (this.active || this.game.state !== 'playing') return;
     this.wave++; this.active = true; this.time = 0; this.queue = [];
     let t = 0;
-    for (const g of buildWave(this.wave)) {
+    for (const g of this.game.level.waves[this.wave - 1]) {
       for (let i = 0; i < g.count; i++) { this.queue.push({ at: t, type: g.type }); t += g.gap; }
     }
-    this.queue.sort((a, b) => a.at - b.at);
     this.game.bus.emit('wave', this.wave);
   }
   update(dt) {
@@ -26,7 +25,7 @@ export class WaveSystem {
     if (!this.queue.length && !this.game.enemies.some(e => !e.dead)) {
       this.active = false;
       this.game.bus.emit('waveCleared', this.wave);
-      if (this.wave >= RULES.totalWaves) this.game.end('won');
+      if (this.wave >= this.game.level.waves.length) this.game.end('won');
     }
   }
 }
