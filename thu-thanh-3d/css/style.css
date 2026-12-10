@@ -1,0 +1,12 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1b2430; font-family: system-ui, sans-serif; color: #fff; }
+#game { position: fixed; inset: 0; }
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#hud > * { pointer-events: auto; }
+.hud-top { position: absolute; top: 10px; left: 10px; display: flex; gap: 14px; background: #0009; padding: 8px 14px; border-radius: 10px; }
+.hud-bottom { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; background: #0009; padding: 8px; border-radius: 12px; }
+.hud-bottom button { padding: 8px 12px; border: 2px solid transparent; border-radius: 8px; background: #2d3b50; color: #fff; cursor: pointer; font-size: 14px; }
+.hud-bottom button.active { border-color: #ffd54a; }
+.hud-bottom button:disabled { opacity: .5; cursor: default; }
+.hud-bottom .go { background: #2e8b57; }
+.hud-msg { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-size: 42px; font-weight: 700; background: #000a; }
+.hud-msg.show { display: flex; }
