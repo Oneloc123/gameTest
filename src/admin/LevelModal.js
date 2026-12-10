@@ -206,16 +206,15 @@
       const root = this.root;
       const level = this.level;
       const levels = displayLevels(this);
-      const activeId = level.id;
-      const hasStoredVersion = (this.levels || []).some(function (item) { return item.id === activeId; });
-      const currentIsSaved = hasStoredVersion && !this.isDirty;
+      const hasStoredVersion = (this.levels || []).some(function (item) { return item.id === level.id; });
+      const isSaved = hasStoredVersion && !this.isDirty;
+      const pageScroll = window.scrollY || 0;
       const previousModalContent = $(".function-modal-content", root);
       const modalScroll = previousModalContent ? previousModalContent.scrollTop : 0;
-      const previousPageScroll = window.scrollY || 0;
       const previousSearch = $("#level-search", root);
       const searchValue = previousSearch ? previousSearch.value : "";
       const settings = getSettings();
-      const pathCells = pathCellSet(level.path);
+      const pathCells = pathCellSet(level.path || []);
       const terrainCounts = {};
       for (let row = 0; row < Number(level.rows); row++) {
         for (let col = 0; col < Number(level.cols); col++) {
@@ -228,83 +227,84 @@
         return terrainCounts[b] - terrainCounts[a];
       }).map(function (terrainId) {
         const terrain = settings.terrains[terrainId] || DEFAULT_TERRAINS[terrainId] || DEFAULT_TERRAINS.grass;
-        return '<div class="level-terrain-summary-row"><span class="level-terrain-summary-name"><i style="--terrain-color:' + safeColor(terrain.color) + '"></i>' +
-          esc(TERRAIN_ICONS[terrainId] || "🟩") + ' ' + esc(terrain.name || terrainId) + '</span><b>' + terrainCounts[terrainId] + ' ô</b></div>';
+        return '<div class="level-terrain-row"><span><i style="--terrain-color:' + safeColor(terrain.color) + '"></i>' +
+          esc(TERRAIN_ICONS[terrainId] || "🟩") + ' ' + esc(terrain.name || terrainId) + '</span><b>' + terrainCounts[terrainId] + '</b></div>';
       }).join("");
       const totalEnemies = (level.waves || []).reduce(function (sum, wave) {
-        return sum + (wave || []).reduce(function (waveSum, group) { return waveSum + (Number(group.count) || 0); }, 0);
+        return sum + (wave || []).reduce(function (total, group) { return total + (Number(group.count) || 0); }, 0);
       }, 0);
       const waveMarkup = (level.waves || []).length ? level.waves.map(function (wave, waveIndex) {
-        const total = (wave || []).reduce(function (sum, group) { return sum + (Number(group.count) || 0); }, 0);
-        const groups = (wave || []).map(function (group) {
+        const waveTotal = (wave || []).reduce(function (sum, group) { return sum + (Number(group.count) || 0); }, 0);
+        const groupMarkup = (wave || []).map(function (group) {
           const enemy = settings.enemies[group.type] || { name: group.type || "Quái chưa xác định" };
-          return '<span class="level-overview-enemy-chip"><b>' + esc(enemy.name || group.type) + '</b><span>× ' + (Number(group.count) || 0) + '</span><small>cách ' + esc(group.gap) + ' giây</small></span>';
+          return '<span class="level-wave-chip"><b>' + esc(enemy.name || group.type) + '</b><strong>× ' +
+            (Number(group.count) || 0) + '</strong><small>' + esc(group.gap) + ' giây</small></span>';
         }).join("");
-        return '<article class="level-overview-wave"><header><div><span class="level-overview-wave-index">' + String(waveIndex + 1).padStart(2, "0") + '</span><div><h4>Đợt ' + (waveIndex + 1) + '</h4><small>' + (wave || []).length + ' nhóm quái</small></div></div><b>' + total + ' quái</b></header>' +
-          '<div class="level-overview-wave-groups">' + (groups || '<span class="level-overview-empty">Chưa có nhóm quái trong đợt này.</span>') + '</div></article>';
-      }).join("") : '<div class="level-overview-empty-block"><span>🌊</span><b>Chưa có đợt quái</b><p>Mở chức năng Đợt quái để thêm wave đầu tiên.</p><button type="button" data-open-function="waves">＋ Thêm wave</button></div>';
-      root.innerHTML = '<section class="level-page">' +
-        '<header class="level-page-heading"><div><span class="level-manager-eyebrow">THIẾT KẾ CHIẾN DỊCH</span><h2>Trình chỉnh sửa màn chơi</h2>' +
-        '<p>Thông tin tổng quan nằm ngay trên trang. Chỉ mở modal khi cần chỉnh sửa chi tiết.</p></div>' +
-        '<div class="level-page-heading-actions"><span class="level-save-state ' + (currentIsSaved ? 'is-saved' : hasStoredVersion ? 'is-pending' : 'is-draft') + '">' + (currentIsSaved ? '● Đã lưu' : hasStoredVersion ? '● Có thay đổi chưa lưu' : '● Bản nháp') + '</span>' +
-        '<button type="button" data-create-level class="pri level-create-button">＋ Tạo màn mới</button></div></header>' +
-        '<div class="level-page-layout"><aside class="level-side-panel"><div class="level-side-heading"><div><h3>Danh sách màn</h3><p>Chọn màn để xem tổng quan</p></div><span>' + levels.length + '</span></div>' +
-        '<label class="level-search-label"><span>Tìm theo tên màn</span><input id="level-search" type="search" placeholder="Ví dụ: Màn 1..."></label>' +
+        return '<article class="level-overview-wave"><header><div class="level-wave-title"><span>' + (waveIndex + 1) +
+          '</span><div><b>Đợt ' + (waveIndex + 1) + '</b><small>' + (wave || []).length + ' nhóm quái</small></div></div>' +
+          '<strong>' + waveTotal + ' quái</strong></header><div class="level-overview-wave-groups">' +
+          (groupMarkup || '<span class="level-overview-empty">Chưa có nhóm quái.</span>') + '</div></article>';
+      }).join("") : '<div class="level-empty-list"><span>🌊</span><b>Chưa có đợt quái</b><button type="button" data-open-function="waves">＋ Thêm đợt quái</button></div>';
+
+      root.innerHTML = '<section class="level-screen">' +
+        '<header class="level-screen-heading"><div><span class="level-manager-eyebrow">THIẾT KẾ MÀN CHƠI</span><h2>Chỉnh sửa màn</h2></div>' +
+        '<div class="level-screen-heading-actions"><span class="level-save-state ' + (isSaved ? 'is-saved' : hasStoredVersion ? 'is-pending' : 'is-draft') + '">' +
+        (isSaved ? 'Đã lưu' : hasStoredVersion ? 'Chưa lưu thay đổi' : 'Bản nháp') + '</span>' +
+        '<button type="button" data-create-level class="pri">＋ Tạo màn</button></div></header>' +
+        '<div class="level-screen-layout"><aside class="level-screen-sidebar">' +
+        '<div class="level-screen-section-heading"><h3>Danh sách màn</h3><span>' + levels.length + '</span></div>' +
+        '<label class="level-search-label"><span>Tìm màn</span><input id="level-search" type="search" placeholder="Nhập tên màn..."></label>' +
         '<div class="level-side-list">' + levels.map(function (item, index) {
-          const selected = item.id === activeId;
-          const itemSaved = (this.levels || []).some(function (saved) { return saved.id === item.id; });
-          return '<button type="button" class="level-side-item' + (selected ? " is-active" : "") + '" data-select-level="' + esc(item.id) + '">' +
-            '<span class="level-side-icon">' + (item.id === "default" ? "🏰" : "🗺️") + '</span><span class="level-side-label"><b>' + esc(item.name || "Màn không tên") + '</b>' +
-            '<small>' + Number(item.cols) + ' × ' + Number(item.rows) + ' · ' + (item.waves || []).length + ' đợt</small></span>' +
+          const selected = item.id === level.id;
+          const saved = (this.levels || []).some(function (savedItem) { return savedItem.id === item.id; });
+          return '<button type="button" class="level-side-item' + (selected ? ' is-active' : '') + '" data-select-level="' + esc(item.id) + '">' +
+            '<span class="level-side-icon">' + (item.id === "default" ? "🏰" : "🗺️") + '</span>' +
+            '<span class="level-side-label"><b>' + esc(item.name || "Màn không tên") + '</b><small>' + item.cols + ' × ' + item.rows +
+            ' · ' + (item.waves || []).length + ' đợt</small></span>' +
             '<span class="level-side-number">' + (index + 1) + '</span>' +
-            (selected && (!itemSaved || this.isDirty) ? '<span class="level-draft-tag">' + (itemSaved ? 'Chưa lưu' : 'Nháp') + '</span>' : '') + '</button>';
-        }, this).join("") + '</div><p class="level-list-help">Cuộn danh sách này để xem tất cả màn đã lưu.</p></aside>' +
-        '<section class="level-workspace"><header class="level-workspace-heading"><div><span class="level-manager-eyebrow">' + (currentIsSaved ? "MÀN ĐÃ LƯU" : hasStoredVersion ? "THAY ĐỔI CHƯA LƯU" : "BẢN NHÁP CHƯA LƯU") + '</span>' +
-        '<h2>' + esc(level.name || "Màn mới") + '</h2><p>Mã màn: ' + esc(level.id) + '</p></div>' +
-        '<div class="level-workspace-main-actions"><button type="button" data-action="save" class="pri">💾 Lưu màn</button><button type="button" data-action="test">▶ Chơi thử</button></div></header>' +
-        '<div class="level-quick-stats"><div><span>Kích thước bản đồ</span><b>' + level.cols + ' × ' + level.rows + '</b><small>cột × hàng</small></div>' +
-        '<div><span>Vàng bắt đầu</span><b>🪙 ' + level.startGold + '</b><small>tài nguyên mở màn</small></div><div><span>Mạng căn cứ</span><b>❤️ ' + level.startLives + '</b><small>số mạng cho phép</small></div>' +
-        '<div><span>Tổng đợt quái</span><b>🌊 ' + level.waves.length + ' đợt</b><small>' + totalEnemies + ' quái dự kiến</small></div>' +
-        '<div><span>Công trình chỉ huy</span><b>🛡️ ' + (level.commandCenter.enabled ? Number(level.commandCenter.hp).toLocaleString("vi-VN") + ' HP' : "Đang tắt") + '</b><small>' + (level.commandCenter.enabled ? "Có thể bị quái tấn công" : "Không xuất hiện trong màn") + '</small></div></div>' +
-        '<section class="level-function-toolbar"><div class="level-section-intro"><div><h3>Chức năng chỉnh sửa</h3><p>Bốn nhóm cài đặt độc lập; bấm vào thẻ để mở đúng phần cần thay đổi.</p></div><span>4 chức năng</span></div>' +
-        '<div class="level-function-buttons">' +
-        '<button type="button" data-open-function="info"><span class="level-function-icon">⚙️</span><b>Thông tin màn</b><small>Tên, kích thước, vàng và mạng bắt đầu</small><em>Chỉnh sửa ↗</em></button>' +
-        '<button type="button" data-open-function="map"><span class="level-function-icon">🗺️</span><b>Bản đồ & địa hình</b><small>Vẽ đường đi, tô cỏ, đường, nước, rừng, núi</small><em>Chỉnh sửa ↗</em></button>' +
-        '<button type="button" data-open-function="waves"><span class="level-function-icon">🌊</span><b>Đợt quái</b><small>Xem nhanh danh sách bên dưới; chỉnh loại và số lượng tại đây</small><em>Chỉnh sửa ↗</em></button>' +
-        '<button type="button" data-open-function="command"><span class="level-function-icon">🛡️</span><b>Công trình chỉ huy</b><small>Bật/tắt công trình và chỉnh máu tối đa</small><em>Chỉnh sửa ↗</em></button>' +
+            (selected && (!saved || this.isDirty) ? '<span class="level-draft-tag">' + (saved ? '!' : 'Nháp') + '</span>' : '') + '</button>';
+        }, this).join("") + '</div></aside>' +
+        '<section class="level-screen-workspace">' +
+        '<header class="level-workspace-heading"><div class="level-screen-current"><span class="level-manager-eyebrow">' +
+        (isSaved ? 'MÀN ĐANG CHỌN' : 'ĐANG CHỈNH SỬA') + '</span><h2>' + esc(level.name || "Màn mới") +
+        '</h2><small>' + esc(level.id) + '</small></div><div class="level-workspace-main-actions">' +
+        '<button type="button" data-action="save" class="pri">💾 Lưu</button><button type="button" data-action="test">▶ Chơi thử</button></div></header>' +
+        '<div class="level-quick-stats">' +
+        '<div><span>Bản đồ</span><b>' + level.cols + ' × ' + level.rows + '</b></div>' +
+        '<div><span>Vàng đầu màn</span><b>🪙 ' + level.startGold + '</b></div>' +
+        '<div><span>Mạng căn cứ</span><b>❤️ ' + level.startLives + '</b></div>' +
+        '<div><span>Đợt quái</span><b>🌊 ' + level.waves.length + '</b><small>' + totalEnemies + ' quái</small></div>' +
+        '<div><span>Công trình chỉ huy</span><b>' + (level.commandCenter.enabled ? '🛡️ ' + Number(level.commandCenter.hp).toLocaleString("vi-VN") + ' HP' : 'Đang tắt') + '</b></div></div>' +
+        '<section class="level-function-toolbar"><div class="level-function-buttons">' +
+        '<button type="button" data-open-function="info"><span>⚙️</span><b>Thông tin màn</b><small>Tên, kích thước, tài nguyên</small></button>' +
+        '<button type="button" data-open-function="map"><span>🗺️</span><b>Bản đồ & địa hình</b><small>Đường đi, cỏ, nước, rừng, núi</small></button>' +
+        '<button type="button" data-open-function="waves"><span>🌊</span><b>Đợt quái</b><small>Nhóm quái, số lượng, giãn cách</small></button>' +
+        '<button type="button" data-open-function="command"><span>🛡️</span><b>Công trình chỉ huy</b><small>Bật/tắt, máu tối đa</small></button>' +
         '</div></section>' +
-        '<section class="level-overview-section"><div class="level-overview-section-heading"><div><h3>Tổng quan màn chơi</h3><p>Thông tin quan trọng được hiển thị trực tiếp, không cần mở modal.</p></div><span class="level-overview-current">' + (currentIsSaved ? 'Đang xem màn đã lưu' : hasStoredVersion ? 'Có thay đổi chưa lưu' : 'Đang xem bản nháp') + '</span></div>' +
-        '<div class="level-summary-grid">' +
-        '<article class="level-summary-card"><header><div><span class="level-summary-icon">📋</span><div><h4>Thông tin & tài nguyên</h4><p>Thiết lập cơ bản của màn</p></div></div><button type="button" data-open-function="info">Chỉnh sửa</button></header>' +
-        '<dl><div><dt>Tên màn</dt><dd>' + esc(level.name || "Chưa đặt tên") + '</dd></div><div><dt>Kích thước</dt><dd>' + level.cols + ' cột × ' + level.rows + ' hàng</dd></div>' +
-        '<div><dt>Vàng khởi đầu</dt><dd>' + Number(level.startGold).toLocaleString("vi-VN") + ' 🪙</dd></div><div><dt>Mạng khởi đầu</dt><dd>' + level.startLives + ' ❤️</dd></div></dl></article>' +
-        '<article class="level-summary-card"><header><div><span class="level-summary-icon">🛡️</span><div><h4>Công trình chỉ huy</h4><p>Trạng thái bảo vệ cuối đường đi</p></div></div><button type="button" data-open-function="command">Chỉnh sửa</button></header>' +
-        '<div class="level-command-overview ' + (level.commandCenter.enabled ? 'is-enabled' : 'is-disabled') + '"><span class="level-command-status-dot"></span><div><b>' + (level.commandCenter.enabled ? 'Đang hoạt động' : 'Đang tắt') + '</b><small>' + (level.commandCenter.enabled ? 'Công trình xuất hiện ở cuối đường.' : 'Màn chơi không có công trình chỉ huy.') + '</small></div></div>' +
-        '<div class="level-command-hp"><span>Máu tối đa</span><b>' + (level.commandCenter.enabled ? Number(level.commandCenter.hp).toLocaleString("vi-VN") + ' HP' : '—') + '</b></div></article>' +
-        '<article class="level-summary-card level-summary-terrain"><header><div><span class="level-summary-icon">🌿</span><div><h4>Phân bố địa hình</h4><p>Thống kê theo toàn bộ ô bản đồ</p></div></div><button type="button" data-open-function="map">Chỉnh sửa</button></header>' +
-        '<div class="level-terrain-summary-list">' + terrainMarkup + '</div></article>' +
-        '<article class="level-summary-card level-summary-path"><header><div><span class="level-summary-icon">↝</span><div><h4>Đường đi của quái</h4><p>Lộ trình từ điểm xuất phát đến căn cứ</p></div></div><button type="button" data-open-function="map">Chỉnh sửa</button></header>' +
-        '<div class="level-path-overview"><div><span>Điểm mốc</span><b>' + level.path.length + '</b></div><div><span>Số ô đường</span><b>' + pathCells.size + '</b></div></div>' +
-        '<p class="level-path-coordinates">' + (level.path.length ? 'Xuất phát: ô ' + esc(level.path[0].join(", ")) + ' · Điểm cuối: ô ' + esc(level.path[level.path.length - 1].join(", ")) : 'Chưa thiết lập đường đi. Hãy mở Bản đồ & địa hình để tạo đường.') + '</p></article>' +
-        '</div></section>' +
-        '<section class="level-overview-section level-wave-overview"><div class="level-overview-section-heading"><div><h3>Danh sách đợt quái</h3><p>Xem thứ tự từng đợt, số lượng và nhóm quái ngay trên trang.</p></div><button type="button" data-open-function="waves" class="level-outline-button">＋ Chỉnh sửa đợt quái</button></div>' +
-        '<div class="level-overview-wave-list">' + waveMarkup + '</div><p class="level-list-help">Danh sách đợt quái có vùng cuộn riêng; cuộn bên trong để xem toàn bộ các đợt.</p></section>' +
-        '<section class="level-map-overview"><div class="level-inline-map-heading"><div><h3>Xem trước bản đồ</h3><p>Bản đồ tổng quan chỉ để xem. Dùng chức năng Bản đồ & địa hình để vẽ đường và tô từng ô.</p></div><button type="button" data-open-function="map">✎ Chỉnh sửa bản đồ</button></div>' +
-        previewMarkup(level) + '<div class="level-map-legend"><span><i class="legend-start">S</i> Điểm xuất phát</span><span><i class="legend-base">⌂</i> Điểm cuối</span><span><i class="legend-path"></i> Đường đi</span><span><i class="legend-water">🌊</i> Nước</span><span><i class="legend-forest">🌲</i> Rừng</span><span><i class="legend-mountain">⛰️</i> Núi</span></div></section>' +
-        '<div class="level-workspace-footer"><span>' + Object.keys(level.terrain || {}).length + ' ô được đặt địa hình riêng · ' + level.path.length + ' điểm mốc đường đi</span><div>' +
-        '<button type="button" data-action="save" class="pri">💾 Lưu thay đổi</button>' +
-        (level.id === "default" ? '<button type="button" disabled title="Không thể xóa màn mặc định">Màn mặc định</button>' : '<button type="button" data-action="delete-level" class="danger">Xóa màn</button>') +
-        '</div></div><p id="level-page-message" class="level-page-message">' + esc(this.pageMessage) + '</p></section></div></section>' + modalMarkup(this);
+        '<div class="level-screen-bottom">' +
+        '<section class="level-screen-wave-panel"><div class="level-screen-section-heading"><div><h3>Danh sách đợt quái</h3><small>' + level.waves.length + ' đợt · ' + totalEnemies + ' quái</small></div>' +
+        '<button type="button" data-open-function="waves">Chỉnh sửa</button></div><div class="level-overview-wave-list">' + waveMarkup + '</div></section>' +
+        '<div class="level-screen-side-overview">' +
+        '<section class="level-screen-map-panel"><div class="level-screen-section-heading"><div><h3>Bản đồ</h3><small>Ô xuất phát · đường đi · căn cứ</small></div>' +
+        '<button type="button" data-open-function="map">Chỉnh sửa</button></div>' + previewMarkup(level) +
+        '<div class="level-map-legend"><span><i class="legend-start">S</i> Bắt đầu</span><span><i class="legend-base">⌂</i> Căn cứ</span><span><i class="legend-path"></i> Đường</span></div></section>' +
+        '<section class="level-screen-terrain-panel"><div class="level-screen-section-heading"><div><h3>Địa hình</h3><small>' + Object.keys(level.terrain || {}).length + ' ô tùy chỉnh</small></div>' +
+        '<button type="button" data-open-function="map">Chỉnh sửa</button></div><div class="level-terrain-list">' + terrainMarkup + '</div></section>' +
+        '</div></div>' +
+        '<footer class="level-screen-footer"><span>Đường đi: <b>' + level.path.length + ' điểm mốc</b> · Địa hình tùy chỉnh: <b>' +
+        Object.keys(level.terrain || {}).length + ' ô</b></span><div>' +
+        (level.id === "default" ? '<button type="button" disabled>Màn mặc định</button>' : '<button type="button" data-action="delete-level" class="danger">Xóa màn</button>') +
+        '<span id="level-page-message" class="level-page-message">' + esc(this.pageMessage) + '</span></div></footer>' +
+        '</section></div></section>' + modalMarkup(this);
 
       this.bindPage();
       document.body.classList.toggle("function-modal-open", Boolean(this.modalKind));
       const list = $(".level-side-list", root);
       const search = $("#level-search", root);
       function filterLevels(query) {
-        const normalized = String(query || "").trim().toLowerCase();
-        if (!list) return;
-        list.querySelectorAll(".level-side-item").forEach(function (item) {
-          item.hidden = !item.querySelector("b").textContent.toLowerCase().includes(normalized);
+        const value = String(query || "").trim().toLowerCase();
+        if (list) list.querySelectorAll(".level-side-item").forEach(function (item) {
+          item.hidden = !item.querySelector("b").textContent.toLowerCase().includes(value);
         });
       }
       if (search && list) {
@@ -314,7 +314,7 @@
       }
       const modalContent = $(".function-modal-content", root);
       if (modalContent && this.modalKind) modalContent.scrollTop = modalScroll;
-      window.scrollTo(0, previousPageScroll);
+      if (pageScroll) window.scrollTo(0, 0);
     };
 
     editor.bindPage = function () {
