@@ -119,6 +119,48 @@
     game.grid.occupied.delete(game.grid.key(tower.cell[0], tower.cell[1]));
   }
 
+  function makeProjectile(game, from, target, rawDef) {
+    const def = clone(rawDef);
+    const pos = from.clone();
+    const aim = target.pos.clone();
+    const mesh = makeMesh(game, def.color, "projectile", 0.2);
+    if (mesh) {
+      mesh.scale.set(0.12, 0.12, 0.12);
+      mesh.position.copy(pos);
+      game.view.add(mesh);
+    }
+    return {
+      pos: pos, aim: aim, target: target, def: def, mesh: mesh, dead: false,
+      update: function (dt) {
+        if (!this.target.dead) this.aim.copy(this.target.pos);
+        const dx = this.aim.x - this.pos.x;
+        const dy = this.aim.y - this.pos.y;
+        const dz = this.aim.z - this.pos.z;
+        const distance = Math.hypot(dx, dy, dz);
+        const step = Math.max(0.1, Number(this.def.projSpeed) || 12) * dt;
+        if (distance <= step || distance < 0.001) {
+          this.hit();
+          return;
+        }
+        this.pos.x += dx / distance * step;
+        this.pos.y += dy / distance * step;
+        this.pos.z += dz / distance * step;
+        if (this.mesh) this.mesh.position.copy(this.pos);
+      },
+      hit: function () {
+        this.dead = true;
+        if (this.target.dead) return;
+        const damage = Math.max(0, Number(this.def.damage) || 0);
+        if (Number(this.def.splash) > 0) {
+          alive(game.enemies).forEach(function (enemy) {
+            if (enemy.pos.distanceTo(this.aim) <= Number(this.def.splash)) enemy.damage(damage);
+          }, this);
+        } else this.target.damage(damage);
+      },
+      dispose: function () { if (this.mesh) game.view.remove(this.mesh); }
+    };
+  }
+
   function makeTower(game, id, def, cell, settings) {
     const pos = game.grid.toWorld(cell[0], cell[1]);
     const mesh = makeMesh(game, def.color, "tower", 1);
@@ -151,12 +193,9 @@
         if (target && this.mesh) this.mesh.rotation.y = Math.atan2(target.pos.x - this.pos.x, target.pos.z - this.pos.z);
         if (target && this.cd <= 0) {
           this.cd = Math.max(0.05, Number(this.def.cooldown) || 0.6);
-          const damage = Math.max(0, Number(this.def.damage) || 0);
-          if (Number(this.def.splash) > 0) {
-            alive(game.enemies).forEach(function (enemy) {
-              if (enemy.pos.distanceTo(target.pos) <= Number(this.def.splash)) enemy.damage(damage);
-            }, this);
-          } else target.damage(damage);
+          const muzzle = this.pos.clone();
+          muzzle.y = 1.3;
+          game.projectiles.push(makeProjectile(game, muzzle, target, this.def));
         }
       },
       dispose: function () {
