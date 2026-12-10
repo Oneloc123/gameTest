@@ -5,7 +5,8 @@
     rules: {
       overrideLevelResources: false, startGold: 120, startLives: 10,
       enemySpeedMultiplier: 1, goldMultiplier: 1, canBuildOnPath: false,
-      defaultTerrain: "grass", showHealthBars: true, towerAggroRange: 9
+      defaultTerrain: "grass", showHealthBars: true, towerAggroRange: 9,
+      commandCenterEnabled: true, commandCenterHp: 500
     },
     towers: {
       arrow: { name: "Cung thủ", enabled: true, cost: 40, range: 5, damage: 12, cooldown: 0.6, projSpeed: 16, hp: 100, color: "#3fa7ff", targeting: "farthest" },
@@ -22,6 +23,8 @@
       dirt: { name: "Đất mềm", color: "#9b744c", buildable: true, speedMultiplier: 0.85, damagePerSecond: 0 },
       stone: { name: "Đá", color: "#858b96", buildable: true, speedMultiplier: 1.15, damagePerSecond: 0 },
       water: { name: "Nước", color: "#3278b6", buildable: false, speedMultiplier: 0.6, damagePerSecond: 0 },
+      forest: { name: "Rừng", color: "#285d3b", buildable: false, speedMultiplier: 0.8, damagePerSecond: 0 },
+      mountain: { name: "Núi", color: "#77818d", buildable: false, speedMultiplier: 0.55, damagePerSecond: 0 },
       lava: { name: "Dung nham", color: "#bd4b24", buildable: false, speedMultiplier: 1, damagePerSecond: 10 }
     },
     allies: {
@@ -93,6 +96,28 @@
     }
     return mesh;
   }
+  function addTerrainDecoration(game, c, r, type) {
+    const center = game.grid.toWorld(c, r);
+    const addPiece = function (color, scale, x, y, z) {
+      const mesh = makeMesh(game, color, "terrain", 1);
+      if (!mesh) return;
+      mesh.scale.set(scale[0], scale[1], scale[2]);
+      mesh.position.set(center.x + x, y, center.z + z);
+      mesh.castShadow = true;
+      game.view.add(mesh);
+    };
+    if (type === "forest") {
+      addPiece("#5b412c", [0.09, 1.45, 0.09], -0.36, 0.28, -0.24);
+      addPiece("#2c7948", [0.25, 2.35, 0.25], -0.36, 0.53, -0.24);
+      addPiece("#704c31", [0.08, 1.15, 0.08], 0.34, 0.23, 0.28);
+      addPiece("#367f48", [0.22, 2.0, 0.22], 0.34, 0.45, 0.28);
+    } else if (type === "mountain") {
+      addPiece("#697582", [0.38, 2.7, 0.38], -0.2, 0.48, 0.1);
+      addPiece("#939da7", [0.24, 1.9, 0.24], 0.42, 0.34, -0.32);
+      addPiece("#4f5b68", [0.18, 1.25, 0.18], -0.48, 0.26, 0.38);
+    }
+  }
+
   function terrainFor(game, pos, settings) {
     let cell = [0, 0];
     try { cell = game.grid.toCell(pos); } catch (_) {}
@@ -113,6 +138,43 @@
   function basePosition(game) {
     const points = game.grid.waypoints || [];
     return points.length ? points[points.length - 1].clone() : game.grid.toWorld(0, 0);
+  }
+
+  function makeCommandCenter(game, level, settings) {
+    const config = level.commandCenter || {};
+    const enabled = config.enabled == null ? settings.rules.commandCenterEnabled !== false : config.enabled !== false;
+    if (!enabled) return null;
+    const pos = basePosition(game);
+    const maxHp = Math.max(1, Number(config.hp) || Number(settings.rules.commandCenterHp) || 500);
+    const base = makeMesh(game, "#d4ad58", "terrain", 1);
+    const crown = makeMesh(game, "#72c8ff", "terrain", 1);
+    if (base) {
+      base.scale.set(0.56, 3, 0.56);
+      base.position.set(pos.x, 0.38, pos.z);
+      game.view.add(base);
+    }
+    if (crown) {
+      crown.scale.set(0.24, 1.4, 0.24);
+      crown.position.set(pos.x, 0.95, pos.z);
+      game.view.add(crown);
+    }
+    const center = {
+      id: "command-center", name: "Công trình chỉ huy", pos: pos,
+      mesh: base, parts: [base, crown].filter(Boolean), isCommandCenter: true,
+      dead: false, hp: maxHp, maxHp: maxHp,
+      takeDamage: function (amount) {
+        if (this.dead || game.state !== "playing") return;
+        this.hp = Math.max(0, this.hp - Math.max(0, Number(amount) || 0));
+        if (this.hp <= 0) {
+          this.dead = true;
+          this.parts.forEach(function (part) { game.view.remove(part); });
+          game.bus.emit("commandCenterDestroyed");
+          game.end("over");
+        }
+      },
+      dispose: function () { this.parts.forEach(function (part) { game.view.remove(part); }); }
+    };
+    return center;
   }
   function removeOccupied(game, tower) {
     if (!tower || !tower.cell) return;
@@ -233,6 +295,19 @@
           if (this.hp <= 0) { this.damage(0); return; }
         }
         this.attackCd = Math.max(0, this.attackCd - dt);
+        const commandCenter = game.commandCenter;
+        const commandRange = Math.max(0.2, Number(this.def.attackRange) || 1.4);
+        if (commandCenter && !commandCenter.dead && this.pos.distanceTo(commandCenter.pos) <= commandRange) {
+          if (this.attackCd <= 0) {
+            commandCenter.takeDamage(Math.max(1, Number(this.def.towerDamage) || 8));
+            this.attackCd = Math.max(0.1, Number(this.def.attackCooldown) || 1.2);
+          }
+          if (this.mesh) {
+            this.mesh.position.copy(this.pos);
+            this.mesh.position.y = Math.max(0.25, Number(this.def.size) || 0.6);
+          }
+          return;
+        }
         const behavior = this.def.behavior || "path";
         const canAttack = !!this.def.canAttackTowers;
         const towers = alive(game.towers).filter(function (t) { return !t.isFriendlyUnit; });
@@ -258,7 +333,10 @@
             const step = Math.max(0, Number(this.def.speed) || 0) * (Number(settings.rules.enemySpeedMultiplier) || 1) * (Number(terrain.speedMultiplier) || 1) * dt;
             if (distance <= step || distance < 0.001) {
               this.pos.x = point.x; this.pos.z = point.z; this.next++;
-              if (this.next >= path.length) { this.dead = true; game.loseLife(); return; }
+              if (this.next >= path.length) {
+                if (game.commandCenter && !game.commandCenter.dead) this.next = Math.max(0, path.length - 1);
+                else { this.dead = true; game.loseLife(); return; }
+              }
             } else { this.pos.x += dx / distance * step; this.pos.z += dz / distance * step; }
           }
           this.progress = this.next + (path.length ? this.pos.distanceTo(path[Math.min(this.next, path.length - 1)]) / 1000 : 0);
@@ -341,6 +419,7 @@
     game.__tdEnhanced = true;
     const settings = readSettings();
     game.tdSettings = settings;
+    game.commandCenter = makeCommandCenter(game, game.level, settings);
     if (settings.rules.overrideLevelResources) {
       game.gold = Math.max(0, Number(settings.rules.startGold) || 0);
       game.lives = Math.max(1, Number(settings.rules.startLives) || 1);
@@ -466,6 +545,14 @@
         const def = settings.terrains[type] || settings.terrains.grass;
         if (def) item.material.color.set(colorHex(def.color, "#538f50"));
       });
+      let forestCount = 0, mountainCount = 0;
+      for (let r = 0; r < game.grid.rows; r++) for (let c = 0; c < game.grid.cols; c++) {
+        const key = game.grid.key(c, r);
+        if (game.grid.pathCells && game.grid.pathCells.has(key)) continue;
+        const type = (game.level.terrain && game.level.terrain[key]) || settings.rules.defaultTerrain || "grass";
+        if (type === "forest" && forestCount < 70) { addTerrainDecoration(game, c, r, type); forestCount++; }
+        else if (type === "mountain" && mountainCount < 55) { addTerrainDecoration(game, c, r, type); mountainCount++; }
+      }
     }
 
     let overlay = document.getElementById("td-health-overlay");
@@ -482,18 +569,18 @@
         overlay.innerHTML = "";
         return;
       }
-      const units = alive(game.enemies).concat(alive(game.towers));
+      const units = alive(game.enemies).concat(alive(game.towers), game.commandCenter && !game.commandCenter.dead ? [game.commandCenter] : []);
       const ids = new Set();
       const width = window.innerWidth, height = window.innerHeight;
       let html = "";
       units.forEach(function (unit, index) {
         if (!unit.pos || !unit.maxHp || !unit.pos.clone) return;
         const point = unit.pos.clone();
-        point.y += unit.isFriendlyUnit ? 1.2 : unit.cell ? 2.2 : 1.1;
+        point.y += unit.isCommandCenter ? 2.1 : unit.isFriendlyUnit ? 1.2 : unit.cell ? 2.2 : 1.1;
         if (point.project) point.project(game.view.camera);
         if (point.z < -1 || point.z > 1 || Math.abs(point.x) > 1.25 || Math.abs(point.y) > 1.25) return;
         const hp = clamp(unit.hp / unit.maxHp, 0, 1);
-        if (!unit.cell && !unit.isFriendlyUnit && hp > 0.995) return;
+        if (!unit.cell && !unit.isFriendlyUnit && !unit.isCommandCenter && hp > 0.995) return;
         const x = (point.x + 1) * width / 2, y = (1 - point.y) * height / 2;
         const id = "h" + index;
         ids.add(id);

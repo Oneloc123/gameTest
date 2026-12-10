@@ -10,7 +10,8 @@
     rules: {
       overrideLevelResources: false, startGold: 120, startLives: 10,
       enemySpeedMultiplier: 1, goldMultiplier: 1, canBuildOnPath: false,
-      defaultTerrain: "grass", showHealthBars: true, towerAggroRange: 9
+      defaultTerrain: "grass", showHealthBars: true, towerAggroRange: 9,
+      commandCenterEnabled: true, commandCenterHp: 500
     },
     towers: {
       arrow: { name: "Cung thủ", enabled: true, cost: 40, range: 5, damage: 12, cooldown: 0.6, projSpeed: 16, hp: 100, color: "#3fa7ff", targeting: "farthest" },
@@ -27,6 +28,8 @@
       dirt: { name: "Đất mềm", color: "#9b744c", buildable: true, speedMultiplier: 0.85, damagePerSecond: 0 },
       stone: { name: "Đá", color: "#858b96", buildable: true, speedMultiplier: 1.15, damagePerSecond: 0 },
       water: { name: "Nước", color: "#3278b6", buildable: false, speedMultiplier: 0.6, damagePerSecond: 0 },
+      forest: { name: "Rừng", color: "#285d3b", buildable: false, speedMultiplier: 0.8, damagePerSecond: 0 },
+      mountain: { name: "Núi", color: "#77818d", buildable: false, speedMultiplier: 0.55, damagePerSecond: 0 },
       lava: { name: "Dung nham", color: "#bd4b24", buildable: false, speedMultiplier: 1, damagePerSecond: 10 }
     },
     allies: {
@@ -94,6 +97,7 @@
     const nav = $("header nav");
     if (!nav) return;
     let settings = readSettings();
+    window.__TD_GAMEPLAY_SETTINGS__ = settings;
     let activePanel = "overview";
     let paintMode = false;
     let paintType = "grass";
@@ -170,6 +174,7 @@
       } else if (action === "reset") {
         if (confirm("Khôi phục cấu hình mặc định? Các thay đổi cấu hình gameplay tại trình duyệt này sẽ bị thay thế.")) {
           settings = clone(DEFAULTS);
+          window.__TD_GAMEPLAY_SETTINGS__ = settings;
           renderPanel();
           markDirty("Đã khôi phục mặc định. Nhấn Lưu cấu hình để hoàn tất.");
         }
@@ -220,6 +225,7 @@
     }
     function saveSettings() {
       try {
+        window.__TD_GAMEPLAY_SETTINGS__ = settings;
         localStorage.setItem("td_game_settings", JSON.stringify(settings));
         window.PUBLISHED_DATA = Object.assign({}, window.PUBLISHED_DATA || {}, { settings: clone(settings) });
         const status = $("#" + paintStatusId, root);
@@ -294,6 +300,7 @@
         const bundle = importBundle(await file.text());
         if (bundle.settings) {
           settings = merge(DEFAULTS, bundle.settings);
+          window.__TD_GAMEPLAY_SETTINGS__ = settings;
           localStorage.setItem("td_game_settings", JSON.stringify(settings));
           window.PUBLISHED_DATA = Object.assign({}, window.PUBLISHED_DATA || {}, { settings: clone(settings) });
         }
@@ -329,6 +336,8 @@
         html += card("Độ khó & chiến thuật", "Các hệ số áp dụng trong lúc chơi.", field("rules.enemySpeedMultiplier", "Tốc độ quái toàn cục", r.enemySpeedMultiplier, "number", { step: "0.1" }) +
           field("rules.goldMultiplier", "Hệ số vàng thưởng", r.goldMultiplier, "number", { step: "0.1" }) +
           field("rules.towerAggroRange", "Tầm phát hiện tháp của quái", r.towerAggroRange, "number", { step: "0.5" }) +
+          field("rules.commandCenterEnabled", "Mặc định bật cho màn mới", r.commandCenterEnabled !== false, "boolean") +
+          field("rules.commandCenterHp", "Máu chỉ huy mặc định", r.commandCenterHp || 500, "number") +
           field("rules.canBuildOnPath", "Cho phép xây tháp trên đường", r.canBuildOnPath, "boolean") +
           field("rules.showHealthBars", "Hiển thị thanh máu", r.showHealthBars, "boolean") +
           field("rules.defaultTerrain", "Địa hình mặc định", r.defaultTerrain, "select", Object.keys(settings.terrains).map(function (id) { return { value: id, label: (settings.terrains[id].name || id) + " (" + id + ")" }; })));
@@ -385,7 +394,7 @@
             field("terrains." + id + ".speedMultiplier", "Hệ số tốc độ quái", d.speedMultiplier == null ? 1 : d.speedMultiplier, "number", { step: "0.1" }) +
             field("terrains." + id + ".damagePerSecond", "Sát thương quái nhận mỗi giây", d.damagePerSecond || 0, "number", { step: "0.5" }), remove);
         });
-        html += '<div class="gp-paint-tools"><div><h3>Tô địa hình trên bản đồ</h3><p>Chọn loại đất, bật chế độ tô, chuyển sang tab Màn chơi và nhấp từng ô. Sau đó trở lại đây để lưu bản đồ.</p></div><label class="gp-field"><span>Loại đất sẽ tô</span><select id="gp-paint-type"></select></label><div class="gp-paint-actions"><button data-action="toggle-paint" class="' + (paintMode ? "on" : "") + '">' + (paintMode ? "Đang bật chế độ tô đất" : "Bật chế độ tô đất") + '</button><button data-action="save-terrain" class="pri">Lưu địa hình của màn</button></div></div>';
+        html += '<div class="gp-note"><b>Đổi địa hình trên bản đồ:</b> mở tab Màn chơi, chọn Chỉnh sửa ở màn cần sửa, chuyển sang chế độ “Tô địa hình”, chọn Nước, Rừng, Núi hoặc loại đất khác rồi bấm các ô muốn thay đổi. Lưu màn để áp dụng.</div>';
       } else if (activePanel === "allies") {
         html += sectionTitle("Quân lính & anh hùng", "Tạo đơn vị đồng minh, điều chỉnh giá mua, máu và sức chiến đấu.", '<div class="gp-heading-actions"><button data-action="add-soldier" class="pri">＋ Thêm lính</button><button data-action="add-hero" class="pri">＋ Thêm anh hùng</button></div>');
         html += '<div class="gp-card-grid">';

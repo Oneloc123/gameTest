@@ -21,6 +21,8 @@ export const TERRAINS = {
   dirt: { name: 'Đất mềm', color: '#9b744c', buildable: true, speedMultiplier: 0.85, damagePerSecond: 0 },
   stone: { name: 'Đá', color: '#858b96', buildable: true, speedMultiplier: 1.15, damagePerSecond: 0 },
   water: { name: 'Nước', color: '#3278b6', buildable: false, speedMultiplier: 0.6, damagePerSecond: 0 },
+  forest: { name: 'Rừng', color: '#285d3b', buildable: false, speedMultiplier: 0.8, damagePerSecond: 0 },
+  mountain: { name: 'Núi', color: '#77818d', buildable: false, speedMultiplier: 0.55, damagePerSecond: 0 },
   lava: { name: 'Dung nham', color: '#bd4b24', buildable: false, speedMultiplier: 1, damagePerSecond: 10 },
 };
 

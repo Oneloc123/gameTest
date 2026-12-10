@@ -5,11 +5,11 @@ export const LIMITS = { minSize: 6, maxSize: 20 };
 
 export function newLevel() {
   return { id: 'lv_' + Date.now().toString(36), name: 'Màn mới', cols: 12, rows: 12, tile: 2,
-           startGold: 100, startLives: 10, path: [], terrain: {}, waves: [[{ type: 'grunt', count: 5, gap: 1 }]] };
+           startGold: 100, startLives: 10, path: [], terrain: {}, commandCenter: { enabled: true, hp: 500 }, waves: [[{ type: 'grunt', count: 5, gap: 1 }]] };
 }
 
 export function normalizeLevel(l) {
-  return { ...newLevel(), ...l, tile: l.tile || 2, path: l.path || [], terrain: l.terrain || {}, waves: l.waves || [] };
+  return { ...newLevel(), ...l, tile: l.tile || 2, path: l.path || [], terrain: l.terrain || {}, commandCenter: l.commandCenter || { enabled: true, hp: 500 }, waves: l.waves || [] };
 }
 
 // Tập các ô nằm trên đường đi (đường chỉ gồm đoạn ngang/dọc giữa các điểm ngoặt)

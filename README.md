@@ -43,3 +43,9 @@ Trình duyệt chạy file trong `dist/`, nên sau khi sửa `src/` cần đóng
 - **Lưu cấu hình** ghi vào `localStorage` của trình duyệt admin. Muốn phát hành cho người chơi khác, bấm **Xuất cấu hình cho người chơi** hoặc nút xuất bản ở thanh trên cùng; thay file `data/published.js` bằng file vừa tải và deploy lại trang.
 - `src/gameplay-runtime.js` và `src/admin/GameplayAdmin.js` là các script mở rộng chạy trực tiếp trong trình duyệt. Chúng được nạp từ `play.html` và `admin.html`, nên không cần bundle lại hai script này khi chạy `npm run build`.
 - Mật khẩu admin vẫn là cơ chế phía client như phiên bản hiện tại; không dùng làm cơ chế bảo mật cho bản triển khai công khai. Muốn bảo vệ dữ liệu thực sự cần xác thực và lưu cấu hình ở backend.
+
+
+## Trình chỉnh sửa màn chơi mới
+- Tab **Màn chơi** hiển thị danh sách gọn. Bấm **Chỉnh sửa** hoặc **Tạo màn mới** để mở cửa sổ modal; các thuộc tính, lưới, địa hình và wave được chỉnh trong cùng cửa sổ có cuộn riêng.
+- Trong lưới modal, chọn **Vẽ đường** để đặt điểm xuất phát/điểm ngoặt/căn cứ; chọn **Tô địa hình** rồi chọn **Nước**, **Rừng**, **Núi** hoặc loại đất khác để tô từng ô. Chọn **Mặc định theo ô/đường đi** để xóa địa hình riêng của ô.
+- Công trình chỉ huy xuất hiện ở cuối đường và có thanh máu. Quái sẽ tấn công công trình khi đến gần; khi công trình bị phá hủy, trận đấu kết thúc. Có thể bật/tắt và cấu hình máu của công trình theo từng màn trong modal.
