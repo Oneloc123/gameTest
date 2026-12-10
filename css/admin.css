@@ -562,3 +562,6 @@ body.admin.function-modal-open { overflow-y:auto!important; }
   .admin .level-workspace-footer>div { width:100%; }
   .admin .level-workspace-footer>div button { flex:1 1 auto; }
 }
+
+.admin .level-save-state.is-pending { border-color:#8b7040; color:#ffe0a0; background:#60491f3d; }
+.admin .level-side-item .level-draft-tag { flex:0 0 auto; margin-left:auto; padding:4px 5px; border:1px solid #7d623b; border-radius:6px; color:#ffe0a0; background:#59431e55; font-size:9px; }
