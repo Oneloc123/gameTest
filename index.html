@@ -231,14 +231,20 @@ p{margin:4px 0}
 .map-status.current{background:#ffd35a33;color:var(--gold);border:1px solid #ffd35a66}
 .map-status.done{background:#6dff9c22;color:#6dff9c;border:1px solid #6dff9c44}
 
-/* Larger dialogue, portrait art and tactical core cards */
-.dlg-overlay{padding:clamp(12px,3vw,34px)}
-.dlg-box{max-width:min(1120px,96vw);padding:24px 30px;gap:26px}
-.dlg-portrait{width:136px;height:136px;flex:0 0 136px;border-radius:14px;overflow:hidden;padding:0;background:#171025}
-.dlg-portrait-image{display:block;width:100%;height:100%;object-fit:cover}
-.dlg-name{font-size:22px;margin-bottom:10px}
-.dlg-text{font-size:21px;line-height:1.65;min-height:90px;margin-bottom:14px}
-.dlg-hint{font-size:14px}
+/* Full-screen anime visual novel dialogue: artwork takes half of the screen */
+.dlg-overlay{position:absolute;inset:0;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:stretch;justify-content:stretch;gap:0;padding:0;overflow:hidden;cursor:pointer;background:linear-gradient(90deg,#08051112 0%,#08051122 42%,#090612ef 52%,#090612f8 100%);animation:fadeIn .3s}
+.dlg-box{display:contents}
+.dlg-portrait{grid-column:1;grid-row:1;position:relative;width:100%;height:100%;min-width:0;min-height:0;flex:none;display:block;overflow:hidden;border:0;border-radius:0;padding:0;background:#171025;box-shadow:none}
+.dlg-portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 65%,#0e0a19c9 100%),linear-gradient(0deg,#0e0a19aa,transparent 28%);pointer-events:none}
+.dlg-portrait-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:saturate(1.08) contrast(1.02);animation:portraitIn .6s ease-out}
+.dlg-content{grid-column:2;grid-row:1;align-self:end;position:relative;min-width:0;margin:0 clamp(16px,3vw,46px) clamp(22px,5vh,62px) clamp(4px,1vw,18px);padding:clamp(22px,3vw,42px);border:1px solid #d4a82c99;border-radius:18px;background:linear-gradient(145deg,#231a35ed,#100b1df5);box-shadow:0 16px 50px #0009,inset 0 1px 0 #ffffff18;backdrop-filter:blur(12px);z-index:2}
+.dlg-content::before{content:"";position:absolute;left:22px;right:22px;top:0;height:2px;background:linear-gradient(90deg,transparent,#ffd35a,transparent)}
+.dlg-name{font-family:Georgia,serif;font-weight:800;font-size:clamp(24px,2.4vw,36px);margin-bottom:16px;text-shadow:0 2px 16px #0009;letter-spacing:.4px}
+.dlg-text{color:var(--ink);font-size:clamp(17px,1.55vw,24px);line-height:1.8;margin-bottom:22px;min-height:0;white-space:pre-line;overflow-wrap:anywhere}
+.dlg-hint{font-size:13px;color:var(--acc);text-align:right;opacity:.95;letter-spacing:.4px}
+.dlg-hint::after{content:"";display:inline-block;width:9px;height:9px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);margin:0 5px 3px 12px;animation:hintBounce 1.1s ease-in-out infinite}
+@keyframes portraitIn{from{opacity:.4;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+@keyframes hintBounce{0%,100%{transform:translateY(-2px) rotate(45deg)}50%{transform:translateY(3px) rotate(45deg)}}
 .xp-chip{font-size:10px;color:#ffd35a;font-weight:700}
 .core-overlay{z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#080511ed;overflow-y:auto}
 .core-overlay h1{font-size:clamp(25px,4vw,42px)}
@@ -252,8 +258,25 @@ p{margin:4px 0}
 .core-picker{width:min(100%,560px);background:#231a35;border:1px solid #d4a82c;border-radius:16px;padding:22px;display:grid;gap:12px;text-align:left}
 .core-picker select{width:100%;padding:10px}
 .pan-hint{font-size:10px;color:#d9c69f;text-align:center;padding:2px 3px;max-width:82px;line-height:1.35}
-@media(max-width:900px){.dlg-box{flex-direction:row;align-items:flex-start;padding:16px;gap:14px}.dlg-portrait{width:96px;height:96px;flex-basis:96px}.dlg-name{font-size:19px}.dlg-text{font-size:17px;min-height:60px}.core-grid{grid-template-columns:1fr;max-width:520px}.core-card{min-height:0;display:grid;grid-template-columns:54px minmax(0,1fr);text-align:left;justify-items:start}.core-card .core-art{grid-row:span 3}}
-@media(max-width:520px){.dlg-box{flex-direction:column;align-items:center;text-align:center;padding:14px}.dlg-portrait{width:88px;height:88px;flex-basis:88px}.dlg-text{font-size:16px;min-height:0}.dlg-hint{text-align:center}}
+@media(max-width:900px){
+  .dlg-overlay{grid-template-columns:minmax(0,44fr) minmax(0,56fr);background:linear-gradient(90deg,#08051100 0%,#08051122 36%,#090612f2 48%,#090612f8 100%)}
+  .dlg-portrait{width:100%;height:100%;flex-basis:auto}
+  .dlg-content{margin:0 12px 16px 2px;padding:16px;border-radius:12px}
+  .dlg-name{font-size:clamp(19px,3vw,26px);margin-bottom:10px}
+  .dlg-text{font-size:clamp(14px,2.2vw,18px);line-height:1.6;margin-bottom:12px}
+  .dlg-hint{font-size:11px}
+  .core-grid{grid-template-columns:1fr;max-width:520px}
+  .core-card{min-height:0;display:grid;grid-template-columns:54px minmax(0,1fr);text-align:left;justify-items:start}
+  .core-card .core-art{grid-row:span 3}
+}
+@media(max-width:520px){
+  .dlg-overlay{grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
+  .dlg-content{margin:0 7px 10px 0;padding:12px 10px}
+  .dlg-portrait-image{object-position:43% 18%}
+  .dlg-name{font-size:19px}
+  .dlg-text{font-size:13px;line-height:1.5;margin-bottom:9px}
+  .dlg-hint{font-size:10px}
+}
 /* Codex */
 .codex-group{margin-bottom:10px}
 .codex-group h4{color:var(--gold);margin:6px 0;font-size:13px;padding-bottom:3px;border-bottom:1px solid var(--line)}
@@ -1061,26 +1084,35 @@ const PORTRAIT_STYLES={
 function portraitSvg(who){
   const p=PORTRAIT_STYLES[who]||PORTRAIT_STYLES.narrator;
   const hat=p.head==='helm'
-    ?'<path d="M39 55 L42 25 Q80 2 118 25 L121 58 L107 45 L53 45 Z" fill="'+p.armor+'" stroke="'+p.accent+'" stroke-width="4"/><path d="M48 43 H112 L104 54 H56 Z" fill="#27344c"/>'
+    ?'<path d="M75 120 L80 59 Q160 7 240 59 L245 124 L219 100 L101 100 Z" fill="'+p.armor+'" stroke="'+p.accent+'" stroke-width="6"/><path d="M92 99 H228 L209 119 H111 Z" fill="#27344c"/><path d="M132 78 L160 64 L188 78" fill="none" stroke="#f8e6b0" stroke-width="5"/>'
     :p.head==='crown'
-    ?'<path d="M48 40 L38 17 L60 30 L80 8 L100 30 L122 17 L112 43 Z" fill="'+p.accent+'" stroke="#fff0b3" stroke-width="2"/>'
+    ?'<path d="M97 91 L77 42 L121 66 L160 20 L199 66 L243 42 L223 94 Z" fill="'+p.accent+'" stroke="#fff0b3" stroke-width="5"/><circle cx="160" cy="55" r="9" fill="#74ceff"/>'
     :p.head==='hood'
-    ?'<path d="M31 83 Q22 22 80 17 Q138 22 129 83 L114 57 L46 57 Z" fill="'+p.cloak+'" stroke="'+p.accent+'" stroke-width="3"/>'
+    ?'<path d="M58 190 Q27 55 160 35 Q293 55 262 190 L231 135 L89 135 Z" fill="'+p.cloak+'" stroke="'+p.accent+'" stroke-width="5"/>'
     :p.head==='mage'
-    ?'<path d="M42 44 L72 7 L104 43 Z" fill="'+p.cloak+'" stroke="'+p.accent+'" stroke-width="3"/><path d="M33 46 Q80 33 126 46 L116 54 H44 Z" fill="'+p.accent+'"/>'
+    ?'<path d="M84 113 L143 18 L201 113 Z" fill="'+p.cloak+'" stroke="'+p.accent+'" stroke-width="5"/><path d="M64 119 Q160 93 256 119 L232 139 H88 Z" fill="'+p.accent+'"/><circle cx="160" cy="89" r="11" fill="#e9d7ff"/>'
     :p.head==='band'
-    ?'<path d="M43 38 Q80 9 117 38 L113 52 H47 Z" fill="'+p.hair+'"/><path d="M44 45 H116 L111 54 H49 Z" fill="'+p.accent+'"/>'
-    :'<path d="M42 42 L48 18 L67 31 L80 10 L93 31 L112 18 L118 43 Z" fill="'+p.accent+'" stroke="#f8df9d" stroke-width="2"/>';
-  const beard=p.beard?'<path d="M51 94 Q80 116 109 94 L101 119 L80 133 L59 119 Z" fill="'+p.beard+'"/>':'';
-  const hair=p.head==='helm'?'':'<path d="M42 56 Q35 32 56 30 Q80 12 104 30 Q125 35 118 63 L111 85 L102 52 Q80 40 58 52 L51 84 Z" fill="'+p.hair+'"/>';
-  const extra=who==='aldric'?'<path d="M75 28 L80 18 L85 28 L80 72 Z" fill="'+p.accent+'"/>'
-    :who==='elara'?'<circle cx="80" cy="31" r="8" fill="#fff0a7" stroke="'+p.accent+'" stroke-width="3"/>'
-    :who==='lyra'?'<circle cx="112" cy="65" r="9" fill="#bb8aff" opacity=".8"/><path d="M111 51 L116 63 L128 66 L116 70 L111 82 L107 70 L95 66 L107 63 Z" fill="#e5d8ff"/>'
-    :who==='malakar'?'<path d="M44 50 L24 29 L45 35 L54 48 M116 50 L136 29 L115 35 L106 48" fill="#d34643"/>'
-    :who==='cedric'?'<path d="M28 91 Q43 69 53 76" fill="none" stroke="'+p.accent+'" stroke-width="5"/>'
-    :who==='rowan'?'<path d="M45 49 L114 49" stroke="'+p.accent+'" stroke-width="6"/>'
-    :'<path d="M50 65 L36 52 L39 78 M110 65 L124 52 L121 78" stroke="'+p.accent+'" stroke-width="3" fill="none"/>';
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.bg+'"/><stop offset="1" stop-color="#100c1a"/></linearGradient><linearGradient id="cloak" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.cloak+'"/><stop offset="1" stop-color="'+p.armor+'"/></linearGradient></defs><rect width="160" height="160" rx="18" fill="url(#bg)"/><circle cx="80" cy="67" r="55" fill="'+p.accent+'" opacity=".12"/><path d="M20 160 Q24 112 56 104 L104 104 Q136 112 140 160 Z" fill="url(#cloak)" stroke="'+p.accent+'" stroke-width="3"/><path d="M54 105 L80 135 L106 105 L115 160 H45 Z" fill="'+p.armor+'" opacity=".95"/><path d="M64 96 H96 V119 Q80 134 64 119 Z" fill="'+p.skin+'"/>'+beard+'<ellipse cx="80" cy="65" rx="38" ry="45" fill="'+p.skin+'" stroke="#6a3a39" stroke-width="2"/>'+hair+hat+'<path d="M47 62 Q57 52 68 60 M92 60 Q104 52 113 62" fill="none" stroke="'+p.hair+'" stroke-width="6" stroke-linecap="round"/><ellipse cx="64" cy="68" rx="5" ry="4" fill="'+p.eyes+'"/><ellipse cx="97" cy="68" rx="5" ry="4" fill="'+p.eyes+'"/><circle cx="65" cy="67" r="1.5" fill="#fff"/><circle cx="98" cy="67" r="1.5" fill="#fff"/><path d="M80 69 L75 83 L83 85" fill="none" stroke="#a56e64" stroke-width="3" stroke-linecap="round"/><path d="M68 93 Q80 99 92 92" fill="none" stroke="#7b393e" stroke-width="3" stroke-linecap="round"/>'+extra+'<path d="M25 148 L37 136 L45 160 M135 148 L123 136 L115 160" stroke="'+p.accent+'" stroke-width="3" fill="none"/></svg>';
+    ?'<path d="M79 100 Q160 38 241 100 L232 124 H88 Z" fill="'+p.hair+'"/><path d="M82 111 H238 L222 131 H98 Z" fill="'+p.accent+'"/>'
+    :'<path d="M78 109 L93 49 L129 77 L160 23 L191 77 L227 49 L242 109 Z" fill="'+p.accent+'" stroke="#f8df9d" stroke-width="5"/>';
+  const beard=p.beard?'<path d="M99 234 Q160 285 221 234 L202 295 L160 320 L118 295 Z" fill="'+p.beard+'"/>':'';
+  const hair=p.head==='helm'?'':'<path d="M81 143 Q64 72 113 67 Q160 28 207 67 Q256 80 239 151 L224 202 L208 132 Q160 103 112 132 L96 202 Z" fill="url(#hair)" stroke="'+p.hair+'" stroke-width="4"/>';
+  const hairLines='<path d="M91 111 Q111 67 137 72 M112 111 Q145 57 164 61 M165 62 Q209 65 231 111 M88 133 Q76 171 94 205 M232 131 Q249 172 225 210" fill="none" stroke="'+p.hair+'" stroke-width="7" stroke-linecap="round" opacity=".92"/>';
+  const extra=who==='aldric'
+    ?'<path d="M150 58 L160 40 L170 58 L160 105 Z" fill="'+p.accent+'"/><path d="M52 315 L78 285 L103 340 M268 315 L242 285 L217 340" fill="none" stroke="'+p.accent+'" stroke-width="8"/>'
+    :who==='elara'
+    ?'<circle cx="160" cy="50" r="13" fill="#fff0a7" stroke="'+p.accent+'" stroke-width="5"/><path d="M61 134 Q23 193 58 255 M259 134 Q297 193 262 255" fill="none" stroke="#6fa9e9" stroke-width="8"/>'
+    :who==='lyra'
+    ?'<circle cx="246" cy="162" r="19" fill="#bb8aff" opacity=".8"/><path d="M246 135 L254 154 L274 162 L254 170 L246 190 L238 170 L218 162 L238 154 Z" fill="#e5d8ff"/><path d="M44 134 Q11 170 32 204 M276 134 Q309 170 288 204" fill="none" stroke="#c2a0ff" stroke-width="6"/>'
+    :who==='malakar'
+    ?'<path d="M83 129 L44 82 L86 99 L109 125 M237 129 L276 82 L234 99 L211 125" fill="#d34643" stroke="#641a2b" stroke-width="5"/>'
+    :who==='cedric'
+    ?'<path d="M44 237 Q67 189 99 203 M276 237 Q253 189 221 203" fill="none" stroke="'+p.accent+'" stroke-width="8"/>'
+    :who==='rowan'
+    ?'<path d="M77 110 L242 110" stroke="'+p.accent+'" stroke-width="9"/><path d="M62 322 L85 284 L111 337 M258 322 L235 284 L209 337" fill="none" stroke="'+p.accent+'" stroke-width="7"/>'
+    :'<path d="M97 165 L61 133 L69 193 M223 165 L259 133 L251 193" stroke="'+p.accent+'" stroke-width="6" fill="none"/>';
+  const ornaments='<circle cx="160" cy="175" r="138" fill="'+p.accent+'" opacity=".10"/><circle cx="160" cy="175" r="115" fill="none" stroke="'+p.accent+'" stroke-width="2" opacity=".25"/><path d="M295 68 L305 88 L328 92 L311 108 L315 131 L295 120 L275 131 L279 108 L262 92 L285 88 Z" fill="'+p.accent+'" opacity=".25"/>';
+  const eyes='<path d="M105 164 Q132 141 151 162 Q130 187 105 164 Z" fill="#fff"/><path d="M169 162 Q191 141 216 164 Q191 187 169 162 Z" fill="#fff"/><ellipse cx="130" cy="164" rx="11" ry="14" fill="'+p.eyes+'"/><ellipse cx="191" cy="164" rx="11" ry="14" fill="'+p.eyes+'"/><ellipse cx="133" cy="160" rx="4" ry="6" fill="#fff"/><ellipse cx="194" cy="160" rx="4" ry="6" fill="#fff"/><circle cx="125" cy="170" r="3" fill="#100c1a"/><circle cx="186" cy="170" r="3" fill="#100c1a"/><path d="M101 158 Q127 139 151 155 M169 155 Q196 139 220 158" fill="none" stroke="'+p.hair+'" stroke-width="8" stroke-linecap="round"/>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.bg+'"/><stop offset=".58" stop-color="#171126"/><stop offset="1" stop-color="#070510"/></linearGradient><linearGradient id="cloak" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.cloak+'"/><stop offset="1" stop-color="'+p.armor+'"/></linearGradient><radialGradient id="face"><stop stop-color="'+p.skin+'"/><stop offset="1" stop-color="'+p.skin+'" stop-opacity=".82"/></radialGradient><linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.hair+'"/><stop offset=".52" stop-color="'+p.hair+'"/><stop offset="1" stop-color="#24172c"/></linearGradient></defs><rect width="320" height="420" fill="url(#bg)"/>'+ornaments+'<path d="M18 420 Q23 312 84 283 L236 283 Q297 312 302 420 Z" fill="url(#cloak)" stroke="'+p.accent+'" stroke-width="5"/><path d="M103 282 L160 344 L217 282 L237 420 H83 Z" fill="'+p.armor+'" opacity=".96"/><path d="M126 255 H194 V305 Q160 331 126 305 Z" fill="'+p.skin+'"/><path d="M66 420 L99 337 L132 357 L160 391 L188 357 L221 337 L254 420" fill="none" stroke="'+p.accent+'" stroke-width="5" opacity=".82"/><path d="M80 143 Q65 78 113 65 Q160 25 207 65 Q255 78 240 143 L228 251 Q215 298 160 307 Q105 298 92 251 Z" fill="url(#hair)" stroke="'+p.hair+'" stroke-width="4"/><ellipse cx="160" cy="177" rx="66" ry="89" fill="url(#face)" stroke="#6a3a39" stroke-width="2"/>'+beard+hair+hat+'<path d="M100 203 Q84 224 101 239 M220 203 Q236 224 219 239" fill="none" stroke="#d88d87" stroke-width="4" opacity=".45"/>'+eyes+'<path d="M160 173 L151 201 L164 205" fill="none" stroke="#a56e64" stroke-width="4" stroke-linecap="round"/><path d="M139 224 Q160 240 181 223 Q160 253 139 224 Z" fill="#8b4651"/><path d="M145 223 Q160 231 175 223" fill="none" stroke="#f9d0c6" stroke-width="3"/><path d="M103 194 Q115 203 127 194 M193 194 Q205 203 217 194" fill="none" stroke="#ef9aa3" stroke-width="6" opacity=".55"/>'+hairLines+extra+'<path d="M17 380 L30 361 L43 380 L30 399 Z M303 380 L290 361 L277 380 L290 399 Z" fill="'+p.accent+'" opacity=".9"/><rect x="8" y="8" width="304" height="404" rx="10" fill="none" stroke="'+p.accent+'" stroke-width="2" opacity=".75"/></svg>';
 }
 function portraitSrc(who){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(portraitSvg(who))}
 function dialogueBox(){
