@@ -35,9 +35,12 @@ export class LevelStore {
     const campaigns = (await this.listCampaigns(true)).filter(c => c.id !== 'default');
     const ids = new Set(campaigns.flatMap(c => c.levelIds));
     const levels = (await this.listLevels()).filter(l => ids.has(l.id) && l.id !== 'default');
-    return { levels, campaigns };
+    let settings = {};
+    try { settings = JSON.parse(localStorage.getItem('td_game_settings') || '{}'); } catch {}
+    return { levels, campaigns, settings };
   }
   async importBundle(b) {
+    if (b.settings) write('td_game_settings', b.settings);
     for (const l of b.levels || []) await this.saveLevel(l);
     for (const c of b.campaigns || []) await this.saveCampaign(c);
   }

@@ -19,6 +19,9 @@ async function main() {
   if (!level) { location.replace('index.html'); return; }
 
   const game = new Game(document.getElementById('game'), level);
+  // Runtime extension dùng các tham chiếu này để nạp cấu hình gameplay đã xuất bản.
+  window.__TD_GAME__ = game;
+  window.__TD_LEVEL__ = level;
   game.addSystem(new WaveSystem()).addSystem(new BuildSystem());
   const hasNext = campaign && idx + 1 < campaign.levelIds.length;
   new HUD(game, document.getElementById('hud'), {

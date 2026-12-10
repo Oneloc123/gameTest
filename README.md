@@ -33,3 +33,13 @@ Trình duyệt chạy file trong `dist/`, nên sau khi sửa `src/` cần đóng
 - Đăng cho mọi người: Admin → "Xuất published.js" → ghi đè `data/published.js` rồi deploy.
 - Mật khẩu admin chạy ở client nên KHÔNG an toàn. Khi cần thật sự: viết backend, chỉ đổi `LevelStore.js` (gọi API) và thay cổng đăng nhập.
 - Muốn thêm trường vào màn (vd. giới hạn loại tháp): thêm vào `schema.js` + form `LevelEditor.js` + đọc ở nơi dùng.
+
+
+## Cấu hình gameplay trong Admin
+- Mở `admin.html`, đăng nhập admin rồi chọn **Cấu hình game**. Các mục gồm luật chơi, pháo, quái, địa hình, lính và anh hùng.
+- Mỗi pháo có thể cấu hình giá, sát thương, tầm bắn, nhịp bắn, màu và máu. Quái có thể đi theo đường, đi tự do hướng về căn cứ hoặc săn tháp; có thể bật/tắt khả năng tấn công và phá hủy tháp.
+- Địa hình hỗ trợ màu riêng, cấm/cho xây tháp, điều chỉnh tốc độ và sát thương theo thời gian. Trong mục Địa hình, chọn loại đất, bật chế độ tô, mở tab Màn chơi và bấm các ô cần đổi; trở lại phần cấu hình để lưu địa hình của màn.
+- Có thể thêm loại pháo, quái, địa hình, lính và anh hùng. Wave của từng màn có thể sử dụng các loại quái đã tạo trong cấu hình admin.
+- **Lưu cấu hình** ghi vào `localStorage` của trình duyệt admin. Muốn phát hành cho người chơi khác, bấm **Xuất cấu hình cho người chơi** hoặc nút xuất bản ở thanh trên cùng; thay file `data/published.js` bằng file vừa tải và deploy lại trang.
+- `src/gameplay-runtime.js` và `src/admin/GameplayAdmin.js` là các script mở rộng chạy trực tiếp trong trình duyệt. Chúng được nạp từ `play.html` và `admin.html`, nên không cần bundle lại hai script này khi chạy `npm run build`.
+- Mật khẩu admin vẫn là cơ chế phía client như phiên bản hiện tại; không dùng làm cơ chế bảo mật cho bản triển khai công khai. Muốn bảo vệ dữ liệu thực sự cần xác thực và lưu cấu hình ở backend.

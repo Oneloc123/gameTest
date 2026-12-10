@@ -5,6 +5,7 @@ import { Projectile } from './Projectile.js';
 export class Tower {
   constructor(game, def, cell) {
     this.game = game; this.def = def; this.cell = cell; this.cd = 0; this.dead = false;
+    this.maxHp = Math.max(1, Number(def.hp) || 100); this.hp = this.maxHp;
     this.pos = game.grid.toWorld(...cell);
     this.mesh = createTowerMesh(def);
     this.mesh.position.copy(this.pos);
@@ -19,6 +20,15 @@ export class Tower {
     }
     return best;
   }
+  takeDamage(amount) {
+    if (this.dead) return;
+    this.hp -= Math.max(0, Number(amount) || 0);
+    if (this.hp <= 0) {
+      this.dead = true;
+      this.game.grid.occupied.delete(this.game.grid.key(this.cell[0], this.cell[1]));
+    }
+  }
+
   update(dt) {
     this.cd -= dt;
     const t = this.findTarget();

@@ -11,6 +11,10 @@ if (!allowed) {
   const store = new LevelStore();
   const levels = new LevelEditor(store, document.getElementById('levels'));
   const camps = new CampaignEditor(store, document.getElementById('camps'));
+  // Cho phần cấu hình gameplay dùng lại editor và kho dữ liệu đang mở.
+  window.__TD_LEVEL_STORE__ = store;
+  window.__TD_LEVEL_EDITOR__ = levels;
+  window.__TD_CAMPAIGN_EDITOR__ = camps;
 
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
     document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
