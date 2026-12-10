@@ -210,6 +210,28 @@ p{margin:4px 0}
 .dlg-text{color:var(--ink);font-size:15px;line-height:1.5;margin-bottom:8px;min-height:48px}
 .dlg-hint{font-size:12px;color:var(--acc);text-align:right;opacity:.85}
 
+/* Interactive fantasy-continent campaign map */
+.map-view{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.campaign-map{position:relative;isolation:isolate;flex:1;min-height:0;overflow:hidden;margin-top:4px;border-radius:16px;border:1px solid #b99a5b88;background:#102b35;box-shadow:inset 0 0 70px #06151ccc,0 8px 28px #0006}
+.continent-layer{position:absolute;inset:0;transform:scale(var(--map-scale,1));transform-origin:var(--map-origin-x,50%) var(--map-origin-y,50%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.continent-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chapter-point{position:absolute;z-index:3;left:var(--px);top:var(--py);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;padding:0;min-width:50px;max-width:130px;white-space:normal;color:#fff1c1;text-shadow:0 2px 4px #10101a;font-size:clamp(9px,.9vw,12px);line-height:1.2}
+.chapter-point:hover{background:transparent;transform:translate(-50%,-50%) scale(1.08)}
+.chapter-point .point-icon{display:grid;place-items:center;width:clamp(30px,3vw,42px);height:clamp(30px,3vw,42px);border-radius:50%;font-size:clamp(17px,1.6vw,25px);background:linear-gradient(145deg,#64502b,#241c22);border:2px solid #9a8764;box-shadow:0 4px 12px #0008}
+.chapter-point.unlocked .point-icon{border-color:#e7c86d;background:linear-gradient(145deg,#a77b30,#443015);box-shadow:0 0 16px #ffd35a70,0 4px 12px #0009}
+.chapter-point.completed .point-icon{border-color:#8ed6a2;background:linear-gradient(145deg,#347653,#163b38)}
+.chapter-point.current .point-icon{outline:2px solid #ffe89a;outline-offset:3px}
+.chapter-point .point-name{padding:3px 5px;border-radius:5px;background:#102021d9;max-width:130px;text-align:center;border:1px solid #d5bb7a55}
+.chapter-point.locked .point-icon{filter:grayscale(.8);opacity:.82}
+.map-detail{position:absolute;z-index:6;right:14px;bottom:14px;width:min(360px,40%);max-height:66%;overflow:auto;padding:15px;border-radius:14px;border:1px solid #e0c47d;background:linear-gradient(145deg,#20172ded,#0e1722f5);box-shadow:0 12px 35px #0009;backdrop-filter:blur(10px)}
+.map-detail h2{color:#ffd875;font-family:Georgia,serif;font-size:clamp(17px,1.7vw,25px);margin:6px 0}
+.map-detail p{color:#e1d8c3;font-size:12px;line-height:1.55;margin:6px 0 10px}
+.map-meta{display:flex;gap:7px;flex-wrap:wrap;color:#f4d78c;font-size:11px}
+.map-detail .row{margin-top:10px}
+.map-detail button{padding:7px 10px}
+.map-legend{position:absolute;z-index:4;left:14px;bottom:14px;max-width:min(280px,40%);padding:9px 12px;border:1px solid #d8c18666;border-radius:10px;background:#0b1b25d9;color:#e6dfc8;font-size:11px;line-height:1.5;pointer-events:none;backdrop-filter:blur(6px)}
+.map-legend b{color:#ffe091}
+@media(max-width:720px){.chapter-point{min-width:38px;font-size:8px;gap:2px}.chapter-point .point-icon{width:28px;height:28px;font-size:16px}.chapter-point .point-name{max-width:70px;padding:2px 3px;font-size:8px}.map-detail{right:8px;bottom:8px;width:min(270px,58%);max-height:50%;padding:10px}.map-detail p{font-size:11px}.map-legend{left:8px;bottom:8px;max-width:37%;font-size:9px;padding:7px}}
 /* Map */
 .map-view{flex:1;display:flex;flex-direction:column;min-height:0}
 .map-grid{flex:1;display:grid;gap:14px;padding:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
@@ -1019,7 +1041,7 @@ const avatar=(glyph,color,cls='')=>{const a=h('div',{className:'avatar '+cls});
   a.style.background=`radial-gradient(circle at 30% 30%, ${color}, ${color}88)`;
   a.append(svg(glyph,cls==='lg'?36:cls==='sm'?14:24));return a};
 
-let tab='menu',speed=1,kind='heroes',sel=0,lv=0,demo=null,sub=0,backup=false,test='dummy';
+let tab='map',selectedMapChapter=-1,speed=1,kind='heroes',sel=0,lv=0,demo=null,sub=0,backup=false,test='dummy';
 const sell=()=>{G.gold+=byId('heroes',pick.id).cost*3**(pick.level-1);G.bag.push(...pick.items);G.roster=G.roster.filter(u=>u!==pick);pick=null;sfx(300)};
 const reroll=()=>{if(G.gold>=2){G.gold-=2;G.lock=false;roll();sfx(440)}};
 const buyXp=()=>{if(G.gold>=4&&G.lvl<8){G.gold-=4;gainXp(4);sfx(740)}};
@@ -1257,29 +1279,57 @@ function menuView(){
 }
 
 /* ==== MAP ==== */
+
+const MAP_POSITIONS=[{x:20,y:60},{x:39,y:34},{x:66,y:27},{x:79,y:65},{x:27,y:31},{x:50,y:19},{x:56,y:47},{x:36,y:72},{x:60,y:74},{x:84,y:43},{x:14,y:43},{x:45,y:56},{x:72,y:49},{x:31,y:49},{x:91,y:57},{x:55,y:61},{x:67,y:17},{x:23,y:75},{x:76,y:80}];
+const CONTINENT_SVG='<svg class="continent-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-label="Bản đồ lục địa giả tưởng"><defs><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1d5662"/><stop offset=".55" stop-color="#133c4d"/><stop offset="1" stop-color="#0b2639"/></linearGradient><linearGradient id="land" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#e7d9a8"/><stop offset=".45" stop-color="#c5bd87"/><stop offset="1" stop-color="#8d9e73"/></linearGradient><pattern id="waves" width="94" height="51" patternUnits="userSpaceOnUse"><path d="M5 12q15 -8 30 0t30 0M30 37q15 -8 30 0t30 0" fill="none" stroke="#8bc4c8" stroke-width="1" opacity=".22"/></pattern><pattern id="paper" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M4 7l4 2m14 12l5 -2m-2 15l4 1" stroke="#645c40" stroke-width="1" opacity=".18"/></pattern><linearGradient id="mount" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#faf0d0"/><stop offset=".45" stop-color="#9a9483"/><stop offset="1" stop-color="#4e5b5b"/></linearGradient></defs><rect width="1200" height="760" fill="url(#sea)"/><rect width="1200" height="760" fill="url(#waves)"/><path d="M158 132L240 85 333 97 383 64 470 83 535 66 610 94 681 76 746 105 827 96 875 146 953 164 1005 224 1080 265 1045 328 1092 382 1036 438 1015 506 943 543 914 604 843 640 782 691 691 668 635 695 566 655 486 676 423 645 344 661 296 624 229 607 196 558 135 525 160 470 116 424 132 364 111 315 143 272 121 220z" fill="url(#land)" stroke="#e9d9a9" stroke-width="8" stroke-linejoin="round"/><path d="M158 132L240 85 333 97 383 64 470 83 535 66 610 94 681 76 746 105 827 96 875 146 953 164 1005 224 1080 265 1045 328 1092 382 1036 438 1015 506 943 543 914 604 843 640 782 691 691 668 635 695 566 655 486 676 423 645 344 661 296 624 229 607 196 558 135 525 160 470 116 424 132 364 111 315 143 272 121 220z" fill="url(#paper)" opacity=".7"/><g fill="url(#mount)" stroke="#716f61" stroke-width="2" stroke-linejoin="round"><path d="M301 171l42 -80 48 80-28 -18-20 26-17 -19z"/><path d="M363 155l54 -86 58 95-32 -25-20 21-22 -18-19 24z"/><path d="M447 157l52 -83 56 91-31 -20-22 20-20 -18-20 23z"/><path d="M520 151l44 -66 49 84-26 -20-23 19-20 -19z"/><path d="M581 164l52 -80 56 87-30 -17-24 20-20 -18-19 20z"/><path d="M650 159l43 -72 50 83-25 -19-19 19-22 -17-17 18z"/><path d="M723 178l39 -61 44 72-26 -16-18 16-19 -14z"/></g><path d="M358 163C395 211 335 243 388 285S472 329 450 378 506 453 489 501 543 566 602 603" fill="none" stroke="#477e80" stroke-width="17" opacity=".35"/><path d="M358 163C395 211 335 243 388 285S472 329 450 378 506 453 489 501 543 566 602 603" fill="none" stroke="#70b9c2" stroke-width="10" stroke-linecap="round"/><path d="M358 163C395 211 335 243 388 285S472 329 450 378 506 453 489 501 543 566 602 603" fill="none" stroke="#d7ece0" stroke-width="2" opacity=".7" stroke-dasharray="4 12"/><g fill="#376849" stroke="#335b40" stroke-width="2"><path d="M228 241l16 -31 16 31z M253 261l16 -31 16 31z M295 237l16 -31 16 31z M320 267l16 -31 16 31z M280 292l16 -31 16 31z M351 313l16 -31 16 31z M225 365l16 -31 16 31z M255 391l16 -31 16 31z M300 366l16 -31 16 31z M330 399l16 -31 16 31z M372 424l16 -31 16 31z M395 468l16 -31 16 31z M435 425l16 -31 16 31z M536 281l16 -31 16 31z M563 304l16 -31 16 31z M594 281l16 -31 16 31z M626 312l16 -31 16 31z M680 320l16 -31 16 31z M716 348l16 -31 16 31z M758 335l16 -31 16 31z M785 366l16 -31 16 31z M817 397l16 -31 16 31z M842 422l16 -31 16 31z M886 443l16 -31 16 31z M899 482l16 -31 16 31z"/></g><path d="M805 369l75 -49 93 36 38 69-59 86-70 -18-47 35-45 -61z" fill="#b18b69" opacity=".85"/><path d="M885 377l53 -94 52 94-23 -16-28 10-26 -13z" fill="#54474a" stroke="#46363a" stroke-width="4"/><path d="M918 306l20 -23 19 23-19 -7z" fill="#ed7954"/><path d="M275 539q100 -45 172 -9t119 78 84 11" fill="none" stroke="#e6c47e" stroke-width="5" stroke-dasharray="9 8"/><path d="M455 370Q573 318 674 370T857 440" fill="none" stroke="#e4c783" stroke-width="4" stroke-dasharray="10 8"/><path d="M389 284Q581 247 734 299T934 379" fill="none" stroke="#e4c783" stroke-width="4" stroke-dasharray="10 8"/><g fill="#8c4d37" stroke="#f4dfb2" stroke-width="3"><path d="M239 340v-29h11v29h12v-40h12v40h13v-27h11v27h8v14h-67z"/><path d="M691 381v-24h10v24h12v-34h10v34h12v-24h10v24h7v13h-61z"/></g><g transform="translate(1090 105)" stroke="#f1ddae" fill="none" stroke-width="3"><circle r="42"/><circle r="30" opacity=".6"/><path d="M0 -50L12 0 0 50 -12 0z" fill="#e7d9a8"/><path d="M-50 0L0 -12 50 0 0 12z" fill="#7b9e8c"/><circle r="5" fill="#e7d9a8"/><text x="0" y="-59" text-anchor="middle" fill="#fff0cb" stroke="none" font-size="18">N</text></g><g fill="#4f4937" font-family="Georgia,serif" font-style="italic"><text x="425" y="235" font-size="28" letter-spacing="3">Dãy Núi Nguyệt Quang</text><text x="239" y="451" font-size="24" letter-spacing="2">Rừng Cổ Thụ</text><text x="675" y="477" font-size="27" letter-spacing="2">Đồng Bằng Vương Miện</text><text x="832" y="529" font-size="24" letter-spacing="2">Vùng Đất Tro Tàn</text><text x="411" y="614" font-size="22" letter-spacing="2">Đầm Lầy Lam Ngọc</text></g><g fill="#cce5e7" font-family="Georgia,serif" font-size="22" font-style="italic" letter-spacing="3"><text x="38" y="118">BIỂN SƯƠNG MÙ</text><text x="825" y="716">VỰC BIỂN PHƯƠNG NAM</text></g><rect x="11" y="11" width="1178" height="738" rx="14" fill="none" stroke="#e4d4a5" stroke-width="4" opacity=".8"/></svg>';
+
 function mapView(){
   const allDone=progress.completed.length>=CHAPTERS.length;
-  app.append(h('div',{className:'screen'},cv,
-    h('div',{className:'hud'},home(),h('b',{textContent:'Bản Đồ Chiến Dịch'}),
-      h('span',{textContent:`Đã hoàn thành ${progress.completed.length}/${CHAPTERS.length}`}),
-      btn('↺ Chơi Lại Từ Đầu / Xóa Lưu',restartCampaignFromBeginning),
-      btn('🏟 Đấu Tự Do',act(()=>{angle=0;newGame();tab='play'}))),
-    h('div',{className:'map-view'},
-      allDone&&h('div',{className:'box',style:'margin:16px;text-align:center;border-color:var(--gold)'},
-        h('h3',{style:'color:var(--gold)',textContent:'🎉 Chiến Dịch Hoàn Thành!'}),
-        h('p',{textContent:'Bạn đã bảo vệ vương quốc và chứng minh tình yêu vượt qua mọi bóng tối. Hãy tiếp tục chinh phục Đấu Trường Tự Do!'})),
-      h('div',{className:'map-grid'},...CHAPTERS.map((ch,i)=>{
-        const unlocked=i<=progress.unlocked,completed=progress.completed.includes(i);
-        const current=unlocked&&!completed;
-        return h('div',{className:'map-card'+(unlocked?'':' locked')+(completed?' completed':'')+(current?' current':''),
-          onclick:unlocked?act(()=>startChapter(i)):null},
-          !unlocked&&h('div',{className:'map-lock',textContent:'🔒'}),
-          h('div',{className:'map-thumb',textContent:ch.icon}),
-          h('div',{className:'map-title',textContent:`${i+1}. ${ch.name}`}),
-          h('div',{className:'map-desc',textContent:`${unlocked?ch.desc:'Hoàn thành chương trước để mở khóa.'} · Vàng chương: +${Math.max(0,Number(ch.gold)||0)}`}),
-          unlocked&&h('div',{className:`map-status ${completed?'done':current?'current':'new'}`,
-            textContent:completed?'✓ Hoàn Thành':current?'▶ Sẵn Sàng':'Mở Khóa'}));
-      })))));
+  if(!Number.isInteger(selectedMapChapter)||selectedMapChapter>=CHAPTERS.length)selectedMapChapter=-1;
+  const selectedIndex=selectedMapChapter;
+  const selected=selectedIndex>=0?CHAPTERS[selectedIndex]:null;
+  const pos=selected?MAP_POSITIONS[selectedIndex%MAP_POSITIONS.length]:{x:50,y:50};
+  const layer=h('div',{className:'continent-layer',style:'--map-scale:'+(selected?'1.6':'1')+';--map-origin-x:'+pos.x+'%;--map-origin-y:'+pos.y+'%'});
+  layer.innerHTML=CONTINENT_SVG;
+  CHAPTERS.forEach((ch,i)=>{
+    const p=MAP_POSITIONS[i%MAP_POSITIONS.length];
+    const unlocked=i<=progress.unlocked,completed=progress.completed.includes(ch.id);
+    const node=h('button',{className:'chapter-point'+(unlocked?' unlocked':' locked')+(completed?' completed':'')+(i===selectedIndex?' current':''),style:'--px:'+p.x+'%;--py:'+p.y+'%',title:ch.name,onclick:()=>{selectedMapChapter=i;render()}});
+    node.append(h('span',{className:'point-icon',textContent:completed?'✓':ch.icon||'✦'}));
+    node.append(h('span',{className:'point-name',textContent:(i+1)+'. '+ch.name}));
+    if(!unlocked)node.append(h('span',{textContent:'🔒'}));
+    layer.append(node);
+  });
+  const header=h('div',{className:'hud'});
+  header.append(home(),h('b',{textContent:'Bản Đồ Lục Địa — Chiến Dịch'}));
+  header.append(h('span',{textContent:'Màn '+Math.min(progress.unlocked+1,CHAPTERS.length)+'/'+CHAPTERS.length+' · Đã hoàn thành '+progress.completed.length}));
+  if(selected)header.append(btn('↩ Toàn Cảnh',act(()=>{selectedMapChapter=-1;render()})));
+  header.append(btn('↺ Chơi Lại Từ Đầu / Xóa Lưu',restartCampaignFromBeginning));
+  header.append(btn('🏟 Đấu Tự Do',act(()=>{angle=0;newGame();tab='play'})));
+
+  const scene=h('div',{className:'campaign-map'});
+  scene.append(layer);
+  scene.append(h('div',{className:'map-legend',innerHTML:'<b>✦ BẢN ĐỒ CỐT TRUYỆN</b><br>Chọn biểu tượng một địa điểm để phóng to.<br>Vàng: có thể chơi · Xanh: đã hoàn thành'}));
+
+  const detail=h('div',{className:'map-detail'});
+  if(selected){
+    const unlocked=selectedIndex<=progress.unlocked,completed=progress.completed.includes(selected.id);
+    detail.append(h('div',{className:'map-meta'},h('span',{textContent:'CHƯƠNG '+(selectedIndex+1)}),h('span',{textContent:completed?'✓ Đã hoàn thành':unlocked?'● Đã mở khóa':'🔒 Chưa mở khóa'})));
+    detail.append(h('h2',{textContent:selected.name}));
+    detail.append(h('p',{textContent:selected.desc}));
+    detail.append(h('div',{className:'map-meta'},h('span',{textContent:'💰 Vàng màn: +'+Math.max(0,Number(selected.gold)||0)}),h('span',{textContent:'⚔ '+(selected.round||1)+' vòng'})));
+    const controls=h('div',{className:'row'});
+    const start=h('button',{className:'go',disabled:!unlocked,textContent:unlocked?(completed?'Chơi Lại Chương Này':'Vào Màn Chơi'):'Hoàn thành chương trước để mở khóa'});
+    if(unlocked)start.onclick=()=>startChapter(selectedIndex);
+    controls.append(start,btn('Đóng',act(()=>{selectedMapChapter=-1;render()})));
+    detail.append(controls);
+  }else{
+    detail.append(h('h2',{textContent:'Lục Địa Ánh Sáng'}));
+    detail.append(h('p',{textContent:allDone?'Chiến dịch đã hoàn thành. Hãy chọn chương bất kỳ để chơi lại.':'Chọn địa điểm trên lục địa để xem thông tin và bắt đầu chương truyện.'}));
+    detail.append(h('div',{className:'map-meta'},h('span',{textContent:'💰 Vàng màn đầu: +'+Math.max(0,Number(CHAPTERS[0]?.gold)||0)}),h('span',{textContent:CHAPTERS.length+' địa điểm'})));
+  }
+  scene.append(detail);
+  app.append(h('div',{className:'screen'},header,scene));
 }
 
 /* ==== CODEX ==== */
