@@ -1081,40 +1081,10 @@ const PORTRAIT_STYLES={
   malakar:{bg:'#35131e',skin:'#b97877',hair:'#2b1827',armor:'#6d202d',cloak:'#211522',accent:'#ff5b48',head:'crown',eyes:'#ff5144',beard:'#1f1722'},
   narrator:{bg:'#49351f',skin:'#e5c68d',hair:'#b59664',armor:'#d2ad69',cloak:'#5a3e25',accent:'#ffe4a0',head:'book',eyes:'#6e4b2a',beard:null}
 };
-function portraitSvg(who){
-  const p=PORTRAIT_STYLES[who]||PORTRAIT_STYLES.narrator;
-  const hat=p.head==='helm'
-    ?'<path d="M75 120 L80 59 Q160 7 240 59 L245 124 L219 100 L101 100 Z" fill="'+p.armor+'" stroke="'+p.accent+'" stroke-width="6"/><path d="M92 99 H228 L209 119 H111 Z" fill="#27344c"/><path d="M132 78 L160 64 L188 78" fill="none" stroke="#f8e6b0" stroke-width="5"/>'
-    :p.head==='crown'
-    ?'<path d="M97 91 L77 42 L121 66 L160 20 L199 66 L243 42 L223 94 Z" fill="'+p.accent+'" stroke="#fff0b3" stroke-width="5"/><circle cx="160" cy="55" r="9" fill="#74ceff"/>'
-    :p.head==='hood'
-    ?'<path d="M58 190 Q27 55 160 35 Q293 55 262 190 L231 135 L89 135 Z" fill="'+p.cloak+'" stroke="'+p.accent+'" stroke-width="5"/>'
-    :p.head==='mage'
-    ?'<path d="M84 113 L143 18 L201 113 Z" fill="'+p.cloak+'" stroke="'+p.accent+'" stroke-width="5"/><path d="M64 119 Q160 93 256 119 L232 139 H88 Z" fill="'+p.accent+'"/><circle cx="160" cy="89" r="11" fill="#e9d7ff"/>'
-    :p.head==='band'
-    ?'<path d="M79 100 Q160 38 241 100 L232 124 H88 Z" fill="'+p.hair+'"/><path d="M82 111 H238 L222 131 H98 Z" fill="'+p.accent+'"/>'
-    :'<path d="M78 109 L93 49 L129 77 L160 23 L191 77 L227 49 L242 109 Z" fill="'+p.accent+'" stroke="#f8df9d" stroke-width="5"/>';
-  const beard=p.beard?'<path d="M99 234 Q160 285 221 234 L202 295 L160 320 L118 295 Z" fill="'+p.beard+'"/>':'';
-  const hair=p.head==='helm'?'':'<path d="M81 143 Q64 72 113 67 Q160 28 207 67 Q256 80 239 151 L224 202 L208 132 Q160 103 112 132 L96 202 Z" fill="url(#hair)" stroke="'+p.hair+'" stroke-width="4"/>';
-  const hairLines='<path d="M91 111 Q111 67 137 72 M112 111 Q145 57 164 61 M165 62 Q209 65 231 111 M88 133 Q76 171 94 205 M232 131 Q249 172 225 210" fill="none" stroke="'+p.hair+'" stroke-width="7" stroke-linecap="round" opacity=".92"/>';
-  const extra=who==='aldric'
-    ?'<path d="M150 58 L160 40 L170 58 L160 105 Z" fill="'+p.accent+'"/><path d="M52 315 L78 285 L103 340 M268 315 L242 285 L217 340" fill="none" stroke="'+p.accent+'" stroke-width="8"/>'
-    :who==='elara'
-    ?'<circle cx="160" cy="50" r="13" fill="#fff0a7" stroke="'+p.accent+'" stroke-width="5"/><path d="M61 134 Q23 193 58 255 M259 134 Q297 193 262 255" fill="none" stroke="#6fa9e9" stroke-width="8"/>'
-    :who==='lyra'
-    ?'<circle cx="246" cy="162" r="19" fill="#bb8aff" opacity=".8"/><path d="M246 135 L254 154 L274 162 L254 170 L246 190 L238 170 L218 162 L238 154 Z" fill="#e5d8ff"/><path d="M44 134 Q11 170 32 204 M276 134 Q309 170 288 204" fill="none" stroke="#c2a0ff" stroke-width="6"/>'
-    :who==='malakar'
-    ?'<path d="M83 129 L44 82 L86 99 L109 125 M237 129 L276 82 L234 99 L211 125" fill="#d34643" stroke="#641a2b" stroke-width="5"/>'
-    :who==='cedric'
-    ?'<path d="M44 237 Q67 189 99 203 M276 237 Q253 189 221 203" fill="none" stroke="'+p.accent+'" stroke-width="8"/>'
-    :who==='rowan'
-    ?'<path d="M77 110 L242 110" stroke="'+p.accent+'" stroke-width="9"/><path d="M62 322 L85 284 L111 337 M258 322 L235 284 L209 337" fill="none" stroke="'+p.accent+'" stroke-width="7"/>'
-    :'<path d="M97 165 L61 133 L69 193 M223 165 L259 133 L251 193" stroke="'+p.accent+'" stroke-width="6" fill="none"/>';
-  const ornaments='<circle cx="160" cy="175" r="138" fill="'+p.accent+'" opacity=".10"/><circle cx="160" cy="175" r="115" fill="none" stroke="'+p.accent+'" stroke-width="2" opacity=".25"/><path d="M295 68 L305 88 L328 92 L311 108 L315 131 L295 120 L275 131 L279 108 L262 92 L285 88 Z" fill="'+p.accent+'" opacity=".25"/>';
-  const eyes='<path d="M105 164 Q132 141 151 162 Q130 187 105 164 Z" fill="#fff"/><path d="M169 162 Q191 141 216 164 Q191 187 169 162 Z" fill="#fff"/><ellipse cx="130" cy="164" rx="11" ry="14" fill="'+p.eyes+'"/><ellipse cx="191" cy="164" rx="11" ry="14" fill="'+p.eyes+'"/><ellipse cx="133" cy="160" rx="4" ry="6" fill="#fff"/><ellipse cx="194" cy="160" rx="4" ry="6" fill="#fff"/><circle cx="125" cy="170" r="3" fill="#100c1a"/><circle cx="186" cy="170" r="3" fill="#100c1a"/><path d="M101 158 Q127 139 151 155 M169 155 Q196 139 220 158" fill="none" stroke="'+p.hair+'" stroke-width="8" stroke-linecap="round"/>';
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.bg+'"/><stop offset=".58" stop-color="#171126"/><stop offset="1" stop-color="#070510"/></linearGradient><linearGradient id="cloak" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.cloak+'"/><stop offset="1" stop-color="'+p.armor+'"/></linearGradient><radialGradient id="face"><stop stop-color="'+p.skin+'"/><stop offset="1" stop-color="'+p.skin+'" stop-opacity=".82"/></radialGradient><linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.hair+'"/><stop offset=".52" stop-color="'+p.hair+'"/><stop offset="1" stop-color="#24172c"/></linearGradient></defs><rect width="320" height="420" fill="url(#bg)"/>'+ornaments+'<path d="M18 420 Q23 312 84 283 L236 283 Q297 312 302 420 Z" fill="url(#cloak)" stroke="'+p.accent+'" stroke-width="5"/><path d="M103 282 L160 344 L217 282 L237 420 H83 Z" fill="'+p.armor+'" opacity=".96"/><path d="M126 255 H194 V305 Q160 331 126 305 Z" fill="'+p.skin+'"/><path d="M66 420 L99 337 L132 357 L160 391 L188 357 L221 337 L254 420" fill="none" stroke="'+p.accent+'" stroke-width="5" opacity=".82"/><path d="M80 143 Q65 78 113 65 Q160 25 207 65 Q255 78 240 143 L228 251 Q215 298 160 307 Q105 298 92 251 Z" fill="url(#hair)" stroke="'+p.hair+'" stroke-width="4"/><ellipse cx="160" cy="177" rx="66" ry="89" fill="url(#face)" stroke="#6a3a39" stroke-width="2"/>'+beard+hair+hat+'<path d="M100 203 Q84 224 101 239 M220 203 Q236 224 219 239" fill="none" stroke="#d88d87" stroke-width="4" opacity=".45"/>'+eyes+'<path d="M160 173 L151 201 L164 205" fill="none" stroke="#a56e64" stroke-width="4" stroke-linecap="round"/><path d="M139 224 Q160 240 181 223 Q160 253 139 224 Z" fill="#8b4651"/><path d="M145 223 Q160 231 175 223" fill="none" stroke="#f9d0c6" stroke-width="3"/><path d="M103 194 Q115 203 127 194 M193 194 Q205 203 217 194" fill="none" stroke="#ef9aa3" stroke-width="6" opacity=".55"/>'+hairLines+extra+'<path d="M17 380 L30 361 L43 380 L30 399 Z M303 380 L290 361 L277 380 L290 399 Z" fill="'+p.accent+'" opacity=".9"/><rect x="8" y="8" width="304" height="404" rx="10" fill="none" stroke="'+p.accent+'" stroke-width="2" opacity=".75"/></svg>';
+function portraitSrc(who){
+  const portraits={aldric:'aldric',elara:'elara',cedric:'cedric',lyra:'lyra',rowan:'rowan',malakar:'malakar',narrator:'elara'};
+  return './assets/portraits/'+(portraits[who]||'elara')+'.webp';
 }
-function portraitSrc(who){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(portraitSvg(who))}
 function dialogueBox(){
   if(!G.dialogue)return null;
   const line=G.dialogue.lines[G.dialogue.idx];
