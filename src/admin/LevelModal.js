@@ -198,6 +198,7 @@
     editor.pageMessage = "";
     editor.level = JSON.parse(JSON.stringify((editor.levels || []).find(function (level) { return level.id === "default"; }) || (editor.levels || [])[0] || makeNewLevel()));
     ensureLevel(editor.level);
+    editor.isDirty = !(editor.levels || []).some(function (level) { return level.id === editor.level.id; });
 
     editor.render = function () {
       if (!this.level) this.level = makeNewLevel();
@@ -206,7 +207,8 @@
       const level = this.level;
       const levels = displayLevels(this);
       const activeId = level.id;
-      const currentIsSaved = (this.levels || []).some(function (item) { return item.id === activeId; });
+      const hasStoredVersion = (this.levels || []).some(function (item) { return item.id === activeId; });
+      const currentIsSaved = hasStoredVersion && !this.isDirty;
       const previousModalContent = $(".function-modal-content", root);
       const modalScroll = previousModalContent ? previousModalContent.scrollTop : 0;
       const previousPageScroll = window.scrollY || 0;
@@ -244,7 +246,7 @@
       root.innerHTML = '<section class="level-page">' +
         '<header class="level-page-heading"><div><span class="level-manager-eyebrow">THIẾT KẾ CHIẾN DỊCH</span><h2>Trình chỉnh sửa màn chơi</h2>' +
         '<p>Thông tin tổng quan nằm ngay trên trang. Chỉ mở modal khi cần chỉnh sửa chi tiết.</p></div>' +
-        '<div class="level-page-heading-actions"><span class="level-save-state ' + (currentIsSaved ? 'is-saved' : 'is-draft') + '">' + (currentIsSaved ? '● Màn đã lưu' : '● Bản nháp') + '</span>' +
+        '<div class="level-page-heading-actions"><span class="level-save-state ' + (currentIsSaved ? 'is-saved' : hasStoredVersion ? 'is-pending' : 'is-draft') + '">' + (currentIsSaved ? '● Đã lưu' : hasStoredVersion ? '● Có thay đổi chưa lưu' : '● Bản nháp') + '</span>' +
         '<button type="button" data-create-level class="pri level-create-button">＋ Tạo màn mới</button></div></header>' +
         '<div class="level-page-layout"><aside class="level-side-panel"><div class="level-side-heading"><div><h3>Danh sách màn</h3><p>Chọn màn để xem tổng quan</p></div><span>' + levels.length + '</span></div>' +
         '<label class="level-search-label"><span>Tìm theo tên màn</span><input id="level-search" type="search" placeholder="Ví dụ: Màn 1..."></label>' +
@@ -255,9 +257,9 @@
             '<span class="level-side-icon">' + (item.id === "default" ? "🏰" : "🗺️") + '</span><span class="level-side-label"><b>' + esc(item.name || "Màn không tên") + '</b>' +
             '<small>' + Number(item.cols) + ' × ' + Number(item.rows) + ' · ' + (item.waves || []).length + ' đợt</small></span>' +
             '<span class="level-side-number">' + (index + 1) + '</span>' +
-            (selected && !itemSaved ? '<span class="level-draft-tag">Nháp</span>' : '') + '</button>';
+            (selected && (!itemSaved || this.isDirty) ? '<span class="level-draft-tag">' + (itemSaved ? 'Chưa lưu' : 'Nháp') + '</span>' : '') + '</button>';
         }, this).join("") + '</div><p class="level-list-help">Cuộn danh sách này để xem tất cả màn đã lưu.</p></aside>' +
-        '<section class="level-workspace"><header class="level-workspace-heading"><div><span class="level-manager-eyebrow">' + (currentIsSaved ? "MÀN ĐANG CHỌN" : "BẢN NHÁP CHƯA LƯU") + '</span>' +
+        '<section class="level-workspace"><header class="level-workspace-heading"><div><span class="level-manager-eyebrow">' + (currentIsSaved ? "MÀN ĐÃ LƯU" : hasStoredVersion ? "THAY ĐỔI CHƯA LƯU" : "BẢN NHÁP CHƯA LƯU") + '</span>' +
         '<h2>' + esc(level.name || "Màn mới") + '</h2><p>Mã màn: ' + esc(level.id) + '</p></div>' +
         '<div class="level-workspace-main-actions"><button type="button" data-action="save" class="pri">💾 Lưu màn</button><button type="button" data-action="test">▶ Chơi thử</button></div></header>' +
         '<div class="level-quick-stats"><div><span>Kích thước bản đồ</span><b>' + level.cols + ' × ' + level.rows + '</b><small>cột × hàng</small></div>' +
@@ -271,7 +273,7 @@
         '<button type="button" data-open-function="waves"><span class="level-function-icon">🌊</span><b>Đợt quái</b><small>Xem nhanh danh sách bên dưới; chỉnh loại và số lượng tại đây</small><em>Chỉnh sửa ↗</em></button>' +
         '<button type="button" data-open-function="command"><span class="level-function-icon">🛡️</span><b>Công trình chỉ huy</b><small>Bật/tắt công trình và chỉnh máu tối đa</small><em>Chỉnh sửa ↗</em></button>' +
         '</div></section>' +
-        '<section class="level-overview-section"><div class="level-overview-section-heading"><div><h3>Tổng quan màn chơi</h3><p>Thông tin quan trọng được hiển thị trực tiếp, không cần mở modal.</p></div><span class="level-overview-current">' + (currentIsSaved ? 'Đang xem màn đã lưu' : 'Đang xem bản nháp') + '</span></div>' +
+        '<section class="level-overview-section"><div class="level-overview-section-heading"><div><h3>Tổng quan màn chơi</h3><p>Thông tin quan trọng được hiển thị trực tiếp, không cần mở modal.</p></div><span class="level-overview-current">' + (currentIsSaved ? 'Đang xem màn đã lưu' : hasStoredVersion ? 'Có thay đổi chưa lưu' : 'Đang xem bản nháp') + '</span></div>' +
         '<div class="level-summary-grid">' +
         '<article class="level-summary-card"><header><div><span class="level-summary-icon">📋</span><div><h4>Thông tin & tài nguyên</h4><p>Thiết lập cơ bản của màn</p></div></div><button type="button" data-open-function="info">Chỉnh sửa</button></header>' +
         '<dl><div><dt>Tên màn</dt><dd>' + esc(level.name || "Chưa đặt tên") + '</dd></div><div><dt>Kích thước</dt><dd>' + level.cols + ' cột × ' + level.rows + ' hàng</dd></div>' +
@@ -322,6 +324,7 @@
         if (!button) return;
         if (button.hasAttribute("data-create-level")) {
           self.level = makeNewLevel();
+          self.isDirty = true;
           self.modalKind = null; self.editMode = "path"; self.paintTerrain = "__default"; self.pageMessage = "Đã tạo bản nháp. Hãy cấu hình rồi lưu màn.";
           self.render(); return;
         }
@@ -330,6 +333,7 @@
             (self.level.id === button.dataset.selectLevel ? self.level : null);
           if (!level) return;
           self.level = JSON.parse(JSON.stringify(level));
+          self.isDirty = false;
           ensureLevel(self.level);
           self.modalKind = null; self.editMode = "path"; self.paintTerrain = "__default"; self.pageMessage = "";
           self.render(); return;
@@ -347,6 +351,7 @@
         }
         const cell = event.target.closest("[data-level-cell]");
         if (cell) {
+          self.isDirty = true;
           ensureLevel(self.level);
           const c = Number(cell.dataset.c), r = Number(cell.dataset.r), key = c + "," + r;
           if (self.editMode === "terrain") {
@@ -361,26 +366,26 @@
         const action = button.dataset.action;
         if (!action) return;
         if (action === "close-function") { self.closeFunction(); return; }
-        if (action === "undo-path") { self.level.path.pop(); self.render(); return; }
+        if (action === "undo-path") { self.level.path.pop(); self.isDirty = true; self.render(); return; }
         if (action === "clear-path") {
-          if (confirm("Xóa toàn bộ đường đi của màn này?")) { self.level.path = []; self.render(); }
+          if (confirm("Xóa toàn bộ đường đi của màn này?")) { self.level.path = []; self.isDirty = true; self.render(); }
           return;
         }
         if (action === "add-wave") {
           const enemyId = Object.keys(getSettings().enemies).find(function (id) { return getSettings().enemies[id].enabled !== false; }) || "grunt";
-          self.level.waves.push([{ type: enemyId, count: 5, gap: 1 }]); self.render(); return;
+          self.level.waves.push([{ type: enemyId, count: 5, gap: 1 }]); self.isDirty = true; self.render(); return;
         }
         if (action === "add-group") {
           const wave = self.level.waves[Number(button.dataset.wave)];
           const enemyId = Object.keys(getSettings().enemies).find(function (id) { return getSettings().enemies[id].enabled !== false; }) || "grunt";
           if (wave) wave.push({ type: enemyId, count: 5, gap: 1 });
-          self.render(); return;
+          self.isDirty = true; self.render(); return;
         }
-        if (action === "remove-wave") { self.level.waves.splice(Number(button.dataset.wave), 1); self.render(); return; }
+        if (action === "remove-wave") { self.level.waves.splice(Number(button.dataset.wave), 1); self.isDirty = true; self.render(); return; }
         if (action === "remove-group") {
           const wave = self.level.waves[Number(button.dataset.wave)];
           if (wave) wave.splice(Number(button.dataset.group), 1);
-          self.render(); return;
+          self.isDirty = true; self.render(); return;
         }
         if (action === "save") { await self.save(); return; }
         if (action === "test") {
@@ -393,6 +398,7 @@
           await self.store.deleteLevel(self.level.id);
           self.levels = await self.store.listLevels();
           self.level = JSON.parse(JSON.stringify(self.levels.find(function (item) { return item.id === "default"; }) || makeNewLevel()));
+          self.isDirty = false;
           self.modalKind = null; self.pageMessage = "Đã xóa màn chơi.";
           self.render();
         }
@@ -401,6 +407,7 @@
         const input = event.target;
         if (!input || !input.id) return;
         const level = self.level;
+        self.isDirty = true;
         if (input.id === "level-name") level.name = input.value;
         else if (input.id === "level-cols") level.cols = Number(input.value);
         else if (input.id === "level-rows") level.rows = Number(input.value);
@@ -424,8 +431,10 @@
           }
           self.render();
         } else if (input.id === "level-command-enabled") {
+          self.isDirty = true;
           ensureLevel(self.level); self.level.commandCenter.enabled = input.checked;
         } else if (input.id === "level-command-hp") {
+          self.isDirty = true;
           ensureLevel(self.level); self.level.commandCenter.hp = Number(input.value);
         } else if (input.id === "level-terrain-type") {
           self.paintTerrain = input.value; self.render();
@@ -433,6 +442,7 @@
           const wave = self.level.waves[Number(input.dataset.wave)];
           const group = wave && wave[Number(input.dataset.group)];
           if (group) {
+            self.isDirty = true;
             if (input.dataset.field === "type") group.type = input.value;
             else group[input.dataset.field] = Number(input.value);
           }
@@ -488,8 +498,9 @@
       }
       await this.store.saveLevel(level);
       this.levels = await this.store.listLevels();
+      this.isDirty = false;
       this.modalKind = null;
-      this.pageMessage = "Đã lưu màn chơi thành công.";
+      this.pageMessage = "Đã lưu màn chơi thành công."; 
       this.render();
       return true;
     };
