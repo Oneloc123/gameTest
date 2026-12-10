@@ -231,6 +231,29 @@ p{margin:4px 0}
 .map-status.current{background:#ffd35a33;color:var(--gold);border:1px solid #ffd35a66}
 .map-status.done{background:#6dff9c22;color:#6dff9c;border:1px solid #6dff9c44}
 
+/* Larger dialogue, portrait art and tactical core cards */
+.dlg-overlay{padding:clamp(12px,3vw,34px)}
+.dlg-box{max-width:min(1120px,96vw);padding:24px 30px;gap:26px}
+.dlg-portrait{width:136px;height:136px;flex:0 0 136px;border-radius:14px;overflow:hidden;padding:0;background:#171025}
+.dlg-portrait-image{display:block;width:100%;height:100%;object-fit:cover}
+.dlg-name{font-size:22px;margin-bottom:10px}
+.dlg-text{font-size:21px;line-height:1.65;min-height:90px;margin-bottom:14px}
+.dlg-hint{font-size:14px}
+.xp-chip{font-size:10px;color:#ffd35a;font-weight:700}
+.core-overlay{z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#080511ed;overflow-y:auto}
+.core-overlay h1{font-size:clamp(25px,4vw,42px)}
+.core-grid{width:min(100%,1040px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.core-card{min-width:0!important;width:100%;min-height:200px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;white-space:normal;text-align:center;background:linear-gradient(160deg,#32254d,#171025);border:1px solid #a78a4b;border-bottom-width:3px}
+.core-card:hover{transform:translateY(-3px);border-color:#ffd35a;background:#40305d}
+.core-card b{font-size:17px;color:#ffd35a}
+.core-card span{font-size:13px;line-height:1.5;color:#eee2ce;font-weight:400}
+.core-card small{font-size:11px;color:#c1b5d1;font-weight:400}
+.core-art{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 30% 30%,#ffd35a55,#231832);border:1px solid #d4a82c}
+.core-picker{width:min(100%,560px);background:#231a35;border:1px solid #d4a82c;border-radius:16px;padding:22px;display:grid;gap:12px;text-align:left}
+.core-picker select{width:100%;padding:10px}
+.pan-hint{font-size:10px;color:#d9c69f;text-align:center;padding:2px 3px;max-width:82px;line-height:1.35}
+@media(max-width:900px){.dlg-box{flex-direction:row;align-items:flex-start;padding:16px;gap:14px}.dlg-portrait{width:96px;height:96px;flex-basis:96px}.dlg-name{font-size:19px}.dlg-text{font-size:17px;min-height:60px}.core-grid{grid-template-columns:1fr;max-width:520px}.core-card{min-height:0;display:grid;grid-template-columns:54px minmax(0,1fr);text-align:left;justify-items:start}.core-card .core-art{grid-row:span 3}}
+@media(max-width:520px){.dlg-box{flex-direction:column;align-items:center;text-align:center;padding:14px}.dlg-portrait{width:88px;height:88px;flex-basis:88px}.dlg-text{font-size:16px;min-height:0}.dlg-hint{text-align:center}}
 /* Codex */
 .codex-group{margin-bottom:10px}
 .codex-group h4{color:var(--gold);margin:6px 0;font-size:13px;padding-bottom:3px;border-bottom:1px solid var(--line)}
@@ -466,10 +489,16 @@ function unit(heroId,level,side,c,r,items=[],movement={}){
   const h=byId('heroes',heroId);if(!h)return null;
   const f=h.forms[Math.min(level,h.forms.length)-1];
   const eq=items.map(i=>byId('items',i)).filter(Boolean),sum=k=>eq.reduce((s,i)=>s+(+i[k]||0),0);
-  const hp=h.hp*f.mult+sum('hp');
-  return{h,f,level,side,c,r,eq,...cell(c,r),hp,max:hp,atk:h.atk*f.mult+sum('atk'),aspd:h.aspd+sum('aspd'),
-    armor:h.armor+sum('armor'),size:+f.size+sum('size'),mana:0,shield:0,cd:0,stun:0,slow:0,burn:0,burnDps:0,flash:0,path:[],pathTimer:0,
-    moveMode:normalizeMoveMode(movement.moveMode),moveDelay:normalizeMoveDelay(movement.moveDelay),moveUnlocked:false,wasHit:false,rosterUid:movement.rosterUid??null};
+  const teamBuff=side===0&&typeof G!=='undefined'&&G.teamBuff?G.teamBuff:{};
+  const rawHp=h.hp*f.mult+sum('hp'),hp=rawHp*(1+(teamBuff.hp||0));
+  const ratio=Number.isFinite(Number(movement.hpRatio))?Math.max(.01,Math.min(1,Number(movement.hpRatio))):1;
+  return{h,f,level,side,c,r,eq,...cell(c,r),hp:hp*ratio,max:hp,
+    atk:(h.atk*f.mult+sum('atk'))*(1+(teamBuff.atk||0)),aspd:(h.aspd+sum('aspd'))*(1+(teamBuff.aspd||0)),
+    armor:h.armor+sum('armor')+(teamBuff.armor||0),size:+f.size+sum('size'),
+    mana:0,shield:0,cd:0,stun:0,slow:0,burn:0,burnDps:0,burnSource:null,flash:0,path:[],pathTimer:0,
+    moveMode:normalizeMoveMode(movement.moveMode),moveDelay:normalizeMoveDelay(movement.moveDelay),
+    moveUnlocked:false,wasHit:false,rosterUid:movement.rosterUid??null,xp:Math.max(0,Number(movement.xp)||0),
+    lastHitBy:null,deathRewarded:false};
 }
 let POPS=[],muted=false,audio=null,lastCast=0;
 function sfx(freq,dur=.12,type='triangle'){
@@ -479,18 +508,18 @@ function sfx(freq,dur=.12,type='triangle'){
     g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+dur)}catch(e){}
 }
 const pop=(u,n,color)=>{if(POPS.length<30)POPS.push({x:u.x+Math.random()*20-10,y:u.y,text:''+Math.max(5,Math.round(n/5)*5),color,t:0})};
-function hurt(u,dmg){
+function hurt(u,dmg,source=null){
   dmg*=100/(100+u.armor);const absorbed=Math.min(u.shield,dmg);
-  u.wasHit=true;
+  u.wasHit=true;if(source)u.lastHitBy=source;
   u.shield-=absorbed;pop(u,dmg,'#ffdf6b');u.hp-=dmg-absorbed;u.mana+=5;u.flash=.1;
 }
 const EFFECTS={
-  'sát thương':(u,p,k)=>hurt(u,p.power*k),
+  'sát thương':(u,p,k,caster)=>hurt(u,p.power*k,caster),
   'hồi máu':(u,p,k)=>{pop(u,p.power*k,'#6dff9c');u.hp=Math.min(u.max,u.hp+p.power*k)},
   'lá chắn':(u,p,k)=>u.shield+=p.power*k,
   'làm choáng':(u,p)=>u.stun=p.duration,
   'làm chậm':(u,p)=>u.slow=p.duration,
-  'thiêu đốt':(u,p,k)=>{u.burn=p.duration;u.burnDps=p.power*k}};
+  'thiêu đốt':(u,p,k,caster)=>{u.burn=p.duration;u.burnDps=p.power*k;u.burnSource=caster}};
 const friendly=p=>p.effect==='hồi máu'||p.effect==='lá chắn';
 const AREAS=['đạn','tia','nổ','mưa','quanh thân'],SHAPES=['tròn','vuông','tam giác','thoi','sao'];
 function resolve(sim,caster,p,at){
@@ -498,7 +527,7 @@ function resolve(sim,caster,p,at){
   const near=u=>{if(p.area!=='tia')return dist(u,at)<=p.radius+12;
     const dx=at.x-caster.x,dy=at.y-caster.y,t=Math.max(0,Math.min(1,((u.x-caster.x)*dx+(u.y-caster.y)*dy)/(dx*dx+dy*dy||1)));
     return Math.hypot(u.x-caster.x-dx*t,u.y-caster.y-dy*t)<=p.radius+12};
-  pool.filter(near).forEach(u=>EFFECTS[p.effect](u,p,caster.f.mult**.7));
+  pool.filter(near).forEach(u=>EFFECTS[p.effect](u,p,caster.f.mult**.7,caster,sim));
   sim.fx.push({p,x:at.x,y:at.y,from:{x:caster.x,y:caster.y},t:0,life:.6});
 }
 function cast(sim,u,target){
@@ -534,7 +563,7 @@ function step(sim,dt){
   for(const u of sim.units){
     if(u.hp<=0)continue;
     u.flash-=dt;u.slow-=dt;
-    if(u.burn>0){u.burn-=dt;u.hp-=u.burnDps*dt}
+    if(u.burn>0){u.burn-=dt;if(u.burnSource)u.lastHitBy=u.burnSource;u.hp-=u.burnDps*dt}
     if(u.stun>0){u.stun-=dt;continue}
     const foes=sim.units.filter(e=>e.side!==u.side&&e.hp>0);
     if(!foes.length||u.dummy)continue;
@@ -545,7 +574,7 @@ function step(sim,dt){
     if(mode==='reactive'&&(u.wasHit||foes.some(e=>dist(u,e)<=attackRange)))u.moveUnlocked=true;
     const canMove=mode==='free'||(mode==='reactive'&&u.moveUnlocked)||(mode==='delay'&&sim.time>=u.moveDelay);
     if(dist(u,t)>attackRange){if(canMove){const v=u.h.speed*k*dt;moveOnTerrain(u,t,v)}}
-    else if(u.cd<=0){u.cd=1/u.aspd;hurt(t,u.atk*(u.rage?u.h.rageAtk:1));u.mana+=15;
+    else if(u.cd<=0){u.cd=1/u.aspd;hurt(t,u.atk*(u.rage?u.h.rageAtk:1),u);u.mana+=15;
       sim.fx.push({line:[u,t],color:u.f.color,t:0,life:.15})}
     if(u.mana>=u.h.mana){u.mana=0;cast(sim,u,t)}
   }
@@ -553,6 +582,7 @@ function step(sim,dt){
     if(d<=v){resolve(sim,s.u,s.p,{x:s.to.x,y:s.to.y});return false}
     s.x+=(s.to.x-s.x)/d*v;s.y+=(s.to.y-s.y)/d*v;return true});
   sim.fx=sim.fx.filter(f=>(f.t+=dt)<f.life);
+  awardKillExperience(sim);
 }
 
 /* ============================================================
@@ -568,7 +598,9 @@ const sun=new T.DirectionalLight('#fff',.75);sun.position.set(150,400,200);sun.c
 Object.assign(sun.shadow.camera,{left:-320,right:320,top:320,bottom:-320,far:950});
 scene.add(new T.HemisphereLight('#fff','#445',.8),sun,stage);
 let angle=0;
-let zoom=1;          // NEW: 1 = fit, >1 = zoom in, <1 = zoom out
+let zoom=1;
+let panX=0,panZ=0;
+const cameraKeys=new Set();
 const star=new T.Shape();
 for(let i=0;i<10;i++){const a=i*Math.PI/5+Math.PI/2,r=i%2?.55:1.15;star[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}
 const GEO={'tròn':new T.SphereGeometry(1,20,14),'vuông':new T.BoxGeometry(1.6,1.6,1.6),'tam giác':new T.ConeGeometry(1.1,2,4),
@@ -672,8 +704,8 @@ function buildBoard(mark){
 function draw(sim,mark){
   fit();const now=performance.now();stage.clear();
   buildBoard(mark);
-  camera.position.set(Math.sin(angle)*570,850,Math.cos(angle)*570);
-  camera.lookAt(0,0,0);
+  camera.position.set(panX+Math.sin(angle)*570,850,panZ+Math.cos(angle)*570);
+  camera.lookAt(panX,0,panZ);
   for(const u of sim.units||[])if(u.hp>0)drawUnit(u,now);
   for(const s of sim.shots||[]){mesh(s.p.particle,s.p.color,s.x,35,s.y,10).rotation.y=now/100}
   for(const f of sim.fx||[]){
@@ -753,7 +785,7 @@ cv.addEventListener('wheel',e=>{
    7. TRẬN CHƠI
    ============================================================ */
 let G,sim=null,pick=null,itemPick=null,msg='',nextRosterUid=1;
-const newGame=()=>{nextRosterUid=1;G={lvl:2,xp:0,streak:0,lock:false,end:null,gold:8,hp:100,round:1,roster:[],bag:['i1'],shop:[],chapter:null,dialogue:null,goldGrantedChapters:[],chapterGoldBonus:0};sim=pick=itemPick=null;msg='';zoom=1;roll()};
+const newGame=()=>{nextRosterUid=1;G={lvl:2,xp:0,streak:0,lock:false,end:null,gold:8,hp:100,round:1,roster:[],bag:['i1'],shop:[],chapter:null,dialogue:null,goldGrantedChapters:[],chapterGoldBonus:0,teamBuff:{hp:0,atk:0,armor:0,aspd:0},extraSlots:0,consumables:[],consumablePick:null,coreChoices:null,pendingCoreAddHero:false};sim=pick=itemPick=null;msg='';zoom=1;panX=panZ=0;cameraKeys.clear();roll()};
 function restartCampaignFromBeginning(){
   if(!confirm('Chơi lại từ đầu sẽ xóa tiến trình mở khóa và thành tích chiến dịch, đồng thời làm mới đội hình/vàng hiện tại. Cấu hình cốt truyện, tướng và địa hình trong trang quản trị sẽ được giữ lại. Tiếp tục?'))return;
   try{localStorage.removeItem(PKEY)}catch(e){}
@@ -762,23 +794,99 @@ function restartCampaignFromBeginning(){
 }
 const rand=a=>a[Math.random()*a.length|0];
 const roll=()=>{const pool=shopPool();G.shop=Array.from({length:5},()=>rand(pool)?.id)};
-const cap=()=>G.lvl;
+const cap=()=>G.lvl+(G.extraSlots||0);
 const gainXp=n=>{G.xp+=n;while(G.lvl<8&&G.xp>=G.lvl*3){G.xp-=G.lvl*3;G.lvl++}};
 const onBoard=()=>G.roster.filter(u=>u.r!=null);
 function buy(i){
   const h=byId('heroes',G.shop[i]);if(!h||G.gold<h.cost)return msg='Chưa đủ vàng.';
   if(G.roster.length>=16)return msg='Hàng chờ đầy, hãy bán bớt.';
-  G.gold-=h.cost;sfx(660);G.shop[i]=null;G.roster.push({uid:nextRosterUid++,id:h.id,level:1,items:[],r:null,moveMode:'free',moveDelay:5});
+  G.gold-=h.cost;sfx(660);G.shop[i]=null;G.roster.push({uid:nextRosterUid++,id:h.id,level:1,xp:0,kills:0,hpRatio:1,items:[],r:null,moveMode:'free',moveDelay:5});
   for(let lv=1;lv<h.forms.length;lv++){
     const same=G.roster.filter(u=>u.id===h.id&&u.level===lv);
     if(same.length<3)continue;
     const keep=same.find(u=>u.r!=null)||same[0],gone=same.filter(u=>u!==keep);
-    keep.level++;const all=[...keep.items,...gone.flatMap(u=>u.items)];
+    keep.level++;keep.xp=0;keep.hpRatio=Math.max(.15,Number(keep.hpRatio)||1);const all=[...keep.items,...gone.flatMap(u=>u.items)];
     keep.items=all.slice(0,3);G.bag.push(...all.slice(3));
     G.roster=G.roster.filter(u=>!gone.includes(u));msg=`${h.name} đã tiến hóa lên ${keep.level} sao!`;
   }
 }
 const known=a=>byId('heroes',a[0]);
+const STAR_XP=3;
+function addRosterExperience(rosterUnit,amount=1,liveUnit=null){
+  if(!rosterUnit||rosterUnit.level>=3)return false;
+  const oldLevel=rosterUnit.level;
+  rosterUnit.xp=Math.max(0,Number(rosterUnit.xp)||0)+amount;
+  const heroDef=byId('heroes',rosterUnit.id),maxStar=Math.min(3,heroDef&&heroDef.forms?heroDef.forms.length:3);
+  while(rosterUnit.level<maxStar&&rosterUnit.xp>=STAR_XP){rosterUnit.xp-=STAR_XP;rosterUnit.level++;}
+  const leveled=rosterUnit.level>oldLevel;
+  if(leveled&&liveUnit){
+    const ratio=liveUnit.max>0?Math.max(.01,Math.min(1,liveUnit.hp/liveUnit.max)):1;
+    const fresh=unit(rosterUnit.id,rosterUnit.level,0,liveUnit.c,liveUnit.r,rosterUnit.items,{moveMode:liveUnit.moveMode,moveDelay:liveUnit.moveDelay,rosterUid:liveUnit.rosterUid,xp:rosterUnit.xp,hpRatio:ratio});
+    if(fresh){for(const key of ['h','f','level','max','atk','aspd','armor','size'])liveUnit[key]=fresh[key];liveUnit.hp=Math.max(1,fresh.max*ratio);liveUnit.xp=rosterUnit.xp;}
+  }
+  return leveled;
+}
+function awardKillExperience(combat){
+  for(const dead of combat.units){
+    if(dead.hp>0||dead.deathRewarded)continue;
+    dead.deathRewarded=true;
+    if(dead.side!==1||!dead.lastHitBy||dead.lastHitBy.side!==0)continue;
+    const killer=dead.lastHitBy,rosterUnit=G.roster.find(x=>String(x.uid)===String(killer.rosterUid));
+    if(!rosterUnit)continue;
+    rosterUnit.kills=(Number(rosterUnit.kills)||0)+1;
+    const oldLevel=rosterUnit.level,leveled=addRosterExperience(rosterUnit,1,killer);
+    killer.xp=rosterUnit.xp;
+    if(leveled)msg=byId('heroes',rosterUnit.id).name+' đạt '+rosterUnit.level+' sao sau khi diệt quái!';
+    else if(oldLevel<3)msg=byId('heroes',rosterUnit.id).name+' nhận 1 EXP ('+rosterUnit.xp+'/'+STAR_XP+').';
+  }
+}
+function persistRosterAfterFight(combat){
+  if(!combat||!G)return;
+  for(const live of combat.units){
+    if(live.side!==0||live.rosterUid==null)continue;
+    const rosterUnit=G.roster.find(x=>String(x.uid)===String(live.rosterUid));
+    if(!rosterUnit)continue;
+    const ratio=live.max>0?live.hp/live.max:0;
+    rosterUnit.hpRatio=Math.min(1,Math.max(.15,ratio+.15));
+    rosterUnit.xp=Number(live.xp)||Number(rosterUnit.xp)||0;
+  }
+}
+const CORE_POOL=[
+  {id:'team',icon:'🛡️',name:'Lõi Hộ Mệnh',desc:'Toàn đội +15% máu tối đa, +10% sát thương và +4 giáp.',tag:'Buff toàn đội'},
+  {id:'gear',icon:'⚔️',name:'Rương Trang Bị',desc:'Nhận một trang bị ngẫu nhiên từ kho vật phẩm.',tag:'Trang bị'},
+  {id:'stats',icon:'📈',name:'Tinh Thông Chiến Thuật',desc:'Toàn đội +8% máu, +8% sát thương và +8 giáp.',tag:'Tăng chỉ số'},
+  {id:'gold',icon:'💰',name:'Mỏ Vàng Cổ',desc:'Nhận ngay 12 vàng để mua và nâng cấp tướng.',tag:'Kinh tế'},
+  {id:'slot',icon:'➕',name:'Đội Hình Mở Rộng',desc:'Tăng thêm 1 vị trí có thể triển khai trên sân.',tag:'+1 slot'},
+  {id:'hero',icon:'🦸',name:'Anh Hùng Viện Trợ',desc:'Tự chọn bất kỳ tướng nào và nhận ở cấp 1, 2 hoặc 3 sao.',tag:'Chọn tướng'},
+  {id:'xp-item',icon:'📘',name:'Sách Kinh Nghiệm',desc:'Nhận vật phẩm tiêu hao: chọn một tướng để cộng 2 EXP.',tag:'Vật phẩm EXP'},
+  {id:'heal-item',icon:'🧪',name:'Bình Hồi Phục',desc:'Nhận vật phẩm tiêu hao: chọn một tướng để hồi 45% máu tối đa.',tag:'Vật phẩm hồi máu'}
+];
+function createCoreChoices(){const ids=CORE_POOL.map(x=>x.id);for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}return ids.slice(0,3);}
+function applyCoreChoice(id){
+  if(id==='team'){G.teamBuff.hp+=.15;G.teamBuff.atk+=.10;G.teamBuff.armor+=4;}
+  else if(id==='gear'){if(DB.items.length)G.bag.push(rand(DB.items).id);}
+  else if(id==='stats'){G.teamBuff.hp+=.08;G.teamBuff.atk+=.08;G.teamBuff.armor+=8;}
+  else if(id==='gold')G.gold+=12;
+  else if(id==='slot')G.extraSlots=(G.extraSlots||0)+1;
+  else if(id==='xp-item')G.consumables.push({type:'xp',id:'xp-'+Date.now()});
+  else if(id==='heal-item')G.consumables.push({type:'heal',id:'heal-'+Date.now()});
+}
+function finishCoreChoice(){G.coreChoices=null;G.pendingCoreAddHero=false;G.consumablePick=null;msg='';if(G.chapter+1>=CHAPTERS.length){tab='menu';render();}else{tab='map';render();}}
+function selectCore(id){if(id==='hero'){G.pendingCoreAddHero=true;render();return;}applyCoreChoice(id);finishCoreChoice();}
+function coreChoiceView(){
+  if(tab!=='play'||!G.coreChoices)return null;
+  if(G.pendingCoreAddHero){
+    const heroSelect=h('select',{},...DB.heroes.map(x=>h('option',{value:x.id,textContent:x.name+' — '+heroClass(x).name})));
+    const starSelect=h('select',{},...[1,2,3].map(n=>h('option',{value:String(n),textContent:n+' sao'})));
+    return h('div',{className:'over core-overlay'},h('h1',{textContent:'Chọn Anh Hùng Viện Trợ'}),h('p',{textContent:'Chọn tướng và cấp sao. Tướng sẽ được đưa vào hàng chờ của đội bạn.'}),
+      h('div',{className:'core-picker'},h('label',{},'Tướng',heroSelect),h('label',{},'Cấp sao',starSelect),
+        btn('Nhận Tướng',()=>{const id=heroSelect.value,level=Number(starSelect.value)||1;G.roster.push({uid:nextRosterUid++,id:id,level:level,xp:0,kills:0,hpRatio:1,items:[],r:null,moveMode:'free',moveDelay:5});finishCoreChoice();},'go'),
+        btn('Quay Lại Chọn Lõi',()=>{G.pendingCoreAddHero=false;render();})));
+  }
+  return h('div',{className:'over core-overlay'},h('h1',{textContent:'Chọn Lõi Chiến Thuật'}),h('p',{textContent:'Bạn đã vượt qua màn chơi! Chọn một lõi để mang lợi thế sang chặng tiếp theo.'}),
+    h('div',{className:'core-grid'},...G.coreChoices.map(id=>{const core=CORE_POOL.find(x=>x.id===id);if(!core)return null;return h('button',{className:'core-card',onclick:()=>selectCore(core.id)},h('div',{className:'core-art',textContent:core.icon}),h('b',{textContent:core.name}),h('span',{textContent:core.desc}),h('small',{textContent:core.tag}));})),
+    h('p',{className:'admin-note',textContent:'Mỗi màn thắng chỉ được chọn một lõi. Hiệu ứng của lõi được giữ trong lượt chơi hiện tại.'}));
+}
 function normalizeEnemyEntry(raw,index=0){
   const v=Array.isArray(raw)?raw:[];
   const int=(value,fallback,min,max)=>Math.max(min,Math.min(max,Number.isFinite(Number(value))&&value!==''?Math.trunc(Number(value)):fallback));
@@ -792,7 +900,7 @@ const chapterFoes=()=>{
     return unit(id,l,1,c,r,[],{moveMode,moveDelay,rosterUid:`enemy-${G.chapter}-${index}`});
   }).filter(Boolean);
 };
-const mine=()=>onBoard().map(u=>unit(u.id,u.level,0,u.c,u.r,u.items,{moveMode:u.moveMode,moveDelay:u.moveDelay,rosterUid:u.uid})).filter(Boolean);
+const mine=()=>onBoard().map(u=>unit(u.id,u.level,0,u.c,u.r,u.items,{moveMode:u.moveMode,moveDelay:u.moveDelay,rosterUid:u.uid,xp:u.xp,hpRatio:u.hpRatio})).filter(Boolean);
 function enemies(){
   const pool=shopPool(),n=Math.min(8,1+Math.floor(G.round/2));
   return Array.from({length:n},(_,i)=>unit(rand(pool).id,1+(G.round>5+i)+(G.round>11+i),1,(i*2+1)%7,i<4?2:1)).filter(Boolean);
@@ -801,7 +909,7 @@ function startChapter(i){
   const continuing=!!(G&&G.chapter!=null);
   if(!continuing)newGame();
   else{sim=null;pick=null;itemPick=null;G.end=null;G.dialogue=null;G.lock=false;G.hp=Math.max(1,G.hp||100);msg='';}
-  angle=0;
+  resetCameraView();
   const ch=CHAPTERS[i];
   const configuredGold=Number.isFinite(Number(ch.gold))?Math.max(0,Number(ch.gold)):12;
   if(!Array.isArray(G.goldGrantedChapters))G.goldGrantedChapters=[];
@@ -819,45 +927,39 @@ function fight(){
   sim={units:[...mine(),...(G.chapter!=null?chapterFoes():enemies())],shots:[],fx:[],time:0};msg='';pick=null;
 }
 function finish(){
-  const left=sim.units.filter(u=>u.hp>0),win=left.every(u=>u.side===0);
-  sim=null;POPS=[];sfx(win?880:180,.6);
+  const finishedSim=sim,left=finishedSim.units.filter(u=>u.hp>0),win=left.every(u=>u.side===0);
+  persistRosterAfterFight(finishedSim);sim=null;POPS=[];sfx(win?880:180,.6);
   if(G.chapter!=null){
     const ch=CHAPTERS[G.chapter];
     if(win){
       if(!progress.completed.includes(ch.id))progress.completed.push(ch.id);
-      progress.unlocked=Math.max(progress.unlocked,ch.id+1);
-      saveProgress();
-      G.dialogue={lines:ch.outro,idx:0,onFinish:()=>{
-        if(ch.id+1>=CHAPTERS.length){tab='menu';render();}
-        else{tab='map';render();}
-      }};
-    }else{
-      G.end={title:'Bại Trận',text:`Hãy thử lại chiến thuật khác. ${ch.name} vẫn đang chờ bạn.`,retry:true};
-    }
+      progress.unlocked=Math.max(progress.unlocked,ch.id+1);saveProgress();
+      G.dialogue={lines:ch.outro||[],idx:0,onFinish:()=>{G.coreChoices=createCoreChoices();G.pendingCoreAddHero=false;render();}};
+    }else G.end={title:'Bại Trận',text:'Hãy thử chiến thuật khác. '+ch.name+' vẫn đang chờ bạn. Tướng chỉ hồi thêm 15% máu tối đa sau vòng đấu.',retry:true};
     render();return;
   }
-  const dmg=win?0:8+left.filter(u=>u.side).length*3;G.hp-=dmg;
-  G.streak=win?Math.max(0,G.streak)+1:Math.min(0,G.streak)-1;
+  const dmg=win?0:8+left.filter(u=>u.side).length*3;G.hp-=dmg;G.streak=win?Math.max(0,G.streak)+1:Math.min(0,G.streak)-1;
   const gain=5+(win?1:0)+Math.min(5,G.gold/10|0)+(Math.abs(G.streak)>=3?1:0);G.gold+=gain;
   if(G.round%2===0&&DB.items.length)G.bag.push(rand(DB.items).id);
   const r=G.round++;gainXp(2);if(!G.lock)roll();
   const end=(title,text,restart)=>{G.end={title,text,restart};render()};
-  if(G.hp<=0)return end('Thất Bại',`Bạn dừng ở vòng ${r}.`,true);
+  if(G.hp<=0)return end('Thất Bại','Bạn dừng ở vòng '+r+'.',true);
   if(win&&r>=15)return end('Vô Địch','Bạn đã vượt qua cả 15 vòng.',true);
-  end(win?'Chiến Thắng':'Bại Trận',`+${gain} vàng${dmg?`, mất ${dmg} máu`:''}.`);
+  end(win?'Chiến Thắng':'Bại Trận','+'+gain+' vàng'+(dmg?', mất '+dmg+' máu':'')+'. Tướng hồi thêm 15% máu tối đa sau vòng đấu.');
 }
 function clickCell(c,r){
-  if(sim||G.dialogue)return;
-  if(blockedTerrain(c,r)){msg=terrainAt(c,r)==='mountain'?'Núi chắn đường, không thể đặt tướng.':'Sông không thể đi qua nếu không có cầu.';render();return}
+  if(sim||G.dialogue||G.coreChoices)return;
   const there=onBoard().find(u=>u.c===c&&u.r===r);
-  if(there&&itemPick!=null){equip(there);}
+  if(G.consumablePick!=null){if(there)useConsumableOn(there);else msg='Hãy chọn một ô đang có tướng để sử dụng vật phẩm.';render();return;}
+  if(blockedTerrain(c,r)){msg=terrainAt(c,r)==='mountain'?'Núi chắn đường, không thể đặt tướng.':'Sông không thể đi qua nếu không có cầu.';render();return;}
+  if(there&&itemPick!=null)equip(there);
   else if(pick&&pick!==there){
     if(pick.r==null){
-      if(!walkableDeployment(c,r)){msg='Chỉ có thể đặt tướng ở nửa sân phía dưới, trên ô đất hoặc cầu.';}
-      else if(there){pick=there;}
-      else if(onBoard().length>=cap())msg=`Tối đa ${cap()} tướng trên sân.`;
+      if(!walkableDeployment(c,r))msg='Chỉ có thể đặt tướng ở nửa sân phía dưới, trên ô đất hoặc cầu.';
+      else if(there)pick=there;
+      else if(onBoard().length>=cap())msg='Tối đa '+cap()+' tướng trên sân.';
       else{Object.assign(pick,{c,r});pick=null;msg='';}
-    }else if(r<10){msg='Đội của bạn chỉ được bố trí ở nửa sân phía dưới.';}
+    }else if(r<10)msg='Đội của bạn chỉ được bố trí ở nửa sân phía dưới.';
     else if(there){const old={c:there.c,r:there.r};Object.assign(there,{c:pick.c,r:pick.r});Object.assign(pick,old);pick=null;}
     else{Object.assign(pick,{c,r});pick=null;msg='';}
   }else pick=there===pick?null:there;
@@ -867,6 +969,18 @@ function equip(u){
   if(u.items.length>=3)msg='Mỗi tướng giữ tối đa 3 món.';
   else u.items.push(...G.bag.splice(itemPick,1));
   itemPick=null;
+}
+function useConsumableOn(rosterUnit){
+  const index=G.consumablePick,item=G.consumables[index];
+  if(!item||!rosterUnit)return;
+  if(item.type==='xp'){
+    const old=rosterUnit.level;addRosterExperience(rosterUnit,2,null);
+    msg=byId('heroes',rosterUnit.id).name+' nhận 2 EXP'+(rosterUnit.level>old?' và lên '+rosterUnit.level+' sao!':'.');
+  }else if(item.type==='heal'){
+    const before=Math.max(.01,Math.min(1,Number(rosterUnit.hpRatio)||1));
+    rosterUnit.hpRatio=Math.min(1,before+.45);msg=byId('heroes',rosterUnit.id).name+' hồi 45% máu tối đa.';
+  }
+  G.consumables.splice(index,1);G.consumablePick=null;
 }
 
 /* ============================================================
@@ -886,6 +1000,16 @@ let tab='menu',speed=1,kind='heroes',sel=0,lv=0,demo=null,sub=0,backup=false,tes
 const sell=()=>{G.gold+=byId('heroes',pick.id).cost*3**(pick.level-1);G.bag.push(...pick.items);G.roster=G.roster.filter(u=>u!==pick);pick=null;sfx(300)};
 const reroll=()=>{if(G.gold>=2){G.gold-=2;G.lock=false;roll();sfx(440)}};
 const buyXp=()=>{if(G.gold>=4&&G.lvl<8){G.gold-=4;gainXp(4);sfx(740)}};
+function resetCameraView(){zoom=1;panX=0;panZ=0;angle=0;lastFitKey='';cameraKeys.clear();updateZoomLabel();}
+function updateCameraPan(dt){
+  if((tab!=='play'&&tab!=='edit')||(G&&(G.dialogue||G.coreChoices)))return;
+  const v=300/Math.max(.6,zoom);
+  if(cameraKeys.has('a'))panX-=v*dt;
+  if(cameraKeys.has('d'))panX+=v*dt;
+  if(cameraKeys.has('w'))panZ-=v*dt;
+  if(cameraKeys.has('s'))panZ+=v*dt;
+  panX=Math.max(-520,Math.min(520,panX));panZ=Math.max(-520,Math.min(520,panZ));
+}
 
 /* Zoom label updater (no full re-render) */
 function updateZoomLabel(){
@@ -915,7 +1039,7 @@ function infoCard(u){
 }
 function info(){
   if(!pick)return null;
-  const u=unit(pick.id,pick.level,0,0,0,pick.items);
+  const u=unit(pick.id,pick.level,0,0,0,pick.items,{xp:pick.xp,hpRatio:pick.hpRatio,rosterUid:pick.uid});
   return h('div',{},infoCard(u),
     h('div',{className:'row'},!sim&&btn('Bán',act(sell),'mini'),!sim&&pick.r!=null&&btn('Về chờ',act(()=>{pick.r=null;pick=null}),'mini')));
 }
@@ -925,18 +1049,50 @@ function advanceDialogue(){
   if(G.dialogue.idx>=G.dialogue.lines.length){const fn=G.dialogue.onFinish;G.dialogue=null;fn&&fn()}
   render();
 }
+const PORTRAIT_STYLES={
+  aldric:{bg:'#162e50',skin:'#f0c5a1',hair:'#6e3f28',armor:'#a7c4df',cloak:'#345c91',accent:'#ffd35a',head:'helm',eyes:'#26374a',beard:'#7c4a2e'},
+  elara:{bg:'#4c205b',skin:'#f4c7ad',hair:'#edc36e',armor:'#f0dfb0',cloak:'#85386f',accent:'#ffd35a',head:'crown',eyes:'#4d254c',beard:null},
+  cedric:{bg:'#173d32',skin:'#dca880',hair:'#774b29',armor:'#739861',cloak:'#224c3b',accent:'#b9e18d',head:'hood',eyes:'#263c31',beard:null},
+  lyra:{bg:'#39205f',skin:'#f0c8de',hair:'#e5d8ff',armor:'#8668cf',cloak:'#30205f',accent:'#c9a5ff',head:'mage',eyes:'#4a2e88',beard:null},
+  rowan:{bg:'#562333',skin:'#e6b091',hair:'#a74b36',armor:'#a94d4a',cloak:'#55253e',accent:'#ffbb76',head:'band',eyes:'#4f1d2c',beard:'#7b3a30'},
+  malakar:{bg:'#35131e',skin:'#b97877',hair:'#2b1827',armor:'#6d202d',cloak:'#211522',accent:'#ff5b48',head:'crown',eyes:'#ff5144',beard:'#1f1722'},
+  narrator:{bg:'#49351f',skin:'#e5c68d',hair:'#b59664',armor:'#d2ad69',cloak:'#5a3e25',accent:'#ffe4a0',head:'book',eyes:'#6e4b2a',beard:null}
+};
+function portraitSvg(who){
+  const p=PORTRAIT_STYLES[who]||PORTRAIT_STYLES.narrator;
+  const hat=p.head==='helm'
+    ?'<path d="M39 55 L42 25 Q80 2 118 25 L121 58 L107 45 L53 45 Z" fill="'+p.armor+'" stroke="'+p.accent+'" stroke-width="4"/><path d="M48 43 H112 L104 54 H56 Z" fill="#27344c"/>'
+    :p.head==='crown'
+    ?'<path d="M48 40 L38 17 L60 30 L80 8 L100 30 L122 17 L112 43 Z" fill="'+p.accent+'" stroke="#fff0b3" stroke-width="2"/>'
+    :p.head==='hood'
+    ?'<path d="M31 83 Q22 22 80 17 Q138 22 129 83 L114 57 L46 57 Z" fill="'+p.cloak+'" stroke="'+p.accent+'" stroke-width="3"/>'
+    :p.head==='mage'
+    ?'<path d="M42 44 L72 7 L104 43 Z" fill="'+p.cloak+'" stroke="'+p.accent+'" stroke-width="3"/><path d="M33 46 Q80 33 126 46 L116 54 H44 Z" fill="'+p.accent+'"/>'
+    :p.head==='band'
+    ?'<path d="M43 38 Q80 9 117 38 L113 52 H47 Z" fill="'+p.hair+'"/><path d="M44 45 H116 L111 54 H49 Z" fill="'+p.accent+'"/>'
+    :'<path d="M42 42 L48 18 L67 31 L80 10 L93 31 L112 18 L118 43 Z" fill="'+p.accent+'" stroke="#f8df9d" stroke-width="2"/>';
+  const beard=p.beard?'<path d="M51 94 Q80 116 109 94 L101 119 L80 133 L59 119 Z" fill="'+p.beard+'"/>':'';
+  const hair=p.head==='helm'?'':'<path d="M42 56 Q35 32 56 30 Q80 12 104 30 Q125 35 118 63 L111 85 L102 52 Q80 40 58 52 L51 84 Z" fill="'+p.hair+'"/>';
+  const extra=who==='aldric'?'<path d="M75 28 L80 18 L85 28 L80 72 Z" fill="'+p.accent+'"/>'
+    :who==='elara'?'<circle cx="80" cy="31" r="8" fill="#fff0a7" stroke="'+p.accent+'" stroke-width="3"/>'
+    :who==='lyra'?'<circle cx="112" cy="65" r="9" fill="#bb8aff" opacity=".8"/><path d="M111 51 L116 63 L128 66 L116 70 L111 82 L107 70 L95 66 L107 63 Z" fill="#e5d8ff"/>'
+    :who==='malakar'?'<path d="M44 50 L24 29 L45 35 L54 48 M116 50 L136 29 L115 35 L106 48" fill="#d34643"/>'
+    :who==='cedric'?'<path d="M28 91 Q43 69 53 76" fill="none" stroke="'+p.accent+'" stroke-width="5"/>'
+    :who==='rowan'?'<path d="M45 49 L114 49" stroke="'+p.accent+'" stroke-width="6"/>'
+    :'<path d="M50 65 L36 52 L39 78 M110 65 L124 52 L121 78" stroke="'+p.accent+'" stroke-width="3" fill="none"/>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.bg+'"/><stop offset="1" stop-color="#100c1a"/></linearGradient><linearGradient id="cloak" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.cloak+'"/><stop offset="1" stop-color="'+p.armor+'"/></linearGradient></defs><rect width="160" height="160" rx="18" fill="url(#bg)"/><circle cx="80" cy="67" r="55" fill="'+p.accent+'" opacity=".12"/><path d="M20 160 Q24 112 56 104 L104 104 Q136 112 140 160 Z" fill="url(#cloak)" stroke="'+p.accent+'" stroke-width="3"/><path d="M54 105 L80 135 L106 105 L115 160 H45 Z" fill="'+p.armor+'" opacity=".95"/><path d="M64 96 H96 V119 Q80 134 64 119 Z" fill="'+p.skin+'"/>'+beard+'<ellipse cx="80" cy="65" rx="38" ry="45" fill="'+p.skin+'" stroke="#6a3a39" stroke-width="2"/>'+hair+hat+'<path d="M47 62 Q57 52 68 60 M92 60 Q104 52 113 62" fill="none" stroke="'+p.hair+'" stroke-width="6" stroke-linecap="round"/><ellipse cx="64" cy="68" rx="5" ry="4" fill="'+p.eyes+'"/><ellipse cx="97" cy="68" rx="5" ry="4" fill="'+p.eyes+'"/><circle cx="65" cy="67" r="1.5" fill="#fff"/><circle cx="98" cy="67" r="1.5" fill="#fff"/><path d="M80 69 L75 83 L83 85" fill="none" stroke="#a56e64" stroke-width="3" stroke-linecap="round"/><path d="M68 93 Q80 99 92 92" fill="none" stroke="#7b393e" stroke-width="3" stroke-linecap="round"/>'+extra+'<path d="M25 148 L37 136 L45 160 M135 148 L123 136 L115 160" stroke="'+p.accent+'" stroke-width="3" fill="none"/></svg>';
+}
+function portraitSrc(who){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(portraitSvg(who))}
 function dialogueBox(){
   if(!G.dialogue)return null;
   const line=G.dialogue.lines[G.dialogue.idx];
-  const isNarr=line.who==='narrator';
   const sp=SPEAKERS[line.who]||SPEAKERS.narrator;
   const cls=sp.cls?CLASSES[sp.cls]:null;
   return h('div',{className:'dlg-overlay',onclick:act(advanceDialogue)},
     h('div',{className:'dlg-box'},
-      h('div',{className:'dlg-portrait',style:`background:radial-gradient(circle at 30% 30%, ${cls?cls.color:'#b8965c'}, #1a122a)`},
-        svg(isNarr?'book':(cls?cls.glyph:'book'),36)),
+      h('div',{className:'dlg-portrait'},h('img',{className:'dlg-portrait-image',src:portraitSrc(line.who),alt:sp.name})),
       h('div',{className:'dlg-content'},
-        h('div',{className:'dlg-name',style:`color:${cls?cls.color:'#d4a82c'}`,textContent:sp.name}),
+        h('div',{className:'dlg-name',style:'color:'+(cls?cls.color:'#d4a82c'),textContent:sp.name}),
         h('div',{className:'dlg-text',textContent:line.text}),
         h('div',{className:'dlg-hint',textContent:G.dialogue.idx<G.dialogue.lines.length-1?'Nhấp để tiếp tục ▶':'Nhấp để tiếp tục ■'}))));
 }
@@ -954,7 +1110,8 @@ function playView(){
     h('button',{className:'zoom-btn',textContent:'+',title:'Phóng to',onclick:e=>{e.stopPropagation();setZoom(zoom*1.25);updateZoomLabel()}}),
     h('div',{className:'zoom-level',id:'zoom-label',textContent:Math.round(zoom*100)+'%'}),
     h('button',{className:'zoom-btn',textContent:'−',title:'Thu nhỏ',onclick:e=>{e.stopPropagation();setZoom(zoom/1.25);updateZoomLabel()}}),
-    h('button',{className:'zoom-btn',textContent:'⟲',title:'Đặt lại',style:'font-size:15px',onclick:e=>{e.stopPropagation();setZoom(1);updateZoomLabel()}}));
+    h('button',{className:'zoom-btn',textContent:'⟲',title:'Đặt lại',style:'font-size:15px',onclick:e=>{e.stopPropagation();resetCameraView();updateZoomLabel()}}),
+    h('div',{className:'pan-hint',textContent:'W A S D\nDi chuyển bản đồ'}));
   arenaWrap.append(zoomCtrl);
 
   const fightBar=h('div',{className:'fight-bar'},
@@ -998,7 +1155,7 @@ function playView(){
     return h('div',{className:'player-move-row'},
       h('div',{className:'player-move-head'},
         h('b',{textContent:`${index+1}. ${heroDef.name} ${'★'.repeat(rosterUnit.level)}`}),
-        h('span',{className:'count',textContent:at})),
+        h('span',{className:'count',textContent:at+' · EXP '+(rosterUnit.xp||0)+(rosterUnit.level<3?'/'+STAR_XP:'/MAX')})),
       h('label',{},'Cơ chế di chuyển riêng',select),
       rosterUnit.moveMode==='delay'&&h('label',{},'Chờ bao nhiêu giây sau khi trận bắt đầu',delay));
   }).filter(Boolean);
@@ -1032,9 +1189,10 @@ function playView(){
     if(!u)return h('div',{className:'bench-slot empty',textContent:'+'});
     const x=byId('heroes',u.id),f=x.forms[Math.min(u.level,x.forms.length)-1],cls=heroClass(x);
     return h('button',{className:'bench-slot'+(pick===u?' on':''),title:`${x.name} ★${u.level}`,
-      onclick:act(()=>{if(itemPick!=null)equip(u);else pick=pick===u?null:u})},
+      onclick:act(()=>{if(G.consumablePick!=null)useConsumableOn(u);else if(itemPick!=null)equip(u);else pick=pick===u?null:u})},
       avatar(cls.glyph,f.color,'sm'),
-      h('div',{className:'stars',textContent:'★'.repeat(u.level)}));
+      h('div',{className:'stars',textContent:'★'.repeat(u.level)}),
+      h('div',{className:'xp-chip',textContent:u.level<3?'EXP '+(u.xp||0)+'/'+STAR_XP:'MAX'}));
   });
   sidebar.append(h('div',{className:'side-section bench-section'},
     h('div',{className:'section-title'},h('span',{textContent:'⚔ Đội Hình'}),
@@ -1046,7 +1204,16 @@ function playView(){
     sidebar.append(h('div',{className:'side-section'},
       h('div',{className:'section-title'},h('span',{textContent:'🎒 Trang Bị'})),
       h('div',{className:'bag-list'},...G.bag.map((id,i)=>{const it=byId('items',id);
-        return it&&btn(it.name,act(()=>{itemPick=i;msg=`Chọn tướng để gắn ${it.name}.`}),itemPick===i?'on mini':'mini')}))));
+        return it&&btn(it.name,act(()=>{itemPick=i;G.consumablePick=null;msg='Chọn tướng để gắn '+it.name+'.'}),itemPick===i?'on mini':'mini');}))));
+  }
+  if(G.consumables&&G.consumables.length){
+    sidebar.append(h('div',{className:'side-section'},
+      h('div',{className:'section-title'},h('span',{textContent:'🧪 Vật Phẩm Tiêu Hao'})),
+      h('p',{className:'admin-note',textContent:'Chọn vật phẩm rồi bấm vào tướng trên sân hoặc trong hàng chờ.'}),
+      h('div',{className:'bag-list'},...G.consumables.map((item,i)=>btn(
+        item.type==='xp'?'📘 Sách EXP (+2)':'🧪 Bình hồi máu (+45%)',
+        act(()=>{G.consumablePick=i;itemPick=null;msg='Bấm vào tướng muốn sử dụng vật phẩm.'}),
+        G.consumablePick===i?'on mini':'mini')))));
   }
 
   const end=G.end&&h('div',{className:'over'},
@@ -1067,6 +1234,7 @@ function playView(){
     h('div',{className:'play-layout'},sidebar,arenaWrap),
     dialogueBox()));
   if(end)app.firstChild.append(end);
+  const coreOverlay=coreChoiceView();if(coreOverlay)app.firstChild.append(coreOverlay);
 }
 
 /* ==== MENU ==== */
@@ -1075,7 +1243,7 @@ function menuView(){
   app.append(h('div',{className:'screen'},cv,
     h('div',{className:'over'},
       h('h1',{textContent:'Huyền Thoại Tình Yêu'}),
-      h('p',{textContent:'Một hiệp sĩ, một công chúa, và bóng tối đang tràn về vương quốc. Hãy dẫn dắt họ qua bốn chương truyện để bảo vệ tình yêu và ánh sáng.'}),
+      h('p',{textContent:'Một hiệp sĩ, một công chúa, và bóng tối đang tràn về vương quốc. Hãy dẫn dắt họ qua bốn chương, tích lũy EXP và chọn lõi chiến thuật để bảo vệ tình yêu và ánh sáng.'}),
       go('⚔ Chiến Dịch (Cốt Truyện)',()=>{tab='map';render()},'go'),
       go('↺ Chơi Lại Từ Đầu — Xóa Lưu Chiến Dịch',restartCampaignFromBeginning),
       go('🏟 Đấu Trường Tự Do',()=>{angle=0;newGame();tab='play';render()}),
@@ -1083,7 +1251,7 @@ function menuView(){
       go('🛡 Quản Trị Cốt Truyện & Địa Hình',()=>{sim=null;demo=null;tab='admin';render()}),
       go('📖 Từ Điển Anh Hùng',()=>{tab='codex';render()}),
       h('p',{style:'font-size:11px;color:#888;margin-top:12px;text-align:center',
-        textContent:'Chiến trường 20×20 ô vuông · Núi và sông cản đường · Kéo để xoay, cuộn để phóng to'}))));
+        textContent:'Chiến trường 20×20 · WASD di chuyển bản đồ · Cuộn để phóng to/thu nhỏ · R đổi cửa hàng · F mua EXP'}))));
 }
 
 /* ==== MAP ==== */
@@ -1318,17 +1486,25 @@ function render(){
    9. HOTKEY & LOOP
    ============================================================ */
 addEventListener('keydown',e=>{
-  if(tab!=='play'||sim||G.end||e.target.closest('input,textarea,select,button'))return;
-  if(G.dialogue){if(e.key===' '||e.key==='Enter'){e.preventDefault();advanceDialogue()}return}
-  const fn={d:reroll,f:buyXp,' ':fight}[e.key.toLowerCase()];
-  if(fn){e.preventDefault();act(fn)();return}
-  if(e.key==='+'||e.key==='='){e.preventDefault();setZoom(zoom*1.25);updateZoomLabel()}
-  else if(e.key==='-'||e.key==='_'){e.preventDefault();setZoom(zoom/1.25);updateZoomLabel()}
-  else if(e.key==='0'){e.preventDefault();setZoom(1);updateZoomLabel()}
+  const key=e.key.toLowerCase(),target=e.target;
+  const typing=!!(target&&target.closest&&target.closest('input,textarea,select,[contenteditable="true"]'));
+  if((tab==='play'||tab==='edit')&&!typing&&!G.dialogue&&!G.coreChoices&&['w','a','s','d'].includes(key)){
+    e.preventDefault();cameraKeys.add(key);return;
+  }
+  if(tab!=='play'||sim||G.end||G.dialogue||G.coreChoices||typing)return;
+  if(key===' '){e.preventDefault();fight();return;}
+  const fn={r:reroll,f:buyXp}[key];
+  if(fn){e.preventDefault();act(fn)();return;}
+  if(key==='+'||key==='='){e.preventDefault();setZoom(zoom*1.25);updateZoomLabel();}
+  else if(key==='-'||key==='_'){e.preventDefault();setZoom(zoom/1.25);updateZoomLabel();}
+  else if(key==='0'){e.preventDefault();resetCameraView();updateZoomLabel();}
 });
+addEventListener('keyup',e=>cameraKeys.delete(e.key.toLowerCase()));
+addEventListener('blur',()=>cameraKeys.clear());
 let last=0;
 function loop(now){
   const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+  updateCameraPan(dt);
   if(tab==='menu'){
     angle+=dt*.2;
     const showcase=[unit('aldric',2,0,2,4),unit('cedric',1,0,4,5),unit('elara',1,0,1,6),
