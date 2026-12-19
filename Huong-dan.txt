@@ -1,0 +1,18 @@
+VÂN THÁP • HỒI KÝ LÃNH CHÚA | V3
+
+Giải nén cả thư mục, mở index.html bằng Chrome hoặc Edge. Không cần máy chủ hoặc kết nối mạng. Dùng chuột kéo bản đồ, Shift + kéo để xoay, lăn để thu phóng. Trong trận, phím cách tạm dừng.
+
+BƯỚC ĐẦU
+Bạn có Duy Khang cầm kiếm, Hạ Vy dùng cung và Đại điện. Ban đầu mỗi ngày tốn 16 vàng và 6 lương. Chọn Tổng chi / ngày để xem dự toán gồm cả tập kích vào các ngày chia hết cho 3. Luôn kiểm tra kho trước khi nghỉ, thử thách hoặc phái quân.
+
+Một cách mở màn là chọn Hồi ký → Tôi mở kho đón dân → Đồng Lúa → Gửi gạo giống. Đạt 60 thiện cảm, bạn có thể tuyển Elara và kết minh để nhận 9 lương/ngày. Mua thêm lính khi có đủ tiền nuôi họ. Xây Thương hội để mua lương khô và dùng trong Túi đồ trước khi lên đường. Bấm biểu tượng + trên đất sau khi chọn công trình. Cân nhắc cả Nông trại và Trạm gác.
+
+NHÂN SỰ
+Trong Nhân sự → Toàn bộ, lọc 100 người bằng tên, nghề, phe, bậc hoặc hạng F–S. Hạng phản ánh mức hữu dụng. Bậc quyết định khả năng thăng tiến. Binh lính cấp 3 và tinh anh cấp 5 mở thử thách trong Hồ sơ. Anh hùng không có trần cấp, có thêm kỹ năng ở các cấp 1, 3, 5, 7 và 10. Kinh nghiệm đến từ chiến đấu, nhiệm vụ hoặc huấn luyện ở Học viện. Dân sự làm việc theo nghề. Mỗi nghề có một vị trí. Cả người dự bị vẫn tiêu hao tài nguyên.
+
+THẾ GIỚI
+Có 3 tầng mẫu và 24 ngày để chinh phạt. Sau khi vượt tầng 1 và 2, mở lại Hồi ký để ban lệnh và Thế giới để gặp sứ giả mới. Bạn chỉ được chọn một phương án cho mỗi sự kiện. Trên bản đồ chiến đấu, chọn chân dung rồi chọn ô trong trại để bố trí. Mang đủ khẩu phần, mỗi người ăn một phần sau 6 nhịp. Chọn Quét sạch nếu muốn tránh boss. Hy sinh là vĩnh viễn trong chiến dịch.
+
+DỮ LIỆU
+Bấm bánh răng để xuất tiến trình V3 giữa các trận. Nhập JSON cho phép khôi phục tiến trình V3 hoặc mở dữ liệu mẫu trong trình quản trị. Bản web và bản ngoại tuyến lưu riêng. Nên xuất tiến trình trước khi đổi máy, xóa dữ liệu trình duyệt hoặc chỉnh sửa. V3 không đọc bản lưu V2.
+Tệp van-thap-mau.json chứa 100 nhân vật, địa hình, các vị trí, quái và vật phẩm. Game đã tích hợp sẵn tệp này. Mở quản trị để sửa bản nháp, xuất hoặc áp dụng. Áp dụng dữ liệu mới sẽ khởi động lại chiến dịch trên trình duyệt hiện tại.
