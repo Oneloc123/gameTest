@@ -7,72 +7,86 @@
 <meta name="description" content="Vân Tháp — trailer mở đầu Nam Trạm.">
 <title>Vân Tháp — Nam Trạm</title>
 <style>
-:root{color-scheme:dark;--gold:#e9c887;--pale:#fff0d0;--ink:#080d12;--muted:#c4c0b6}
+:root{color-scheme:dark;--gold:#e9c887;--pale:#fff0d0;--ink:#080d12}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;min-height:100%;background:var(--ink);color:#fff7e8;font-family:Inter,"Segoe UI",Arial,sans-serif}
 body{min-height:100svh;overflow:hidden}
 button,a{font:inherit}
 a{color:inherit;text-decoration:none}
-.screen{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100svh;overflow:hidden;background:#10171d}
-.trailer{position:absolute;z-index:-3;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.8;filter:brightness(.69) saturate(.83)}
-.shade{position:absolute;z-index:-2;inset:0;background:linear-gradient(90deg,#05090de8 0%,#081018a8 42%,#080d1266 100%),linear-gradient(0deg,#05080df2 0%,transparent 38%,#05080d91 100%)}
-.vignette{position:absolute;z-index:-1;inset:18px;border:1px solid #e9c88735;pointer-events:none}
-.vignette:before,.vignette:after{content:"";position:absolute;width:76px;height:76px;border-color:#e9c887a0;border-style:solid}
-.vignette:before{top:-1px;left:-1px;border-width:1px 0 0 1px}
-.vignette:after{right:-1px;bottom:-1px;border-width:0 1px 1px 0}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(26px,4vw,54px) clamp(30px,6.5vw,104px)}
+.screen{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100svh;overflow:hidden;background:#080d12}
+.trailer{position:fixed;z-index:1;inset:0;width:100vw;height:100svh;object-fit:contain;object-position:center;background:#000;opacity:1;filter:none;border:0;border-radius:0;box-shadow:none;transition:width .55s ease,height .55s ease,top .55s ease,right .55s ease,border-radius .4s ease}
+.topbar{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(20px,3vw,42px) clamp(24px,6.5vw,104px)}
 .mark{display:flex;align-items:center;gap:13px;color:var(--gold);letter-spacing:.18em;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(15px,1.2vw,19px)}
 .seal{display:grid;place-items:center;width:43px;height:43px;border:1px solid #e9c887a0;transform:rotate(45deg);box-shadow:0 0 24px #e9c88717}
 .seal span{transform:rotate(-45deg);font-family:Georgia,serif;font-size:23px}
-.top-actions{display:flex;align-items:center;gap:22px}
-.quiet-link,.sound{border:0;background:none;color:#eee0c5;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.quiet-link{opacity:.8;transition:opacity .2s}
-.quiet-link:hover{opacity:1;color:var(--gold)}
-.sound{padding:10px 13px;border:1px solid #e9c8876b;background:#080d1266}
-.sound:hover{border-color:var(--gold);color:var(--gold)}
-.content{width:min(760px,85vw);margin:auto 0;padding:20px 0 5vh  clamp(34px,11vw,174px)}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px}
+.sound,.skip{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid #e9c88794;color:#fff0d0;background:#080d12d9;backdrop-filter:blur(3px);cursor:pointer;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.sound:hover,.skip:hover{border-color:var(--gold);color:var(--gold);background:#111820ed}
+.content{position:relative;z-index:3;width:min(650px,50vw);margin:auto 0;padding:20px 0 5vh clamp(30px,10vw,150px)}
 .kicker{display:flex;align-items:center;gap:13px;color:var(--gold);font-size:11px;letter-spacing:.32em;font-weight:800;text-transform:uppercase}
 .kicker:before{content:"";width:43px;height:1px;background:var(--gold);box-shadow:0 0 12px #e9c88788}
-h1{margin:25px 0 0;font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(65px,11vw,148px);line-height:.82;letter-spacing:.035em;text-shadow:0 5px 35px #000b}
+h1{margin:25px 0 0;font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(65px,9vw,132px);line-height:.82;letter-spacing:.035em;text-shadow:0 5px 35px #000b}
 h1 span{display:block;color:var(--gold);font-size:.63em;letter-spacing:.2em;margin:17px 0 0 7px}
 .subtitle{margin:32px 0 0;color:#e0d7c6;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(17px,2vw,23px);letter-spacing:.04em}
-.description{max-width:440px;margin:14px 0 0;color:#c7c6c0;font-size:14px;line-height:1.8}
-.actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:35px}
-.enter{display:inline-flex;align-items:center;justify-content:center;gap:26px;min-height:58px;padding:0 25px;background:linear-gradient(130deg,#f6dfad,#d4ad68);border:1px solid #ffe9b4;color:#1b1710;font-size:12px;letter-spacing:.17em;font-weight:900;text-transform:uppercase;box-shadow:0 8px 32px #0005,inset 0 0 0 2px #6c512b1c;transition:transform .2s,filter .2s}
+.description{max-width:420px;margin:14px 0 0;color:#c7c6c0;font-size:14px;line-height:1.8}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:13px;margin-top:30px}
+.enter{display:inline-flex;align-items:center;justify-content:center;gap:26px;min-height:56px;padding:0 23px;background:linear-gradient(130deg,#f6dfad,#d4ad68);border:1px solid #ffe9b4;color:#1b1710;font-size:12px;letter-spacing:.17em;font-weight:900;text-transform:uppercase;box-shadow:0 8px 32px #0005,inset 0 0 0 2px #6c512b1c;transition:transform .2s,filter .2s}
 .enter:hover{filter:brightness(1.08);transform:translateY(-2px)}
 .arrow{font-size:22px;font-weight:400;line-height:1}
-.replay{min-height:48px;padding:0 15px;border:1px solid #eee0c537;color:#e5dfd3;background:#080d125c;cursor:pointer;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.replay{min-height:46px;padding:0 15px;border:1px solid #eee0c537;color:#e5dfd3;background:#080d125c;cursor:pointer;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
 .replay:hover{border-color:#e9c887;color:var(--gold)}
-.bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:24px clamp(30px,6.5vw,104px) clamp(28px,4vw,54px)}
+.bottom{position:relative;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:24px clamp(30px,6.5vw,104px) clamp(28px,4vw,54px)}
 .caption{display:flex;align-items:center;gap:12px;color:#b8b7b0;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
 .live-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px #e9c887}
 .timeline{width:min(260px,27vw);height:2px;background:#e8e2d333;overflow:hidden;margin-top:12px}
 .timeline span{display:block;width:0;height:100%;background:var(--gold);box-shadow:0 0 8px #e9c887;transition:width .15s linear}
 .version{color:#888d8e;font-size:10px;letter-spacing:.16em;text-align:right;text-transform:uppercase}
-.notice{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);width:max-content;max-width:90vw;padding:10px 14px;border:1px solid #e9c88770;background:#091018e8;color:#ffe5b1;font-size:12px;display:none}
+.notice{position:fixed;z-index:30;left:50%;bottom:28px;transform:translateX(-50%);width:max-content;max-width:90vw;padding:10px 14px;border:1px solid #e9c88770;background:#091018ed;color:#ffe5b1;font-size:12px;display:none}
 .screen.video-error .notice{display:block}
+.screen.intro .mark,.screen.intro .content,.screen.intro .bottom,.screen.intro .notice{display:none}
+.screen.intro .topbar{position:fixed;inset:0 0 auto;justify-content:flex-end;padding:clamp(16px,3vw,35px) clamp(16px,3vw,35px)}
+.screen.intro .trailer{z-index:1;inset:0;width:100vw;height:100svh;object-fit:contain;opacity:1;filter:none;border:0;border-radius:0;box-shadow:none}
+.screen.landing{overflow-y:auto}
+.screen.landing .trailer{z-index:6;top:calc(clamp(20px,3vw,42px) + 52px);right:clamp(24px,6.5vw,104px);left:auto;bottom:auto;inset-inline:auto;width:min(33vw,400px);height:auto;aspect-ratio:16/9;object-fit:contain;background:#000;opacity:1;filter:none;border:1px solid #e9c887a0;border-radius:4px;box-shadow:0 12px 36px #0009}
 @media(max-width:700px){
- .vignette{inset:8px}.topbar{padding:23px 25px}.seal{width:35px;height:35px}.seal span{font-size:19px}.top-actions{gap:12px}.quiet-link{font-size:10px}.sound{font-size:10px;padding:9px}
- .content{width:auto;margin:auto 0;padding:35px 30px 7vh}.kicker{font-size:9px;letter-spacing:.23em}h1{font-size:clamp(65px,17vw,105px)}h1 span{margin-top:13px}.subtitle{margin-top:25px}.description{font-size:13px}.actions{gap:10px;margin-top:27px}.enter{min-height:54px;gap:17px;padding:0 18px;font-size:10px}.replay{min-height:45px;font-size:10px}
- .bottom{padding:20px 26px 29px}.version{font-size:8px}.caption{font-size:8px;letter-spacing:.14em}.timeline{width:34vw}
+ .topbar{padding:20px 22px}.mark{font-size:14px;gap:9px}.seal{width:35px;height:35px}.seal span{font-size:19px}
+ .top-actions{gap:7px}.sound,.skip{min-height:37px;padding:0 10px;font-size:9px;letter-spacing:.04em}
+ .screen.intro .topbar{padding:14px 12px}.screen.intro .top-actions{gap:7px}.screen.intro .sound,.screen.intro .skip{padding:0 10px;min-height:36px}
+ .screen.landing .trailer{top:calc(20px + 37px + 12px);right:22px;width:min(45vw,210px);height:auto;aspect-ratio:16/9}
+ .content{width:auto;max-width:100%;margin-top:clamp(135px,23vh,180px);margin-bottom:auto;padding:25px 26px 36px}
+ .kicker{font-size:9px;letter-spacing:.23em}h1{font-size:clamp(65px,15vw,105px)}h1 span{margin-top:13px}
+ .subtitle{margin-top:24px;font-size:18px}.description{max-width:390px;font-size:13px}
+ .actions{gap:10px;margin-top:25px}.enter{min-height:52px;gap:17px;padding:0 18px;font-size:10px}.replay{min-height:43px;font-size:9px}
+ .bottom{padding:18px 26px 24px}.version{font-size:8px}.caption{font-size:8px;letter-spacing:.12em}.timeline{width:34vw}
 }
-@media(max-width:380px){.mark{font-size:12px;gap:7px}.quiet-link{display:none}.content{padding-inline:23px}.actions{align-items:stretch;flex-direction:column;width:min(100%,300px)}.enter,.replay{width:100%}.bottom{padding-inline:22px}}
+@media(max-width:430px){
+ .screen.landing .trailer{right:14px;width:min(44vw,178px)}
+ .topbar{padding:17px 14px}.mark{font-size:12px;gap:7px}.seal{width:30px;height:30px}.seal span{font-size:17px}
+ .top-actions{gap:5px}.sound,.skip{font-size:8px;padding:0 8px;min-height:35px}
+ .screen.intro .topbar{padding:10px}.screen.intro .sound,.screen.intro .skip{font-size:8px;padding:0 8px;min-height:34px}
+ .content{padding:20px 22px 30px;margin-top:clamp(120px,21vh,165px)}
+ .actions{align-items:stretch;flex-direction:column;width:min(100%,300px)}.enter,.replay{width:100%}
+ .bottom{padding-inline:22px}.description{font-size:12px}
+}
+@media(max-height:520px) and (min-width:701px){
+ .screen.landing .trailer{width:min(27vw,320px);top:92px}
+ .content{margin-top:12px;padding-top:8px}.subtitle{margin-top:14px}.description{margin-top:8px}.actions{margin-top:15px}
+ .bottom{padding-top:12px;padding-bottom:16px}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main class="screen" id="screen">
+<main class="screen intro" id="screen">
   <video class="trailer" id="trailer" autoplay muted playsinline preload="auto" aria-label="Trailer Vân Tháp — Nam Trạm">
     <source src="./Van-Thap-V11-Nam-Tram.mp4" type="video/mp4">
     Trình duyệt của bạn không hỗ trợ phát video.
   </video>
-  <div class="shade" aria-hidden="true"></div>
-  <div class="vignette" aria-hidden="true"></div>
   <header class="topbar">
     <div class="mark"><div class="seal" aria-hidden="true"><span>雲</span></div><span>VÂN THÁP</span></div>
     <div class="top-actions">
       <button class="sound" id="sound" type="button" aria-pressed="false">♫ Bật âm thanh</button>
-      <a class="quiet-link" href="./game.html">Bỏ qua trailer ↗</a>
+      <a class="skip" id="skip" href="./game.html">Bỏ qua trailer ↗</a>
     </div>
   </header>
   <section class="content" aria-labelledby="title">
@@ -85,7 +99,7 @@ h1 span{display:block;color:var(--gold);font-size:.63em;letter-spacing:.2em;marg
       <button class="replay" id="replay" type="button">↺ Xem lại trailer</button>
     </div>
   </section>
-  <div class="notice" id="notice" role="status">Trailer chưa tải được. Bạn vẫn có thể vào game.</div>
+  <div class="notice" id="notice" role="status">Trailer chưa tải được. Bạn vẫn có thể vào game bằng nút Bắt đầu hành trình.</div>
   <footer class="bottom">
     <div>
       <div class="caption"><span class="live-dot"></span><span id="status">Trailer mở đầu · Đang phát</span></div>
@@ -96,28 +110,60 @@ h1 span{display:block;color:var(--gold);font-size:.63em;letter-spacing:.2em;marg
 </main>
 <script>
 (() => {
+  const screen = document.getElementById('screen');
   const video = document.getElementById('trailer');
   const sound = document.getElementById('sound');
+  const skip = document.getElementById('skip');
   const replay = document.getElementById('replay');
   const progress = document.getElementById('progress');
   const status = document.getElementById('status');
-  const screen = document.getElementById('screen');
+
+  function showLanding(reason) {
+    if (screen.classList.contains('landing')) return;
+    screen.classList.remove('intro');
+    screen.classList.add('landing');
+    video.controls = true;
+    skip.textContent = 'Vào game ↗';
+    if (reason === 'ended') {
+      status.textContent = 'Trailer kết thúc · Sẵn sàng khởi hành';
+      progress.style.width = '100%';
+    } else if (reason === 'skip') {
+      status.textContent = 'Trailer đã bỏ qua · Sẵn sàng khởi hành';
+    } else if (reason === 'error') {
+      screen.classList.add('video-error');
+      status.textContent = 'Không tải được trailer';
+    }
+  }
 
   sound.addEventListener('click', async () => {
     video.muted = !video.muted;
     sound.textContent = video.muted ? '♫ Bật âm thanh' : '♫ Tắt âm thanh';
     sound.setAttribute('aria-pressed', String(!video.muted));
-    if (!video.paused && !video.muted) return;
-    try { await video.play(); } catch (_) {}
+    try {
+      if (video.ended) return;
+      await video.play();
+    } catch (_) {}
+  });
+
+  skip.addEventListener('click', (event) => {
+    if (screen.classList.contains('intro')) {
+      event.preventDefault();
+      showLanding('skip');
+    }
   });
 
   replay.addEventListener('click', async () => {
+    screen.classList.remove('landing', 'video-error');
+    screen.classList.add('intro');
+    video.controls = false;
+    video.currentTime = 0;
+    progress.style.width = '0%';
+    status.textContent = 'Trailer mở đầu · Đang phát';
+    skip.textContent = 'Bỏ qua trailer ↗';
     try {
-      video.currentTime = 0;
       await video.play();
-      status.textContent = 'Trailer mở đầu · Đang phát';
     } catch (_) {
-      status.textContent = 'Không thể phát trailer trên trình duyệt này';
+      showLanding('error');
     }
   });
 
@@ -126,14 +172,8 @@ h1 span{display:block;color:var(--gold);font-size:.63em;letter-spacing:.2em;marg
       progress.style.width = (video.currentTime / video.duration * 100) + '%';
     }
   });
-  video.addEventListener('ended', () => {
-    status.textContent = 'Trailer kết thúc · Sẵn sàng khởi hành';
-    progress.style.width = '100%';
-  });
-  video.addEventListener('error', () => {
-    screen.classList.add('video-error');
-    status.textContent = 'Không tải được trailer';
-  });
+  video.addEventListener('ended', () => showLanding('ended'));
+  video.addEventListener('error', () => showLanding('error'));
 })();
 </script>
 </body>
