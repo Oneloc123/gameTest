@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vân Tháp • Phòng tuyến Vân Lĩnh · V7</title>
+<title>Vân Tháp • Đường qua sương mù · V8</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--gold:#f2ce85;--edge:#76603d;--ink:#101923;--muted:#afbcca;--line:#35414b;--green:#75e2ad;--red:#ff9984;--serif:Georgia,'Times New Roman',serif;--top:72px;--foot:164px}
@@ -242,6 +242,18 @@ body.defend #overlay{background:linear-gradient(#030a1699,transparent 23%,transp
 @media(max-width:680px){.kit[data-view="armory"] .split>.col p{display:none}.panel[data-view="prep"] .content{padding:8px}.panel[data-view="book"] select{max-width:45%}}
 @media(min-width:1000px){.panel .hires .card{align-content:start}.panel .hires .row{gap:6px}.panel .hires .row>.stack{min-width:0}.panel .hires .card>.row{min-height:70px}}
 .panel .paging{min-height:34px}
+.levels{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;max-height:32dvh;overflow:auto;padding:3px}
+.panel .levels .levelPick{display:grid;justify-items:center;gap:3px;padding:12px 3px;min-width:0;border-color:#414e5e;background:linear-gradient(#223448,#101b2a)}
+.levelPick b{font:700 26px Georgia,serif}
+.panel .levels .levelPick.chosen{border-color:#edc582;box-shadow:0 0 0 2px #cdac5940;background:linear-gradient(#645037,#312822)}
+.panel .levelPick small:first-child{letter-spacing:2px;font-size:10px}
+.panel .levelPick:enabled small:last-child{color:#83e4cd}
+.panel .levelPick.chosen small:last-child{color:#ffdb92}
+.brief{display:grid;grid-template-columns:1.08fr 1fr;border-top:1px solid #405165;gap:24px;padding:16px 5px 5px}
+.brief h2{color:#ffe0a8}.brief .figures{grid-template-columns:repeat(4,minmax(0,1fr))}.brief select{width:100%}
+.brief p{line-height:1.5;color:#e0e9f0}
+#trailHUD{font-size:13px;display:block;background:#0d1c2bec;color:#ffd98f;border-left:2px solid #ffdc93;padding:5px 9px;width:fit-content;margin:5px 0}
+@media(max-width:770px){.levels{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.panel .levels .levelPick{padding:5px 1px;gap:1px}.levelPick b{font-size:20px}.panel .levelPick small{font-size:11px}.panel .levelPick small:first-child{display:none}.brief{grid-template-columns:minmax(0,1fr);gap:9px;padding:9px 1px}.brief h2{font-size:20px}.brief .figures .card{padding:7px}.brief .figures h2{font-size:16px}.brief p{line-height:1.28}#trailHUD{font-size:11px;max-width:66vw}}
 
 </style></head>
 <body>
@@ -283,7 +295,7 @@ compass:'<circle cx="12" cy="12" r="9" fill="#0c1a2bec" stroke="#d1ac6d" stroke-
 };
 function ico(n){return '<svg aria-hidden="true" viewBox="0 0 24 24">'+(art[n]||'<path d="'+paths[n]+'" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/>')+'</svg>'}
 const roles=['Hộ vệ','Xạ thủ','Trị liệu','Pháp sư','Cuồng chiến','Sát thủ','Nhạc công'],rIcon=['shield','bow','heal','star','swords','swords','music'],skills=['Đỡ đòn và khiêu khích địch.','Bắn xa, ưu tiên địch ít máu.','Tăng hiệu quả hồi sức của đội khi nghỉ ngơi.','Gây sát thương lan bằng lửa.','Đánh mạnh hơn khi bị thương.','Ám sát kẻ yếu, dễ phản bội khi bất mãn.','Đàn tăng sát thương toàn đội.'];
-const tactics=['Cân bằng','Đột kích boss','Quét sạch','Thám hiểm'],plans=['Đi theo đường mòn, ưu tiên điểm tiếp tế và địch trong tầm.','Tiến nhanh về đông bắc, chỉ đánh kẻ cản đường.','Diệt hết lính gác để qua tầng mà không cần hạ boss. Bạn sẽ không nhận vàng của boss.','Tìm địa vật, đồ tiếp tế và hầm ngục. Dễ hao lương.'];
+const tactics=['Cân bằng','Đột kích boss','Quét sạch','Thám hiểm'],plans=['Đi theo đường mòn, ưu tiên điểm tiếp tế và địch trong tầm.','Theo dấu mật thư, chỉ đánh kẻ cản đường.','Diệt hết lính gác để qua tầng mà không cần hạ boss. Bạn sẽ không nhận vàng của boss.','Tìm địa vật, đồ tiếp tế và hầm ngục. Dễ hao lương.'];
 const sample={
 heroes:[
 ['Kael',0,185,24,70,65,83,80,92,62,89,0],['Lyra',1,108,31,81,96,70,89,76,58,85,0],['Elara',2,117,15,95,80,86,72,90,72,96,0],['Nyx',3,99,38,92,88,74,79,65,60,78,0],['Borin',4,172,32,51,64,57,90,82,61,71,200],['Riven',5,118,47,80,84,59,98,53,66,38,180],['Mira',6,124,21,88,82,94,71,88,65,93,230],['Orin',3,125,47,98,85,89,69,78,96,90,350],['Ren',4,185,42,71,72,78,95,87,85,82,360]
@@ -297,7 +309,7 @@ floors:[
 ]};
 const effectNames=['Hồi thể lực','Thêm lương thực','Tăng trung thành','Tăng tinh thạch','Chỉ để bán'],buildings=['Thương hội','Lò rèn','Nông trại','Trạm xá','Học viện','Mỏ đá','Tường thành','Công hội','Nhà ở'],benefits=['Mở mua bán. Mỗi cấp giảm 8% giá mua.','Mở rèn vũ khí. Mỗi cấp cho phép rèn thêm 2 bậc.','Sản xuất 10 lương thực mỗi cấp mỗi ngày.','Mỗi lần nghỉ ở lãnh địa, thể lực hồi thêm 10 mỗi cấp.','Mở huấn luyện. Tăng kinh nghiệm thực chiến 10% mỗi cấp.','Mỗi ngày khai thác 4 tinh thạch mỗi cấp.','Bao quanh toàn lãnh địa. Mỗi cấp thêm 2 cung thủ và 80 độ bền cổng khi bị tập kích.','Mỗi cấp tăng 6 điểm phần trăm cơ hội làm nhiệm vụ và mở thêm hầm ngục. Cấp 2 thêm một lượt phái đi mỗi ngày.','Mỗi cấp thêm 4 chỗ nhân sự và 20 chỗ cho dân cư.'];
 // Settlement rules. Quotas are part of the save, not of the window that opened them.
-const orders={build:['Xây & nâng cấp',3],trade:['Mua bán',6],use:['Dùng đồ',5],forge:['Rèn',3],learn:['Luyện',3],contract:['Ký thuê',3],rest:['Nghỉ tại chỗ',2]};
+const orders={build:['Xây & nâng cấp',3],trade:['Mua bán',6],use:['Dùng đồ',5],forge:['Rèn',3],learn:['Luyện',3],contract:['Ký thuê',3]};
 function remaining(k){
  if(S.limits?.day!==S.day)S.limits={day:S.day};
  return Math.max(0,orders[k][1]-(S.limits[k]||0))
@@ -306,7 +318,7 @@ function permit(k){if(remaining(k))return true;toast(orders[k][0]+' đã hết l
 function spent(k){S.limits[k]=(S.limits[k]||0)+1}
 function quota(...keys){return '<small class="gold">'+keys.map(k=>orders[k][0]+' '+remaining(k)+'/'+orders[k][1]).join('　·　')+' hôm nay</small>'}
 function normalize(){
- S.citizens??=40;S.tax=cap(S.tax??10,0,50);delete S.pendingRaid;delete S.raidState;
+campaignInit(); S.citizens??=40;S.tax=cap(S.tax??10,0,50);delete S.pendingRaid;delete S.raidState;
  if(!S.edition7){
   let count=S.guild.used;refreshBoard(S);S.guild.used=count;S.edition7=true
  }
@@ -384,7 +396,7 @@ function muster(){
  r.phase='ready';r.tick=0;r.shots=[];r.tactic=0;
  r.foes=Array.from({length:3+2*r.wave+Math.min(level,4)},(_,i)=>{
   let lane=(i+r.wave)%3,boss=r.wave===3&&i===1;
-  let hp=Math.ceil((43+19*r.wave+level*10+S.level*6)*(boss?2.6:1));
+  let hp=Math.ceil((43+19*r.wave+level*10+Math.min(S.cleared,S.db.floors.length-1)*6)*(boss?2.6:1));
   return {x:3.7+Math.floor(i/3)*1.63+(lane===1?.42:0),z:(lane-1)*3.15,hp,max:hp,boss,pace:(boss?.076:.094)+.005*(i%3),lane}
  })
 }
@@ -663,7 +675,7 @@ frontier.forEach(([name,skin,enemy,npc,story,quest,hp,atk,scale],j)=>{
  let boss=sample.monsters.push({name:enemy,hp,atk,gold:515+j*58})-1;
  sample.floors.push({name,skin,scale,story,npc,quest,need:3+Math.floor(j/2),reward:220+35*j,boss,loot:[1,3,4,0,3,2,4][j]})
 });
-const routes=['Đường giữa','Đèo phía bắc','Bờ nam'],routeNotes=['Qua làng và cầu trung tâm. Quân gác tập trung.','Vòng lên đèo, tìm đài quan sát và cổ vật.','Theo bờ sông, tìm lương và vào hầm ngục. Đường dài hơn.'];
+const routes=['Trung lộ','Đèo Bắc','Bờ Nam'],routeNotes=['Qua làng và cầu trung tâm. Đường ngắn nhất.','Vòng lên đèo, qua những trạm vùng cao.','Vòng xuống phía nam, đi qua hầm ngục.'];
 const incidents=[
  ['Phiên chợ lưu động','Một người bán bánh dắt lừa qua trạm, xin đổi lương lấy tiền sửa xe.','Mua cả thúng',{gold:-32,food:26},'Giúp đẩy xe',{loy:3}],
  ['Giếng dưới tán thông','Một tấm bia ghi rằng nước giếng chỉ đủ cho người hoặc ngựa.','Cho quân uống',{heal:32},'Cho ngựa thồ uống',{food:10}],
@@ -697,7 +709,7 @@ function resolveEvent(j){
  say(e[0]+' · '+(j===2?'Đi tiếp':e[2+j*2]+' · '+describeDelta(d)));S.choice=null;closePanel();updateSight();refresh()
 }
 
-const N=80,area=N*N,at=(x,y)=>y*N+x,X=i=>i%N,Y=i=>Math.floor(i/N),within=(x,y)=>x>=0&&y>=0&&x<N&&y<N,dist=(a,b)=>Math.hypot(X(a)-X(b),Y(a)-Y(b));
+const N=160,area=N*N,at=(x,y)=>y*N+x,X=i=>i%N,Y=i=>Math.floor(i/N),within=(x,y)=>x>=0&&y>=0&&x<N&&y<N,dist=(a,b)=>Math.hypot(X(a)-X(b),Y(a)-Y(b));
 const kinds=['Biển','Đồng cỏ','Rừng','Núi','Sông','Cầu','Đường'],poi=['Xuất phát','Làng','Boss','Hầm ngục','Rương','Cầu','Lính','Bẫy','Tiếp tế','Sự kiện','Tháp canh','Điểm nghỉ','Thú rừng'];
 function dice(x,y,s=0){let v=Math.imul(x+16823,374761393)^Math.imul(668265263,y+21317)^Math.imul(461773,s+47);v=Math.imul(v^v>>>13,1274126177);return ((v^v>>>16)>>>0)/4294967296}
 const walk=(g,i)=>i>=0&&i<area&&![0,3,4].includes(g.t[i]),stepOK=(g,a,b)=>walk(g,b)&&Math.abs(g.h[a]-g.h[b])<=3;
@@ -705,11 +717,11 @@ function adj(i){let x=X(i),y=Y(i),out=[];if(x)out.push(i-1);if(x<N-1)out.push(i+
 function mainland(seed=1,home=false){
  let g={t:[],h:[]};
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
-  let i=at(x,y),rnd=dice(x,y,seed),z=Math.sin(.23*x+seed)+Math.sin(.25*y)+.7*Math.cos(.39*y+.31*x)+.38*Math.sin(.71*x-.62*y),d=Math.hypot((x-40)/39,(y-40)/37),h=2+Math.round(z*.54),t=1;
+  let i=at(x,y),rnd=dice(x,y,seed),z=Math.sin(.23*x+seed)+Math.sin(.25*y)+.7*Math.cos(.39*y+.31*x)+.38*Math.sin(.71*x-.62*y),d=Math.hypot((x-80)/78,(y-80)/75),h=2+Math.round(z*.54),t=1;
   {
    if(z>1.64){t=3;h=5+Math.floor((z-1.64)*5+rnd*3)}
    else if(z<-.44||rnd<.11)t=2;
-   let river=40+4*Math.sin(y*.155+seed*.68);
+   let river=80+7*Math.sin(y*.155+seed*.68);
    if(Math.abs(river-x)<1.7)t=4,h=0;
    if(d>1+.026*z)t=0,h=0;
   }
@@ -731,50 +743,356 @@ function townLand(){
  return g
 }
 const estate=townLand();
-function generate(f,seed,floorIndex=sample.floors.indexOf(f)){
- let g=mainland(seed),l=Math.max(0,floorIndex),dy=seed%7-3,n=24+seed%5,s=52+seed%6,mid=37+seed%4;
- const stretch=([x,y,...rest])=>[Math.max(2,Math.min(77,Math.round(40+(x-40)*1.5))),Math.max(2,Math.min(77,Math.round(40+(y-40)*2))),...rest];
- let A=[12,54],B=[21,48],C=[30,mid],D=[49,mid],E=[58,32],F=[66,23],north=[30,n],south=[32,s];
- const P=([x,y,...rest])=>stretch([x,y+dy,...rest]);
- let roads=[[A,[18,54],B,[26,48],C,D,[53,32],E,[58,27],F],[B,[21,35],[26,n],north,[50,n],[55,23],F],[[18,54],[23,s+3],south,[49,s],[57,47],[61,40],E],[north,[30,32],C,[34,45],south],[[50,n],D,[52,45],[49,s]],[[26,48],[34,45]],[[52,45],[61,40]],[[55,23],E]];
- let routeset=new Set();
- function carve(x,y){let i=at(x,y);if(i<0||i>=area)return;g.t[i]=[4,5].includes(g.t[i])?5:6;g.h[i]=2;routeset.add(i)}
- for(let road of roads)for(let j=1;j<road.length;j++){let [x,y]=P(road[j-1]),[u,v]=P(road[j]),steps=Math.max(1,Math.abs(u-x),Math.abs(v-y));for(let d=0;d<=steps;d++){let a=Math.round(x+(u-x)*d/steps),b=Math.round(y+(v-y)*d/steps);carve(a,b);if(a!==u&&b!==v)carve(Math.min(77,a+1),b)}}
- const routeCore=[...routeset],routeCoreSet=new Set(routeCore);
- for(let i of routeCore)for(let dx=-2;dx<=2;dx++)for(let dy2=-2;dy2<=2;dy2++){
-  if(Math.abs(dx)+Math.abs(dy2)>2)continue;
-  let xx=X(i)+dx,yy=Y(i)+dy2;if(!within(xx,yy))continue;
-  let j=at(xx,yy);if(routeCoreSet.has(j)||[0,3,4].includes(g.t[j]))continue;
-  g.t[j]=1;g.h[j]=2;routeset.add(j)
+// Named wayposts describe the road network. They never contain enemy coordinates.
+const wayNames=['Ngã Ba Gió','Bến Sậy','Cầu Đá','Cổng Mù','Dốc Thông','Đèo Tuyết','Khe Quạ','Rừng Trúc','Bãi Lau','Bờ Cát'];
+const laneNames=['Trung lộ','Đèo Bắc','Bờ Nam'];
+function network(seed){
+ const offset=(a,b)=>Math.floor(dice(a,b,seed)*11)-5;
+ let middle=80+offset(6,9),rows=[middle,39+offset(7,5),121+offset(8,6)];
+ let start=[12,middle],fork=[36,middle],posts=[fork],roads=[[start,fork]],branches=[];
+ for(let k=0;k<3;k++){
+  let y=rows[k],a=[60,y],b=[96,y],d=[121,y],bend=offset(23,k)+y;
+  let path=[fork,[36,y],a,[72,bend],[86,bend],b,[108,y+offset(39,k)],d];
+  let sign=dice(9,k,seed)>.5?1:-1,tx=136+Math.floor(dice(11,k,seed)*9);
+  let turn=[tx,y],end=[tx,y+sign*(9+Math.floor(dice(7,k,seed)*7))];
+  let last=[tx-8,end[1]];
+  posts.push(a,b,d);branches.push({path,turn,end,last,y});
+  roads.push([...path,turn,end,last],[a,[60,y+13],[75,y+13],[86,bend]],[b,[96,y-12],[113,y-12],d]);
  }
-
- let guards=[[21,50],[29,mid+2],[46,mid],[55,32],[62,25],[27,n],[54,s-3],[51,n],[33,46],[58,43],[32,s],[31,32],[60,28],[26,48]].slice(0,7+Math.floor(l*.8));
- f.points=[...[A,B,F,[57,47],[49,n],[40,mid]].map(P),...guards.map(([x,y],j)=>P([x,y,(j+seed)%3]))];
- let traps=[[19,52],[24,48],[30,mid+1],[39,mid],[53,32],[58,29],[64,24],[34,n],[55,25],[40,s],[55,48],[30,31]];
- f.extras=traps.map(([x,y])=>P([x,y,7,0]));
- let marks=[[16,54],[22,48],[30,mid],[42,mid],[58,32],[21,36],[31,n],[47,n],[55,23],[32,s],[44,s],[61,40]];
- marks.forEach(([x,y],j)=>f.extras.push(P([x,y,9,j===1||j===4?1+((seed+j)%4):5+(l*5+j)%incidents.length])));
- for(let [x,y] of [[25,48],[37,n],[51,mid],[25,s+2],[48,s],[58,45]])f.extras.push(P([x,y,8,0]));
- for(let [x,y] of [[29,n],[50,mid],[59,42]])f.extras.push(P([x,y,10,0]));
- for(let [x,y] of [[33,45],[53,24],[49,s-1]])f.extras.push(P([x,y,4,f.loot]));
- for(let [x,y] of [[18,43],[26,55],[36,34],[44,27],[54,44],[63,37]])f.extras.push(P([x,y,11,0]));
- for(let [x,y] of [[20,42],[27,43],[35,mid+5],[42,mid-5],[52,38],[64,48],[36,s-5],[47,n+5]])f.extras.push(P([x,y,12,0]));
- const occupiedPoints=new Set(f.points.map(p=>at(p[0],p[1]))),claimedExtras=new Set(),relocation=[...routeset].filter(i=>walk(g,i)).sort((a,b)=>dice(X(a),Y(a),seed+193)-dice(X(b),Y(b),seed+193));
- for(let p of f.extras){let cell=idx(p);if(occupiedPoints.has(cell)||claimedExtras.has(cell)){let next=relocation.find(i=>!occupiedPoints.has(i)&&!claimedExtras.has(i));if(next!==undefined){p[0]=X(next);p[1]=Y(next);cell=next}}claimedExtras.add(cell)}
- for(let [x,y] of [...f.points,...f.extras])for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){let px=x+a,py=y+b;if(px<0||py<0||px>=N||py>=N)continue;let i=at(px,py);if(routeset.has(i)||g.t[i]===4&&(a||b))continue;g.t[i]=g.t[i]===4?5:1;g.h[i]=2}
- const baseGuardCount=f.points.length-6,targetGuardCount=Math.min(100,baseGuardCount*5),baseKinds=f.points.slice(6).map(p=>p[2]);
- const occupied=new Set([...f.points,...f.extras].map(p=>at(p[0],p[1])));
- const candidates=[...routeset].filter(i=>walk(g,i)&&!occupied.has(i)).sort((a,b)=>dice(X(a),Y(a),seed+91)-dice(X(b),Y(b),seed+91));
- for(let i of candidates){if(f.points.length-6>=targetGuardCount)break;if(f.points.some(p=>dist(idx(p),i)<2.1)||f.extras.some(p=>dist(idx(p),i)<1.4))continue;f.points.push([X(i),Y(i),baseKinds[(f.points.length-6)%baseKinds.length]]);occupied.add(i)}
- const bridgeY=stretch([40,mid+dy])[1];for(let i of routeset)if(g.t[i]===5&&Math.abs(Y(i)-bridgeY)<=1&&!f.points.some((p,j)=>j!==5&&idx(p)===i)&&!f.extras.some(p=>idx(p)===i)){f.points[5]=[X(i),Y(i)];break}
- f.land=g;f.seed=seed;return f
+ for(let col of [60,96,121])roads.push([[col,rows[1]],[col,rows[2]]]);
+ return {start,fork,posts,roads,branches,rows,den:[1,2,0,2,1,0,2,0,1,2][[4,6,8,13,24,19,28,31,39,45].indexOf(seed)]??Math.floor(dice(47,3,seed)*3)}
 }
+function traceRoad(path){
+ let a=[],[x,y]=path[0];a.push(at(x,y));
+ for(let [tx,ty] of path.slice(1)){
+  let sx=x,sy=y;
+  while(x!==tx||y!==ty){
+   if(x!==tx&&(y===ty||Math.abs((x-sx)*(ty-sy))<=Math.abs((y-sy)*(tx-sx))))x+=Math.sign(tx-x);
+   else y+=Math.sign(ty-y);
+   a.push(at(x,y))
+  }
+ }
+ return a
+}
+function generate(f,seed,floorIndex=sample.floors.indexOf(f)){
+ const l=Math.max(0,floorIndex),g=mainland(seed),net=network(seed),{start,fork,posts,roads,branches,rows,den}=net;
+ const paths=roads.map(traceRoad),road=new Set(paths.flat()),taken=new Set(),t=g.t,h=g.h;
+ for(let k=0;k<3;k++){
+  const {y,turn,end,last}=branches[k],side=Math.sign(end[1]-y);
+  for(let x=121;x<=turn[0]+5;x++)for(let z=-4;z<Math.abs(y-end[1])+5;z++){
+   let j=at(x,y+side*z);t[j]=3;h[j]=6+Math.floor(6*dice(x,z,seed));
+  }
+ }
+ for(let i of road){
+  for(let j of adj(i))if(!road.has(j)&&t[j]!==4){t[j]=1;h[j]=2}
+  t[i]=t[i]===4?5:6;h[i]=2
+ }
+ let [bx,by]=branches[den].last;
+ const bridge=[...road].find(i=>t[i]===5&&Math.abs(Y(i)-rows[0])<9)??at(80,rows[0]);
+ f.points=[start,[25,rows[0]],[bx,by],[108,rows[2]+(branches[2].path[6][1]-rows[2])],[96,rows[1]-12],[X(bridge),Y(bridge)]];
+ f.extras=[];
+ function clearing(x,y){
+  for(let a=x-1;a<=x+1;a++)for(let b=y-1;b<=y+1;b++){
+   let i=at(a,b);if(!road.has(i))t[i]=1;h[i]=2
+  }
+ }
+ for(let [x,y] of f.points){taken.add(at(x,y));clearing(x,y)}
+ function put(x,y,k,v=0){
+  let i=at(x,y);if(taken.has(i))return;
+  if(k===11)clearing(x,y);
+  if(!walk(g,i)){t[i]=1;h[i]=2}
+  taken.add(i);f.extras.push([x,y,k,v])
+ }
+ for(let p of posts)put(...p,11);
+ for(let k=0;k<3;k++){
+  const {path,y,last}=branches[k],line=traceRoad(path);
+  if(k!==den)put(...last,4,f.loot);
+  put(75,y+13,10);put(113,y-12,4,f.loot);
+  for(let j=0;j<line.length;j++){
+   let i=line[j],x=X(i),z=Y(i);
+   if(posts.some(p=>dist(i,idx(p))<=3))continue;
+   if(j%31===9)put(x,z,9,5+(k*3+l+j)%incidents.length);
+   else if(j%22===16)put(x,z,8);
+   else if(j%28===20)put(x,z,7);
+   else if(j%32===23)put(x,z,12)
+  }
+  for(let p of [[65,y+13,9,1+(k+l)%4],[97,y-12,8,0],[104,y-12,7,0],[74,y+13,12,0]])put(...p)
+ }
+ put(19,rows[0],8);put(31,rows[0],9,5+l%incidents.length);
+ const options=[...road].filter(i=>X(i)>=43&&posts.every(p=>dist(idx(p),i)>6)&&dist(i,idx(f.points[2]))>4&&!taken.has(i)).sort((a,b)=>dice(X(a),Y(a),seed)-dice(X(b),Y(b),seed));
+ let kinds=[0,1,2],count=35+Math.floor(l*.8)*5;
+ function guard(i){
+  if(taken.has(i)||f.points.slice(6).some(p=>dist(i,idx(p))<5))return;
+  f.points.push([X(i),Y(i),kinds[(f.points.length+seed)%3]]);taken.add(i)
+ }
+ for(let {path} of branches)for(let x of [49,89,114]){let i=traceRoad(path).find(j=>X(j)===x);if(i!=null)guard(i)}
+ for(let i of options){if(f.points.length-6>=Math.min(count,100))break;guard(i)}
+ f.land=g;f.seed=seed;f.trail=8;return f
+}
+function terrainSig(f){
+ let n=0;
+ for(let v of [...f.land.t,...f.land.h,...f.points.flat(),...f.extras.flat()])n=(Math.imul(n,31)+v)>>>0;
+ return n
+}
+function expandOld(db){
+ if(!Array.isArray(db?.floors))return;
+ for(let [l,f] of db.floors.entries()){
+  if(f?.land?.t?.length!==6400||f.land.h?.length!==6400)continue;
+  const sig=[2840860331,3641885004,3162981750,1084337910,3605445632,2616113262,2125086848,2618945609,4151169482,2746757263];
+  if(sig[l]===terrainSig(f)&&sample.floors[l]?.seed===f.seed){
+   const {land,points,extras,trail}=clone(sample.floors[l]);Object.assign(f,{land,points,extras,trail});continue
+  }
+  for(let k of ['t','h']){
+   const before=f.land[k];f.land[k]=Array.from({length:area},(_,i)=>before[(Y(i)>>1)*80+(X(i)>>1)])
+  }
+  for(let p of [...f.points,...f.extras]){p[0]*=2;p[1]*=2}
+  for(let [x,y] of [f.points[0],...f.extras.filter(p=>p[2]===11)])for(let [dx,dy] of offsets){
+   if(!within(x+dx,y+dy))continue;
+   let j=at(x+dx,y+dy);if(!stepOK(f.land,at(x,y),j)){f.land.t[j]=1;f.land.h[j]=f.land.h[at(x,y)]}
+  }
+  delete f.trail
+ }
+}
+
+// Campaign progress is keyed by floor. A cleared route starts a fresh encounter on replay.
+function recordFor(l=S.level){
+ S.trails??={};
+ return S.trails[l]??={posts:[],start:-1,dead:[],used:{},attempts:+(l<S.cleared),wins:+(l<S.cleared),decoded:l<S.cleared,quest:false}
+}
+function stations(f){return f.extras.filter(p=>p[2]===11)}
+function wayName(f,i){
+ let n=stations(f).findIndex(p=>idx(p)===i);
+ return i<0?'Trại xuất phát':f.trail===8&&wayNames[n]?wayNames[n]:'Dừng chân '+(n+1)
+}
+function launchCell(){
+ let f=floor(),s=recordFor();
+ return !f.cavern&&!S.run?.arena&&s.start>=0&&s.posts.includes(s.start)?s.start:idx(f.points[0])
+}
+function spawnCells(f,i){
+ let q=[i],marked=new Set(q),cells=[];
+ for(let j of q){
+  for(let b of adj(j))if(!marked.has(b)&&stepOK(f.land,j,b)){marked.add(b);q.push(b)}
+  if(j!==i&&!f.points.some((p,k)=>(k===2||k>=6)&&idx(p)===j))cells.push(j);
+  if(cells.length===5)return cells
+ }
+ return cells
+}
+function activeFloor(){return S.run&&!S.run.arena&&!S.run.cave}
+function bossDormant(f=floor()){return f.trail===8&&!recordFor().decoded}
+function trailStatus(l=S.level){
+ let f=S.db.floors[l],p=recordFor(l);
+ if(f.trail!==8)return 'Thám hiểm tự do';
+ if(p.decoded)return 'Dấu vết dẫn về '+laneNames[network(f.seed).den];
+ return p.posts.some(i=>X(i)>=60)?'Về thành để giải mật thư':'Tìm trạm bên kia ngã ba'
+}
+function planRoad(f,from,route){
+ const {branches,start,fork,rows}=network(f.seed),b=branches[route],x=X(from),z=Y(from);
+ let path=[[x,z]];
+ if(x<36)path.push(fork);
+ if(x<=36)path.push(...b.path.slice(1));
+ else{
+  let col=x<=60?60:x<=96?96:121;
+  path.push([col,rows[route]]);
+  path.push(...b.path.filter(p=>p[0]>col))
+ }
+ // Read route signs up to the final hairpin. Beyond that only local vision can reveal a den.
+ path.push(b.turn,b.end);
+ return traceRoad(path)
+}
+function setupTrail(r){
+ if(!activeFloor())return;
+ let s=recordFor(),f=floor(),atCamp=launchCell();
+ s.attempts++;r.depart=atCamp;r.arrivals={};r.used={...s.used};
+ if(atCamp!==idx(f.points[0]))r.arrivals[atCamp]=true;
+ for(let m of r.mobs)if(!m.boss&&s.dead.includes(m.idx))m.hp=0;
+ if(f.trail===8){
+  r.road=planRoad(f,atCamp,S.route);r.cursor=0;
+  r.banner=trailStatus()
+ }
+}
+function chartStep(a){
+ let r=S.run;
+ if(!r.road||S.tactic===2)return -1;
+ let origin=a.i,path=r.road;
+ // After a skirmish, rejoin the nearest stretch already seen.
+ let reach=r.cursor;
+ for(let j=r.cursor;j<Math.min(path.length,r.cursor+12);j++){
+  if(!seen[path[j]])break;
+  if(dist(origin,path[j])<=1.1)reach=j
+ }
+ r.cursor=reach;
+ if(origin===path[r.cursor])r.cursor++;
+ if(r.cursor>=path.length-1&&dist(origin,path.at(-1))<=1.1){
+  if(!r.lastTurn){
+   r.lastTurn=true;
+   if(bossDormant()||network(floor().seed).den!==S.route){
+    r.atPass=true;passReport();return -2
+   }
+   // Scout the visible trail bending away from the ridge.
+   say('Dấu chân còn mới. Đội đang dò đường qua khe đá.');
+   let tip=path.at(-1);
+   for(let d=1;d<=7;d++)path.push(tip-d);
+   r.cursor=path.length-8;return chartStep(a)
+  }
+  return -1
+ }
+ let sign=path[r.cursor];
+ if(sign==null)return -1;
+ if(seen[sign]&&dist(origin,sign)===1&&stepOK(floor().land,origin,sign)&&!r.traps[sign])return sign;
+ let j=r.cursor;
+ while(j<path.length-1&&j<r.cursor+5&&seen[path[j+1]]&&dist(origin,path[j+1])<=5)j++;
+ if(seen[path[j]]&&path[j]!==origin){
+  let next=search(a,path[j]);if(next>=0)return next
+ }
+ return -1
+}
+function passReport(){
+ let r=S.run;
+ if(!r?.atPass)return;
+ modal('Cuối đường · '+laneNames[S.route],'<div class="col"><p>'+(bossDormant()?'Cửa đá còn niêm phong. Đưa mật thư về Đại điện để tìm ra dấu vết của trùm.':'Nơi này chỉ là doanh trại giả. '+trailStatus()+'.')+'</p><small>Đã giữ các trạm và chiến lợi phẩm. Đổi hướng sẽ đưa đội trở lại đường nối gần nhất.</small>'+btn('Đưa quân về thành','campReturn()','main')+routes.map((t,j)=>j!==S.route?btn('Chuyển sang '+t,'redirect('+j+')'):'').join('')+'</div>','locked narrow','pass');save()
+}
+function redirect(k){
+ let r=S.run;if(!r?.atPass)return;
+ S.route=k;r.atPass=false;r.lastTurn=false;
+ let f=floor(),net=network(f.seed),old=net.branches.find(b=>idx(b.end)===r.road.at(-1)),post=old.path.at(-1);
+ r.road=traceRoad([old.end,old.turn,post]).concat(planRoad(f,idx(post),k).slice(1));r.cursor=0;
+ closePanel();paused=false;refresh()
+}
+function stopAt(i){
+ let r=S.run,s=recordFor(),f=floor();
+ if(!activeFloor()||r.arrivals[i])return;
+ r.arrivals[i]=true;
+ if(!s.posts.includes(i)){s.posts.push(i);say('Mở trạm '+wayName(f,i)+' · Có thể xuất phát từ đây vào lần sau.')}
+ s.start=i;r.station=i;
+ if(f.trail===8&&X(i)>=60&&!s.decoded)r.letter=true;
+ if($('trailHUD'))$('trailHUD').textContent=trailStatus();
+ save();stationPanel()
+}
+function stationPanel(){
+ let r=S.run,i=r.station;
+ if(!Number.isInteger(i))return;
+ let group=members(),n=group.length*3;
+ modal('Trạm '+wayName(floor(),i),'<div class="col"><div class="card stack"><b class="good">Đã lưu điểm xuất phát cho lần sau</b><p>'+(r.letter?'Đội đã lấy được mật thư. Về thành để giải mã đường vào sào huyệt.':trailStatus()+'.')+'</p><small>Quay về tại trạm tốn một ngày. Không mất trung thành. Lính đã hạ sẽ không xuất hiện lại trước khi vượt tầng.</small></div><div class="wrap">'+res('food',r.food)+'<span>'+group.length+' người · '+r.kills+' địch bị hạ</span></div>'+btn(r.letter?'Về thành giải mật thư':'Về thành từ trạm','campReturn()','main')+btn('Nghỉ và đi tiếp · '+n+' lương','leavePost(true)','',r.food<n)+btn('Đi tiếp ngay','leavePost(false)')+'<small>Nghỉ tại trạm hồi đầy thể lực và ít nhất 45% HP. Bạn cũng có thể nghỉ tại chỗ không giới hạn số lần.</small></div>','locked narrow','post')
+}
+function leavePost(resting){
+ let r=S.run;if(!Number.isInteger(r?.station))return;
+ delete r.station;closePanel();paused=false;
+ if(resting)restParty(true,-1);else refresh()
+}
+function campReturn(){
+ let r=S.run;if(!r||(!Number.isInteger(r.station)&&!r.atPass))return;
+ delete r.station;r.atPass=false;r.safe=true;closePanel();end(false,true)
+}
+function reportTrail(r,win){
+ let s=recordFor(),f=floor();
+ s.dead=r.mobs.filter(m=>!m.boss&&m.hp<=0).map(m=>m.idx);
+ s.used={...r.used};
+ if(r.letter&&!s.decoded){
+  s.decoded=true;
+  if(S.tactic!==2)S.route=network(f.seed).den;
+  log('Mật thư đã giải · '+trailStatus())
+ }
+ if(win){
+  s.wins++;s.decoded=true;s.dead=[];s.used={};s.quest=false;S.quest=false
+ }else s.quest=S.quest;
+ return 'Đã mở '+s.posts.length+'/'+stations(f).length+' trạm. '+(s.start>=0?'Điểm trở lại · '+wayName(f,s.start)+'. ':'')+(win?'Có thể tái chiến từ bất kỳ trạm đã mở.':trailStatus()+'.')
+}
+function checkTrails(s){
+ if(!s.trails)return;
+ valid(typeof s.trails==='object'&&!Array.isArray(s.trails));
+ for(let [l,v] of Object.entries(s.trails)){
+  let f=s.db.floors[l];valid(f&&num(+l,0,s.db.floors.length-1)&&String(+l)===l&&v&&Array.isArray(v.posts)&&Array.isArray(v.dead));
+  let pts=new Set(stations(f).map(idx));
+  valid(v.posts.every(i=>pts.has(i))&&new Set(v.posts).size===v.posts.length&&(v.start===-1||v.posts.includes(v.start)));
+  valid(v.dead.every(n=>num(n,6,f.points.length-1))&&typeof v.decoded==='boolean'&&num(v.attempts)&&num(v.wins)&&v.used&&typeof v.used==='object')
+ }
+}
+
+function deploy(){
+ if(S.over||S.won)return ending();
+ if(S.run)return;
+ floorPanel(S.level)
+}
+function floorPanel(l){
+ if(!idle()||S.night||l>S.cleared||!S.db.floors[l])return;
+ let f=S.db.floors[l],s=recordFor(l),cleared=l<S.cleared,limit=Math.min(S.db.floors.length,S.cleared+1);
+ let list=S.db.floors.map((v,k)=>'<button class="levelPick '+(k===l?'chosen':'')+'" '+(k>=limit?'disabled':'')+' onclick="floorPanel('+k+')"><small>TẦNG</small><b>'+String(k+1).padStart(2,'0')+'</b><small>'+(k<S.cleared?'Đã vượt':k===S.cleared?'Đang mở':'Khóa')+'</small></button>').join('');
+ let hidden=f.trail===8&&!s.decoded;
+ let info=hidden?'Tới một trạm trên nhánh đường sau Ngã Ba Gió rồi mang mật thư về thành. Sào huyệt sẽ mở ở chuyến sau.':f.trail===8?'Tìm lối rẽ sau dãy núi cuối đường. Coi chừng hai trại giả.':'Đội tự dò đường trong màn sương. Tới trạm để lưu điểm khởi hành.';
+ let options=[-1,...s.posts].map(i=>'<option value="'+i+'" '+(i===s.start?'selected':'')+'>'+wayName(f,i)+'</option>').join('');
+ let hint=s.decoded&&f.trail===8?network(f.seed).den:-1;
+ let route=hint>=0?hint:(S.level===l?S.route:0);
+ modal('Chinh phạt · Chọn tầng','<div class="col"><div class="spread wrap"><b class="gold">Đã vượt '+S.cleared+' / '+S.db.floors.length+' tầng</b><small>'+N+' × '+N+' ô mỗi tầng · Ngày '+S.day+'</small></div><div class="levels">'+list+'</div><div class="brief"><div class="col"><h2>'+esc(f.name)+'</h2><div class="wrap">'+ico('skull')+' '+esc(S.db.monsters[f.boss].name)+' · '+(cleared?'Tái chiến':'Chưa vượt')+'</div><div class="card stack"><b class="gold">'+trailStatus(l)+'</b><p>'+info+'</p></div><small>'+(cleared?'Tái chiến vẫn tốn một ngày và có nguy cơ hy sinh. Không cộng lại tiến độ, tinh thạch vượt tầng hoặc mở thêm phe.':'Lính đã hạ và trạm đã mở được lưu riêng theo tầng. Bạn cũng có thể chọn Quét sạch để hạ toàn bộ lính gác.')+'</small></div><div class="col"><div class="figures">'+[['Chuyến',s.attempts],['Trạm',s.posts.length+'/'+stations(f).length],['Lính còn',f.points.length-6-s.dead.length],['Thắng',Math.max(s.wins,+cleared)]].map(([a,b])=>'<div class="card"><small>'+a+'</small><h2>'+b+'</h2></div>').join('')+'</div><label>Điểm xuất phát<select id="postSelect">'+options+'</select></label><label>Hướng hành quân<select id="routeSelect">'+routes.map((t,k)=>'<option value="'+k+'" '+(route===k?'selected':'')+'>'+t+(hint===k?' · Theo mật thư':'')+'</option>').join('')+'</select></label>'+btn(ico('flag')+(cleared?'Bố trí tái chiến':'Bố trí đội hình'),'chooseFloor('+l+')','main')+'</div></div></div>','wide','floors')
+}
+function chooseFloor(l){
+ if(!idle()||!$('postSelect')||l>S.cleared||!S.db.floors[l])return;
+ let s=recordFor(l),i=+$('postSelect').value;
+ if(i!==-1&&!s.posts.includes(i))return;
+ let route=+$('routeSelect').value;recordFor().quest=S.quest;
+ S.level=l;S.quest=!!s.quest;s.start=i;S.route=route;
+ go('battle')
+}
+function afterVictory(){
+ if(!S.won||S.over||S.cleared<S.db.floors.length)return;
+ S.won=false;S.freePlay=true;S.doom=Math.max(S.doom,S.day+48);closePanel();refresh();floorPanel(S.level)
+}
+function campaignInit(){
+ expandOld(S.db);
+ recordFor().quest=!!S.quest;
+ if(S.cleared>=S.db.floors.length&&S.won)S.freePlay=false
+}
+function savedState(){
+ const snapshot=localStorage.getItem(key);
+ if(snapshot)return JSON.parse(snapshot);
+ let old=localStorage.getItem('vanthap-offline-lord-v7')||localStorage.getItem('vanthap-offline-lord-v6');
+ if(!old)return null;
+ let v=JSON.parse(old);if(v.run||v.choice||v.night||v.siege)return null;
+ return validateSave(v)
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 sample.floors.forEach((f,i)=>generate(f,[4,6,8,13,24,19,28,31,39,45][i],i));
 function idx(p){return at(p[0],p[1])}
 function connected(f){
  let g=f.land,from=idx(f.points[0]),seen=new Set([from]),q=[from];
  for(let i of q)for(let j of adj(i))if(!seen.has(j)&&stepOK(g,i,j)){seen.add(j);q.push(j)}
- return f.points.every((p,i)=>i===5||seen.has(idx(p)))
+ return f.points.every((p,i)=>i===5||seen.has(idx(p)))&&stations(f).every(p=>seen.has(idx(p)))
 }
 function sight(g,a,b){
  let x=X(a),y=Y(a),dx=X(b)-x,dy=Y(b)-y,l=Math.max(Math.abs(dx),Math.abs(dy));
@@ -785,12 +1103,12 @@ function sight(g,a,b){
  return true
 }
 const offsets=[[1,0],[0,-1],[-1,0],[0,1],[1,-1]];
-function startPos(k){let [x,y]=floor().points[0],[a,b]=offsets[S.spots[k]];return at(x+a,y+b)}
+function startPos(k){let f=floor(),i=launchCell(),[dx,dy]=offsets[S.spots[k]];return i===idx(f.points[0])?at(X(i)+dx,Y(i)+dy):spawnCells(f,i)[S.spots[k]]??i}
 function vision(party,known){
  const g=floor().land,lit=new Set();
  for(let a of party){
   let h=hero(a.id),r=3+Math.floor(h.sight/20) +S.scout+(S.run?.scout||0)+duty(4)+(reign(2)?2:0)+perk(a.id,1)+(artAt(a.id,3)?1:0)+(g.h[a.i]>3?1:0);
-  for(let y=Math.max(0,Y(a.i)-r);y<=Math.min(79,Y(a.i)+r);y++)for(let x=Math.max(0,X(a.i)-r);x<=Math.min(79,X(a.i)+r);x++){
+  for(let y=Math.max(0,Y(a.i)-r);y<=Math.min(N-1,Y(a.i)+r);y++)for(let x=Math.max(0,X(a.i)-r);x<=Math.min(N-1,X(a.i)+r);x++){
    let b=at(x,y);
    if(dist(a.i,b)<=r&&sight(g,a.i,b)){lit.add(b);known[b]=1}
   }
@@ -1187,7 +1505,7 @@ function start(){
  if(S.night||S.team.some(busy))return;
  S.food-=S.pack;selected=-1;paused=false;speed=1;fx=[];moves={};closePanel();tracking=true;
  S.run={cave:cavePreview,scout:S.recon,mobs:enemies(),party:deployment(),feed:[],buff:0,paid:0,known:Array(area).fill(0),tick:0,kills:0,cash:0,gems:0,loot:[],used:{},visits:{},traps:{},food:S.pack,days:0};
- cavePreview=null;S.recon=0;say('Xuất phát · '+(floor().cavern?caveRoutes:routes)[S.route]+' · '+tactics[S.tactic]);updateSight();tone(330);refresh()
+setupTrail(S.run); cavePreview=null;S.recon=0;say('Xuất phát · '+(floor().cavern?caveRoutes:routes)[S.route]+' · '+tactics[S.tactic]);updateSight();tone(330);refresh()
 }
 // Weighted search over the explored graph. No hidden cell is evaluated as a destination.
 function search(a,goal=-1,avoid=new Set()){
@@ -1214,7 +1532,7 @@ function search(a,goal=-1,avoid=new Set()){
    let w=({1:S.quest?0:20,3:S.tactic===3?45:0,4:S.tactic===3?44:19,8:r.food<35?58:24,9:28,10:22})[p[2]];if(S.tactic===1&&p[2]!==9)w=0;
    if(w)targets.set(i,sweep&&w<50?w*.72:w)
   }
-  for(let m of r.mobs)if(m.hp>0&&lit.has(m.i)&&!(S.tactic===2&&m.boss)&&dist(a.i,m.i)<10)targets.set(m.i,m.boss&&S.tactic!==2?150:75)
+  for(let m of r.mobs)if(m.hp>0&&(!m.boss||!bossDormant())&&lit.has(m.i)&&!(S.tactic===2&&m.boss)&&dist(a.i,m.i)<10)targets.set(m.i,m.boss&&S.tactic!==2?150:75)
  }
  while(q.length){
   let j=0;for(let k=1;k<q.length;k++)if(cost[q[k]]<cost[q[j]])j=k;
@@ -1230,7 +1548,7 @@ function search(a,goal=-1,avoid=new Set()){
   }
   if(goal>=0||i===origin||(!border&&!targets.has(i)))continue;
   let road=g.t[i]===6||g.t[i]===5,forward=X(i)-X(origin)+(Y(origin)-Y(i))*.72;
-  let north=S.route===1,south=S.route===2,tx=X(i),ty=Y(i),bend=tx<49?(north?26:south?55:39):tx<57?(north?24:south?45:34):24;
+  let north=S.route===1,south=S.route===2,tx=X(i),ty=Y(i),bend=activeFloor()?(north?40:south?120:80):tx<49?(north?26:south?55:39):tx<57?(north?24:south?45:34):24;
   let lane=Math.abs(ty-bend),bias=tx<20?0:Math.min(1,(tx-19)/5);
   let v=(targets.get(i)||0)+Math.min(tx,66)*.8-lane*bias*(S.tactic===2?.18:north?2.2:1.2)+border*(S.tactic===3?1.8:.5)+(road?11+skill*10:0)+forward*(S.tactic===1?.85:.36)-cost[i]-(r.visits[i]||0)*4+dice(i,a.id,Math.floor(r.tick/7))*Math.max(.2,1.2-skill)*4;
   if(sweep){
@@ -1251,11 +1569,11 @@ function move(a,i){
 function restStop(i){modal('Điểm dừng chân','<div class="col"><p>Đội có thể dừng hành quân để lấy lại sức. Nghỉ ngơi tiêu hao lương thực và là cách duy nhất hồi HP.</p>'+btn('Nghỉ tại đây','restParty(true,'+i+')','main')+btn('Đi tiếp','skipRest('+i+')')+'</div>','narrow')}
 function skipRest(i){if(S.run)S.run.used[i]=1;closePanel();hud();save()}
 function campRest(){if(!S.run||S.run.arena)return;modal('Dựng trại','<div class="col"><p>Cắm trại tiêu hao 6 khẩu phần mỗi thành viên để hồi một phần HP và thể lực. Không đủ lương thì chỉ hồi thể lực.</p>'+btn('Nghỉ ngơi','restParty(false,-1)','main')+btn('Tiếp tục','closePanel()')+'</div>','narrow')}
-function restParty(atStop=false,point=-1){let r=S.run;if(!r||r.arena)return;if(atStop&&r.used[point]||!atStop&&!permit('rest'))return;if(!atStop)spent('rest');let group=members(),cost=group.length*(atStop?3:6),fed=r.food>=cost,medic=group.some(a=>hero(a.id).role===2);if(point>=0)r.used[point]=1;if(fed)r.food-=cost;S.restingNow=true;for(let a of group){let u=unit(a.id);u.stamina=Math.min(100,(u.stamina??100)+(atStop?100:55)+perk(a.id,4)*3+(medic?10:0));if(fed)heal(a.id,Math.ceil(maxhp(a.id)*(atStop?0.45:0.25)*(medic?1.2:1)))}S.restingNow=false;r.rests=(r.rests||0)+1;say(atStop?(fed?'Đã nghỉ tại điểm dừng chân, hồi HP và thể lực.':'Thiếu lương tại điểm dừng chân: chỉ hồi thể lực.'):(fed?'Đã dựng trại, hồi một phần HP và thể lực.':'Cắm trại thiếu lương: chỉ hồi thể lực.'));closePanel();paused=false;hud();save()}
+function restParty(atStop=false,point=-1){let r=S.run;if(!r||r.arena)return;if(atStop&&r.used[point])return;let group=members(),cost=group.length*(atStop?3:6),fed=r.food>=cost,medic=group.some(a=>hero(a.id).role===2);if(point>=0)r.used[point]=1;if(fed)r.food-=cost;S.restingNow=true;for(let a of group){let u=unit(a.id);u.stamina=Math.min(100,(u.stamina??100)+(atStop?100:55)+perk(a.id,4)*3+(medic?10:0));if(fed)heal(a.id,Math.ceil(maxhp(a.id)*(atStop?0.45:0.25)*(medic?1.2:1)))}S.restingNow=false;r.rests=(r.rests||0)+1;say(atStop?(fed?'Đã nghỉ tại điểm dừng chân, hồi HP và thể lực.':'Thiếu lương tại điểm dừng chân: chỉ hồi thể lực.'):(fed?'Đã dựng trại, hồi một phần HP và thể lực.':'Cắm trại thiếu lương: chỉ hồi thể lực.'));closePanel();paused=false;hud();save()}
 function discover(a){
  let r=S.run,i=a.i,h=hero(a.id);if(r.used[i])return;
  let f=floor(),p=f.extras.find(v=>idx(v)===i),k=p?p[2]:[1,3,4].find(j=>idx(f.points[j])===i);
- if(!k)return;if(k===11){restStop(i);return}r.used[i]=1;
+ if(!k)return;if(k===11){activeFloor()?stopAt(i):restStop(i);return}r.used[i]=1;
  if(k===1){say('Gặp '+f.npc+' tại làng.');npc()}
  if(k===3){say('Bẫy đá trong hầm ngục!');if(Math.random()>(h.intel+h.plan)/265)take(a,58+S.level*11,'trong hầm ngục');if(!unit(a.id).dead&&!a.falling){loot(f.loot);S.gem+=7;r.gems+=7}}
  if(k===4)loot(p?p[3]:f.loot);
@@ -1276,10 +1594,10 @@ function renderBattleNotice(){
   return
  }
  let group=members(),full=group.length&&group.every(a=>(unit(a.id).stamina??100)>=100&&unit(a.id).life>=maxhp(a.id));
- el.innerHTML='<div class="battle-notice"><strong>'+(r.restComplete&&!full?'Hết lượt nghỉ':full?'Đội đã hồi phục đầy đủ':'Đang nghỉ tại chỗ')+'</strong><p>'+(r.restComplete&&!full?'Hãy tiếp tục hành quân.':full?'HP và thể lực đã đầy. Bạn có thể tiếp tục chiến đấu bất cứ lúc nào.':'Đồng đội và quái vật đang đứng yên. HP và thể lực tự tăng dần theo từng nhịp nghỉ · '+(r.restTicks||0)+' nhịp.')+'</p><div class="wrap">'+btn('Tiếp tục chiến đấu','continueBattle()','main')+'</div></div>'
+ el.innerHTML='<div class="battle-notice"><strong>'+(r.restComplete&&!full?'Đã hồi phục':full?'Đội đã hồi phục đầy đủ':'Đang nghỉ tại chỗ')+'</strong><p>'+(r.restComplete&&!full?'Hãy tiếp tục hành quân.':full?'HP và thể lực đã đầy. Bạn có thể tiếp tục chiến đấu bất cứ lúc nào.':'Đồng đội và quái vật đang đứng yên. HP và thể lực tự tăng dần theo từng nhịp nghỉ · '+(r.restTicks||0)+' nhịp.')+'</p><div class="wrap">'+btn('Tiếp tục chiến đấu','continueBattle()','main')+'</div></div>'
 }
 function restInBattle(){
- let r=S.run;if(!r||r.resting)return;if(members().every(a=>unit(a.id).stamina>=100&&unit(a.id).life>=maxhp(a.id)))return toast('Đội đã đầy HP và thể lực.');if(!permit('rest')){if(r.staminaPrompt)continueBattle();return}spent('rest');
+ let r=S.run;if(!r||r.resting)return;if(members().every(a=>unit(a.id).stamina>=100&&unit(a.id).life>=maxhp(a.id)))return toast('Đội đã đầy HP và thể lực.');
  r.staminaPrompt=false;r.resting=true;r.restTicks=0;r.restComplete=false;paused=false;moves={};fx=[];
  say('Đội dừng tại chỗ. Mọi nhân vật tạm đứng yên trong lúc HP và thể lực hồi theo từng nhịp.');
  hud();battleHud();save()
@@ -1301,7 +1619,7 @@ function advanceRestTick(){
   u.stamina=Math.min(100,(u.stamina??100)+2);
   u.life=Math.min(max,u.life+Math.max(1,Math.ceil(max*.02)))
  }
- if(r.restTicks>=24||group.every(a=>(unit(a.id).stamina??100)>=100&&unit(a.id).life>=maxhp(a.id))){
+ if(group.every(a=>(unit(a.id).stamina??100)>=100&&unit(a.id).life>=maxhp(a.id))){
   r.restComplete=true;say('Kết thúc lượt nghỉ sau '+r.restTicks+' nhịp nghỉ.')
  }
  battleHud();if(r.restTicks%6===0||r.restComplete)save()
@@ -1310,7 +1628,7 @@ function checkStaminaWarning(){
  let r=S.run;if(!r||r.resting||r.staminaPrompt)return false;
  let group=members();if(group.length&&group.every(a=>(unit(a.id).stamina??100)>25))r.staminaWarned=false;
  if(r.staminaWarned)return false;
- if(!remaining('rest'))return false;let low=group.filter(a=>(unit(a.id).stamina??100)<=10);if(!low.length)return false;
+ let low=group.filter(a=>(unit(a.id).stamina??100)<=10);if(!low.length)return false;
  r.staminaPrompt=true;paused=true;
  say('Cảnh báo thể lực: '+low.map(a=>hero(a.id).name).join(', ')+' sắp cạn sức.');
  battleHud();return true
@@ -1346,8 +1664,8 @@ function advanceBattle(){
  if(!r.arena&&r.tick%72===0){r.days++;say('Đã qua một đêm. Nguy cơ tăng cao.')}
  if(checkDanger())return;
  group=members();if(!group.length)return end(false);
- updateSight();
- let visible=r.mobs.filter(m=>m.hp>0&&lit.has(m.i)),fight=visible.filter(m=>S.tactic===1?!m.boss?group.some(a=>dist(a.i,m.i)<4.5):true:S.tactic===2?!m.boss:true);
+ updateSight();if(activeFloor()){if(S.tactic===2&&!r.mobs.some(m=>!m.boss&&m.hp>0))return end(true);let post=stations(floor()).find(p=>!r.arrivals[idx(p)]&&group.some(a=>dist(a.i,idx(p))<=1.45));if(post){stopAt(idx(post));return}}
+ let visible=r.mobs.filter(m=>m.hp>0&&(!m.boss||!bossDormant()&&!(activeFloor()&&S.tactic===2))&&lit.has(m.i)),fight=visible.filter(m=>S.tactic===1?!m.boss?group.some(a=>dist(a.i,m.i)<4.5):true:S.tactic===2?!m.boss:true);
  let command=a=>{let h=hero(a.id);return h.plan+h.intel+h.will*.35+h.exp*.5+h.decide*.35+h.sight*.25+unit(a.id).lv*2};
  let rested=group.filter(a=>(unit(a.id).stamina??100)>0),eligible=rested.length?rested:group,leader=eligible.reduce((a,b)=>command(a)>command(b)?a:b),front=eligible.find(a=>hero(a.id).role===0)||leader;
  fight=fight.filter(m=>(m.boss||dist(front.i,m.i)<9||group.some(a=>dist(a.i,m.i)<4))&&search(front,m.i)>=0);
@@ -1355,8 +1673,8 @@ function advanceBattle(){
  if(fight.length)r.intent=-1;
  if(!fight.length){
 
-  let old=front.i,plan=search({...leader,i:old});
-  if(plan<0&&visible.length)fight=visible.filter(m=>search(front,m.i)>=0);
+  let old=front.i,plan=chartStep({...leader,i:old});if(plan===-2)return;if(plan<0)plan=search({...leader,i:old});
+  if(plan<0&&visible.length)fight=visible.filter(m=>(S.tactic!==2||!m.boss)&&search(front,m.i)>=0);
   else if(plan<0){say('Không tìm được đường tiếp.');return end(false)}
   else{
    let busy=new Set(group.map(a=>a.i));
@@ -1422,23 +1740,23 @@ function advanceBattle(){
  }
  if(checkDanger())return;
  if(!r.arena)for(let a of members()){discover(a);if(S.choice||dialog||checkDanger())break}
- updateSight();if(r.alert)return;if(!members().length||r.tick>(r.arena?120:850))return end(false);
+ updateSight();if(r.alert)return;if(!members().length||r.tick>(r.arena?120:r.cave?850:2200))return end(false);
  battleHud();if(r.tick%6===0||dialog)save()
 }
 function end(win,retreat=false){
  let r=S.run,f=floor();if(!r)return;
  if(r.arena)return finishArena(r,win,retreat);
- let party=r.party.slice(),questDone=!r.cave&&S.quest&&r.kills-(r.mobs.find(m=>m.boss).hp<=0?1:0)>=f.need;
- if(questDone){S.gold+=f.reward;r.cash+=f.reward;S.quest=false;log('Hoàn tất nhiệm vụ của '+f.npc)}
+ let party=r.party.slice(),questDone=!r.cave&&S.quest&&r.kills-(r.mobs.find(m=>m.boss).hp<=0?1:0)>=f.need;let replay=!r.cave&&S.level<S.cleared,summary=r.cave?'':reportTrail(r,win);
+ if(questDone){S.gold+=f.reward;r.cash+=f.reward;S.quest=false;recordFor().quest=false;log('Hoàn tất nhiệm vụ của '+f.npc)}
  if(win&&r.cave){
   S.guild.clears[f.k]++;S.gold+=f.reward;r.cash+=f.reward;S.gem+=f.crystals;r.gems+=f.crystals;log('Vượt '+f.name)
- }else if(win){log(f.story);S.gem+=12;r.gems+=12;S.cleared++;if(S.cleared<=2)log('Thông thương với '+houses[S.cleared*2+1]+' và '+houses[S.cleared*2+2]+'.');S.quest=false;if(S.level<S.db.floors.length-1)S.level++;else S.won=true}
- for(let a of party)if(!unit(a.id).dead&&!a.out){changes(a.id,win?8:-8);earn(a.id,(13+S.base[4])*r.kills+(win?70:0)+(r.kills?12*duty(5):0))}
- let result=win?'Chiến thắng':retreat?'Đã rút quân':'Chinh phạt thất bại';
+ }else if(win&&replay){log('Tái chiến · '+f.name)}else if(win){log(f.story);S.gem+=12;r.gems+=12;S.cleared++;if(S.cleared<=2)log('Thông thương với '+houses[S.cleared*2+1]+' và '+houses[S.cleared*2+2]+'.');S.quest=false;if(S.level<S.db.floors.length-1){S.level++;S.quest=!!recordFor().quest;S.route=0}else S.won=true}
+ for(let a of party)if(!unit(a.id).dead&&!a.out){changes(a.id,win?8:r.safe?0:-8);earn(a.id,(13+S.base[4])*r.kills+(win?70:0)+(r.kills?12*duty(5):0))}
+ let result=r.safe?'Trở về an toàn':win?(replay?'Tái chiến thành công':'Chiến thắng'):retreat?'Đã rút quân':'Chinh phạt thất bại';
  let status=party.map(a=>hero(a.id).name+' · '+(unit(a.id).dead?'Hy sinh':a.out?'Rời trận':unit(a.id).life+' HP')).join(' / ');
- let trip={name:f.name,story:f.story,kills:r.kills,gold:r.cash,food:r.food,gem:r.gems,status,loot:r.loot.map(i=>itemAt(i).name).join(', ')};
+ let trip={name:f.name,story:(r.safe?'Tôi cho quân trở về từ '+wayName(f,recordFor().start)+' trước khi trời tối.':f.story)+' '+summary,kills:r.kills,gold:r.cash,food:r.food,gem:r.gems,status,loot:r.loot.map(i=>itemAt(i).name).join(', ')};
  log(result+' • '+f.name);S.food+=r.food;finishContracts(r);S.run=null;paused=false;fx=[];moves={};tone(win?880:155);
- turnPage(result+(r.cave?' · Hầm ngục':win&&!S.won?' · Mở tầng '+(S.level+1):''),trip)
+ turnPage(result+(r.cave?' · Hầm ngục':win&&!replay&&!S.won?' · Mở tầng '+(S.level+1):''),trip)
 }
 
 function coronation(i=S.crew.findIndex(u=>hero(u.id).lord)){
@@ -1494,7 +1812,7 @@ function materials(j){
 }
 function monsterBook(l){
  let f=S.db.floors[l],kinds=[...new Set([f.boss,...f.points.slice(6).map(p=>p[2])])];
- return '<label>Tầng đã mở <select onchange="armory(8,-1,+this.value)">'+opts(S.db.floors.slice(0,S.level+1).map(f=>f.name),l)+'</select></label><p>'+esc(f.story)+'</p><p class="gold">Mỗi quái rơi nguyên liệu và có 24% cơ hội rơi trang bị '+grades[dropRank[Math.min(9,l)]]+'. Trùm rơi hai nguyên liệu và một trang bị.</p><div class="grid">'+kinds.map(k=>{
+ return '<label>Tầng đã mở <select onchange="armory(8,-1,+this.value)">'+opts(S.db.floors.slice(0,S.cleared+1).map(f=>f.name),l)+'</select></label><p>'+esc(f.story)+'</p><p class="gold">Mỗi quái rơi nguyên liệu và có 24% cơ hội rơi trang bị '+grades[dropRank[Math.min(9,l)]]+'. Trùm rơi hai nguyên liệu và một trang bị.</p><div class="grid">'+kinds.map(k=>{
   let m=S.db.monsters[k],b=k===f.boss,s=b?1:f.scale/100;
   return '<div class="card stack"><img width="48" height="48" src="'+itemArt(itemAt(m.drop))+'" alt=""><h3>'+esc(m.name)+'</h3><small>'+(b?'Trùm · Đánh diện rộng':styles[m.style])+' · '+Math.round(m.hp*s)+' HP · '+Math.round(m.atk*s*(b?1.08:1.14))+' công</small><span class="gold">'+esc(itemAt(m.drop).name)+' × '+(b?2:1)+' · '+m.gold+' vàng</span></div>'
  }).join('')+'</div>'
@@ -1745,7 +2063,7 @@ function resize(){
 }
 function resetView(){
  tracking=true;zoom=1;yaw=mode==='edit'?0:.38;pitch=mode==='edit'?1.02:.69;
- let center=mode==='home'?at(36,35):mode==='edit'?at(40,40):S.run&&members().length?members()[0].i:idx(floor().points[0]);
+ let center=mode==='home'?at(36,35):mode==='edit'?at(80,80):S.run&&members().length?members()[0].i:launchCell();
  cx=X(center);cy=Y(center);dirty=true
 }
 function mag(k){zoom=cap(zoom*k,mode==='home'?.4:.38,mode==='edit'?11:3.1);dirty=true}
@@ -1799,9 +2117,9 @@ function render(extra,change){
 function surface(){
  batch=[];let g=mapData(),home=mode==='home',edit=mode==='edit',f=edit?current():floor(),skin=home?0:f.skin;
  const visible=i=>home||edit||lit.has(i);
- for(let i=0;i<area;i++){
-  if(!visible(i))continue;
-  let x=X(i),z=Y(i),a=alt(g,i),t=g.t[i],d=dice(x,z,1),q=dice(x,z,4),u=dice(x,z,9),water=t===4||t===0;
+ for(let i=0;i<(home?70*N:area);i++){
+  if(home&&X(i)>71||!visible(i))continue;
+  let x=X(i),z=Y(i),a=alt(g,i),t=g.t[i],d=dice(x,z,1),q=dice(x,z,4),u=dice(x,z,9),water=t===4||t===0;if(edit&&scale>=12){let [sx,sy]=project(x,a,z);if(sx< -120||sx>W+120||sy< -130||sy>H+220)continue}
   if(home&&(x>71||z>69))continue;
   let shadow=0;
   for(let k=1;k<=4;k++){let j=i-k;if(visible(j)&&alt(g,j)>a+.56*k)shadow=.28}
@@ -1819,7 +2137,7 @@ function surface(){
     if(t!==5&&!water)quad(b,e,[e[0],a-.12,e[2]],[b[0],a-.12,b[2]],col,.82)
    }
   }
-  if(water&&q>.48)box(x+.2*d,a+.054,z-.31+q*.35,.14+u*.42,.027,.014,0x8ae3e5);
+if(edit&&scale<12)continue;  if(water&&q>.48)box(x+.2*d,a+.054,z-.31+q*.35,.14+u*.42,.027,.014,0x8ae3e5);
   if(t===5){for(let j=-2;j<3;j++)box(x+j*.2,a+.03,z,.18,.98,.05,0xc18a57);for(let j of [-1,1]){box(x,a+.06,z+j*.45,.08,.08,.41,wood);box(x,a+.36,z+j*.45,1,.07,.08,wood)}}
   if(f.cavern&&!home){
    if(t===3){box(x,a,z,.98,.98,.15,0x4b4658);if(q>.92)cone(x,a+.1,z,.32,.47,0xd8a4ff,5)}
@@ -1861,10 +2179,10 @@ function surface(){
    let i=at(x,y);if(!edit&&(!lit.has(i)||S.run?.used[i]))continue;
    let a=alt(g,i)+.08;
    if(k===1)house(x,a,y,.9,0xd58031);
-   if(k===2&&f.cavern){for(let j of [-1,1])tower(x+j*1.4,a,y-2,.62,0x753453);box(x,a+2.01,y-2,3.8,.68,.43,gilt)}else if(k===2)castle(x,a,y-1.8,.59,true);
+   if(k===2&&f.cavern){for(let j of [-1,1])tower(x+j*1.4,a,y-2,.62,0x753453);box(x,a+2.01,y-2,3.8,.68,.43,gilt)}else if(k===2&&(edit||!bossDormant(f)))castle(x,a,y-1.8,.59,true);
    if(k===3||k===8||k===4){box(x,a,y,.65,.49,.4,k===3?0x8457af:k===8?0x86b842:0xeaad37);box(x,a+.19,y,.71,.52,.08,wood)}
    if(k===9)flag(x,a,y,1.3,0xd995ef);
-   if(k===10)tower(x,a,y,.75,blue);
+   if(k===10)tower(x,a,y,.75,blue);if(k===11){house(x,a,y,.73,0x2a8e83);flag(x+.45,a+.92,y,1.1,0xffca64);ring(x,a+.01,y,1.06,0xffca64,.055)}
   }
  }
  }
@@ -1917,7 +2235,7 @@ function draw(time){
   let a=members(),tx=a.reduce((s,b)=>s+X(b.i),0)/a.length,ty=a.reduce((s,b)=>s+Y(b.i),0)/a.length;
   cx+=(tx-cx)*.16;cy+=(ty-cy)*.16
  }
- scale=zoom*(home?Math.max(W/43,H/26):edit?Math.max(3,Math.min(W/83,H/70)):Math.max(Math.min(W/19,H/11),22));
+ scale=zoom*(home?Math.max(W/43,H/26):edit?Math.max(1.4,Math.min(W/165,H/146)):Math.max(Math.min(W/19,H/11),22));
  if(!home&&!edit&&!r&&dirty)updateSight();
  if(dirty)surface();
  batch=[];hits=[];c.clearRect(0,0,W,H);
@@ -1941,10 +2259,10 @@ function draw(time){
     else{c.fillStyle='#0a1729';c.beginPath();c.arc(a,b,k===2?10:7.5,0,tau);c.fill();c.strokeStyle=col;c.lineWidth=1.3;c.stroke();c.textAlign='center';c.textBaseline='middle';c.font='bold 11px Arial';c.fillStyle=col;c.fillText(['⚑','!','♛','◆','▤','≡','×','△','✚','?','♜','♨','♞'][k],a,b)}
     continue
    }
-   marker(u,v,k===1?'!':poi[k],()=>k===1?npc():pointInfo(k),k===7?'#ff9573':'#ffdf9a')
+   marker(u,v,k===1?'!':k===11?wayName(f,i):poi[k],()=>k===1?npc():pointInfo(k),k===7?'#ff9573':'#ffdf9a')
   }
   if(!edit){
-   for(let m of r?r.mobs:enemies())if(m.hp>0&&lit.has(m.i))pawn(m,time,true);
+   for(let m of r?r.mobs:enemies().filter(m=>f.cavern||!recordFor().dead.includes(m.idx)))if(m.hp>0&&(!m.boss||!bossDormant())&&lit.has(m.i))pawn(m,time,true);
    (r?members():deployment()).forEach((a,k)=>pawn(a,time,false,k))
   }else if(hover>=0)ring(X(hover),alt(f.land,hover)+.17,Y(hover),brushRadius+.56,0xffdc6a,.16)
  }
@@ -1960,9 +2278,9 @@ function draw(time){
 }
 function miniMap(){
  let side=W<600?78:123,x=W-side-19,y=H-side-15,g=floor().land;
- c.fillStyle='#081522e8';c.fillRect(x,y,side,side);c.strokeStyle='#b59c61';c.lineWidth=1;c.strokeRect(x,y,side,side);
- for(let j=0;j<area;j++)if(lit.has(j)||S.run?.visits[j]){c.fillStyle=lit.has(j)?'#94d7b0':'#506375';if(lit.has(j)&&[0,4].includes(g.t[j]))c.fillStyle='#2c6989';c.fillRect(x+X(j)*side/N,y+Y(j)*side/N,side/N+1,side/N+1)}
- for(let a of S.run?members():deployment()){c.fillStyle='#fff1a5';c.fillRect(x+X(a.i)*side/N-2,y+Y(a.i)*side/N-2,4,4)}
+ c.fillStyle='#081522e8';c.fillRect(x,y,side,side);c.strokeStyle='#b59c61';c.lineWidth=1;c.strokeRect(x,y,side,side);let dim=S.run?.arena||floor().cavern?80:N;
+ for(let j of new Set([...lit,...Object.keys(S.run?.visits||{}).map(Number)]))if(lit.has(j)||S.run?.visits[j]){c.fillStyle=lit.has(j)?'#94d7b0':'#506375';if(lit.has(j)&&[0,4].includes(g.t[j]))c.fillStyle='#2c6989';c.fillRect(x+X(j)*side/dim,y+Y(j)*side/dim,side/dim+1,side/dim+1)}if(!floor().cavern&&!S.run?.arena){c.fillStyle='#ffca68';for(let j of recordFor().posts)c.fillRect(x+X(j)*side/N-2,y+Y(j)*side/N-2,4,4)}
+ for(let a of S.run?members():deployment()){c.fillStyle='#fff1a5';c.fillRect(x+X(a.i)*side/dim-2,y+Y(a.i)*side/dim-2,4,4)}
 }
 function pick(x,y){
  let g=mapData(),choice=-1,best=-Infinity;
@@ -1990,7 +2308,7 @@ field.onpointermove=e=>{
  if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;
  if(drag.moved){
  if(drag.rotate){yaw=drag.yaw+dx*.007;pitch=cap(drag.pitch+dy*.004,.35,1.46)}
- else{tracking=false;cx=cap(drag.cx-(dx*cos(yaw)+dy*sin(yaw)/sin(pitch))/scale,mode==="home"?12:0,mode==="home"?58:79);cy=cap(drag.cy-(-dx*sin(yaw)+dy*cos(yaw)/sin(pitch))/scale,mode==="home"?13:0,mode==="home"?54:79)}
+ else{tracking=false;cx=cap(drag.cx-(dx*cos(yaw)+dy*sin(yaw)/sin(pitch))/scale,mode==="home"?12:0,mode==="home"?58:N-1);cy=cap(drag.cy-(-dx*sin(yaw)+dy*cos(yaw)/sin(pitch))/scale,mode==="home"?13:0,mode==="home"?54:N-1)}
  dirty=true}
 };
 field.onpointercancel=()=>drag=null;
@@ -2065,7 +2383,7 @@ function epilogue(){
 }
 
 let timer,audioCtx,storageOK=true;
-const key='vanthap-offline-lord-v7';
+const key='vanthap-offline-lord-v8';
 function save(){try{localStorage.setItem(key,JSON.stringify(S));storageOK=true}catch{storageOK=false}}
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(timer);timer=setTimeout(()=>$('toast').style.display='none',2800)}
 function tone(freq){if(!sound)return;try{audioCtx=audioCtx||new AudioContext();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.value=.045;g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.32);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.33)}catch{}}
@@ -2081,7 +2399,7 @@ function modal(title,html,cls='',id='info'){
  $('overlay').innerHTML='<section class="panel '+cls+'" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="head spread"><h2>'+esc(title)+'</h2>'+ix('close','closePanel()','Đóng','plain icon')+'</div><div class="content">'+html+'</div></section>';
  document.querySelector('.content').scrollTop=old;fitPanels(id)
 }
-function closePanel(){if(S.siege||S.choice||S.night||S.run?.alert||dialog==="coronation"&&S.ruler<0)return;let prior=dialog;for(let el of [$('top'),world,$('bottom')])el.inert=false;dialog='';$('overlay').innerHTML='';if(prior==='admin'){mode='home';resetView();hud();draft=null;if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search)}if(S.ruler===-1&&!S.over&&!S.won)coronation()}
+function closePanel(){if(Number.isInteger(S.run?.station)||S.run?.atPass||S.siege||S.choice||S.night||S.run?.alert||dialog==="coronation"&&S.ruler<0)return;let prior=dialog;for(let el of [$('top'),world,$('bottom')])el.inert=false;dialog='';$('overlay').innerHTML='';if(prior==='admin'){mode='home';resetView();hud();draft=null;if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search)}if(S.ruler===-1&&!S.over&&!S.won)coronation()}
 $('overlay').onclick=e=>{if(e.target===$('overlay'))closePanel()};
 window.onkeydown=e=>{
  if(e.key==='Escape'&&mode==='edit'){paintBack();return}
@@ -2102,7 +2420,7 @@ function hud(){
  if(H!==world.clientHeight||W!==world.clientWidth)resize();
  if(mode==='edit'){renderBattleNotice();return editorHUD()}let r=S.run,team=S.team,f=floor();$('bottom').className='';renderBattleNotice();
  $('top').innerHTML='<div class="brand">'+ico('logo')+'<span>VÂN THÁP</span></div><nav>'+[['hall','Lãnh địa','go(&quot;home&quot;)'],['map','Chinh phạt','deploy()'],['compass','Thế giới','atlas()'],['people','Nhân sự','roster()'],['bag','Túi đồ','bag()']].map(([n,v,fn],i)=>btn(ico(n)+v,fn,i===(mode==='home'?0:1)?'active':'')).join('')+'</nav><div class="resources">'+money()+'<i class="sep"></i>'+ix('settings','settings()','Cài đặt và quản trị')+'</div>';
- $('chapter').innerHTML='<div class="eyebrow">'+ico('flag')+' Tầng '+String(S.level+1).padStart(2,'0')+'</div><h1>'+esc(f.name)+'</h1>'+btn(ico('skull')+(S.won?'Đã hoàn thành':S.tactic===2?'Diệt hết lính gác':'Hạ '+esc(f.cavern?caveLords[f.k]:S.db.monsters[f.boss].name)),'story()');
+ $('chapter').innerHTML='<div class="eyebrow">'+ico('flag')+' Tầng '+String(S.level+1).padStart(2,'0')+'</div><h1>'+esc(f.name)+'</h1>'+btn(ico('skull')+(S.won?'Đã hoàn thành':S.tactic===2?'Diệt hết lính gác':'Hạ '+esc(f.cavern?caveLords[f.k]:S.db.monsters[f.boss].name)),'story()');if(!f.cavern&&!r?.arena)$('chapter').innerHTML+='<span id="trailHUD">'+trailStatus()+'</span>'+(!r?btn('Đổi tầng / trạm','deploy()'):'');
  $('controls').innerHTML=ix('compass','resetView()','Đặt lại góc nhìn','compass')+ix('plus','mag(1.25)','Phóng to')+ix('minus','mag(.8)','Thu nhỏ')+ix('mount','orbit()','Xoay góc nhìn 3D')+ix('focus',mode==='home'?'overview()':'resetView()','Về toàn cảnh')+ix('help','help()','Hướng dẫn');
  $('journal').innerHTML=ico('book')+' Nhật ký';
  $('feed').innerHTML=r?r.feed.map(v=>'<div>'+esc(v)+'</div>').join(''):'';
@@ -2115,14 +2433,14 @@ function hud(){
   let i=team[k];if(i==null){slots+=btn(ico('plus'),'selectSlot('+k+')','slot empty',!!r,'Thêm nhân vật');continue}
   let h=hero(i);slots+='<button class="slot '+(selected===k?'selected':'')+'" title="'+esc(h.name)+' · '+roles[h.role]+'" onclick="selectSlot('+k+')" style="background-image:url('+ASSET[3+h.face]+')"><span class="role">'+ico(rIcon[h.role])+'</span><b>'+esc(h.name)+'</b>'+hpbar(i)+staminaBar(i)+'</button>'
  }
- let controls=r?'<div class="wrap">'+btn(ico(paused?'play':'pause'),"pauseRun()","icon",false,paused?'Tiếp tục':'Tạm dừng')+btn('×'+speed,'cycleSpeed()')+btn(r.resting?'Tiếp tục':'Nghỉ '+remaining('rest')+'/2','toggleBattleRest()','',!r.resting&&!remaining('rest'))+btn('Rút lui','retreat()','danger')+'</div>':'<label>Chiến thuật<select onchange="S.tactic=+this.value;refresh()">'+opts(tactics,S.tactic)+'</select></label>';
+ let controls=r?'<div class="wrap">'+btn(ico(paused?'play':'pause'),"pauseRun()","icon",false,paused?'Tiếp tục':'Tạm dừng')+btn('×'+speed,'cycleSpeed()')+btn(r.resting?'Tiếp tục':'Nghỉ tại chỗ','toggleBattleRest()')+btn('Rút lui','retreat()','danger')+'</div>':'<label>Chiến thuật<select onchange="S.tactic=+this.value;refresh()">'+opts(tactics,S.tactic)+'</select></label>';
  let cta=S.won?'Tổng kết':S.over?'Thất bại':f.cavern?'Hầm ngục':'Chinh phạt';
  $('bottom').innerHTML='<div class="squad"><div class="spread"><h3>'+ico('people')+' Đội hình <span>'+team.length+'/5</span></h3>'+btn(ico('info')+(r?'Chi tiết':'Bố trí'),'roster()','link')+'</div><div class="slots">'+slots+'</div></div><div class="strategy"><div class="spread"><span class="muted sm">Lực chiến</span><b class="gold">'+ico('swords')+' '+power().toLocaleString('vi-VN')+'</b></div>'+(r?'<span>'+(r.arena?'Giao đấu':tactics[S.tactic])+' · '+r.kills+' đã hạ</span>':controls)+'</div><div class="action">'+(r?'<div id="supplies" class="gold">'+(r.arena?'Nhịp '+r.tick+' / 120':'Lương '+r.food)+'</div>'+controls:btn(ico('swords')+cta,'prepare()','main big')+'<div class="row cost" style="justify-content:center"><span class="muted sm">Mang theo</span>'+res('food',rations())+'<span class="muted sm">Chi</span>'+amounts(ledger(rations()).out)+'</div>')+'</div>'
 }
 function hpbar(i){return '<div class="hp"><i style="width:'+unit(i).life/maxhp(i)*100+'%"></i></div>'}function staminaBar(i){let v=unit(i).stamina??100;return '<div class="stamina" title="Thể lực '+v+'/100" style="height:4px;width:100%;background:#263744;border-radius:8px;overflow:hidden;margin-top:2px"><i style="display:block;height:100%;width:'+v+'%;background:'+(v<25?'#ff9984':'#7bd9f1')+'"></i></div>'}
 function pauseRun(){paused=!paused;hud()}
 function cycleSpeed(){speed=speed===4?1:speed*2;hud()}
-function retreat(){if(S.run?.arena)return modal('Rời đấu trường?','<p>Lượt đã dùng sẽ mất. Đội về thành an toàn và không nhận thưởng.</p>'+btn('Rời sàn đấu','closePanel();end(false,true)','danger'),'narrow');modal('Rút quân?','<div class="col"><p>Giữ vật phẩm đã nhặt. Đội mất một ngày và 8 điểm trung thành. Quái sẽ xuất hiện lại khi trở về tầng này.</p>'+btn('Xác nhận rút lui','closePanel();end(false,true)','danger')+'</div>','narrow')}
+function retreat(){if(S.run?.arena)return modal('Rời đấu trường?','<p>Lượt đã dùng sẽ mất. Đội về thành an toàn và không nhận thưởng.</p>'+btn('Rời sàn đấu','closePanel();end(false,true)','danger'),'narrow');modal('Rút quân?','<div class="col"><p>Giữ vật phẩm đã nhặt. Đội mất một ngày và 8 điểm trung thành. Khi chinh phạt tầng, trạm đã mở và lính đã hạ được ghi lại.</p>'+btn('Xác nhận rút lui','closePanel();end(false,true)','danger')+'</div>','narrow')}
 function selectSlot(k){
  if(S.run)return detail(S.team[k]);
  if(selected<0){if(k>=S.team.length)return roster();selected=k}
@@ -2144,14 +2462,14 @@ function prepare(){
  if(S.pack<(reign(6)?15:20)*S.team.length)warn.push('Lương dự trữ dưới 120 nhịp. Đội có thể chết đói trên đường.');
  if(S.food<rations())warn.push('Không đủ khẩu phần xuất quân. Giảm lượng mang theo hoặc mua lương khô.');
  let expected=Math.round((705+S.level*335)*(floor().cavern?.85+floor().k*.41:1));
- modal(floor().cavern?'Thám hiểm hầm ngục':'Chuẩn bị chinh phạt','<div class="col"><h3>'+esc(floor().name)+'</h3><details><summary class="gold">Bối cảnh tầng</summary><p>'+esc(floor().story)+'</p></details><div class="card col"><div class="spread"><span>Lực chiến / đề xuất</span><b class="'+(power()<expected?'bad':'good')+'">'+power()+' / '+expected+'</b></div><p>'+S.team.map(i=>esc(hero(i).name)).join(' · ')+'</p><label>Chiến thuật<select onchange="S.tactic=+this.value;refresh();prepare()">'+opts(tactics,S.tactic)+'</select></label><small>'+plans[S.tactic]+'</small><label>Hướng ưu tiên<select onchange="S.route=+this.value;refresh();prepare()">'+opts(floor().cavern?caveRoutes:routes,S.route)+'</select></label><small>'+(floor().cavern?caveNotes:routeNotes)[S.route]+(S.recon?' · Trinh sát +2 tầm nhìn':'')+'</small><label>Lương mang theo · Kho còn '+S.food+'<select onchange="S.pack=+this.value;refresh();prepare()">'+Array.from(new Set([6,15,30,45,60,75,90,105,120,135,150,180,210,240,S.pack,Math.max(1,S.food)])).sort((a,b)=>a-b).map(n=>'<option value="'+n+'" '+(n===S.pack?'selected':'')+'>'+n+' khẩu phần · khoảng '+Math.floor(n/S.team.length)*(reign(6)?8:6)+' nhịp</option>').join('')+'</select></label><small>Nghỉ tại chỗ còn '+remaining('rest')+'/2 lượt. Trạm nghỉ chỉ dùng một lần. Lương dư được hoàn trả. Địch mạnh lên sau 72 nhịp.</small><div class="spread"><span>Tổng chi cuối ngày</span><span class="row">'+amounts(d.out)+'</span></div><small>Dự kiến '+gold+' vàng, '+food+' lương, '+d.end[2]+' thạch nếu dùng hết lương mang theo. Số âm là phần thiếu.</small></div><p>'+(floor().cavern?'Thắng nhận '+floor().reward+' vàng, '+floor().crystals+' tinh thạch. Không tăng tầng.':S.quest?'Nhiệm vụ làng · Diệt '+floor().need+' lính gác.':'Tìm làng trong sương mù để nhận nhiệm vụ.')+'</p>'+'<div class="bad sm">'+warn.join(' ')+'</div>'+'<small>Đội sẽ tự chiến đấu. Anh hùng hy sinh sẽ mất vĩnh viễn trong chiến dịch này.</small><div class="wrap">'+btn('Hồi ký','story()')+btn('Đổi đội hình','roster()')+btn('Xuất quân','start()','main grow',S.food<rations())+'</div></div>','','prep')
+ modal(floor().cavern?'Thám hiểm hầm ngục':'Chuẩn bị chinh phạt','<div class="col"><h3>'+esc(floor().name)+'</h3>'+(floor().cavern?'':'<small class="gold">Từ '+wayName(floor(),recordFor().start)+' · '+trailStatus()+'</small>')+'<details><summary class="gold">Bối cảnh tầng</summary><p>'+esc(floor().story)+'</p></details><div class="card col"><div class="spread"><span>Lực chiến / đề xuất</span><b class="'+(power()<expected?'bad':'good')+'">'+power()+' / '+expected+'</b></div><p>'+S.team.map(i=>esc(hero(i).name)).join(' · ')+'</p><label>Chiến thuật<select onchange="S.tactic=+this.value;refresh();prepare()">'+opts(tactics,S.tactic)+'</select></label><small>'+plans[S.tactic]+'</small><label>Hướng ưu tiên<select onchange="S.route=+this.value;refresh();prepare()">'+opts(floor().cavern?caveRoutes:routes,S.route)+'</select></label><small>'+(floor().cavern?caveNotes:routeNotes)[S.route]+(S.recon?' · Trinh sát +2 tầm nhìn':'')+'</small><label>Lương mang theo · Kho còn '+S.food+'<select onchange="S.pack=+this.value;refresh();prepare()">'+Array.from(new Set([6,15,30,45,60,75,90,105,120,135,150,180,210,240,S.pack,Math.max(1,S.food)])).sort((a,b)=>a-b).map(n=>'<option value="'+n+'" '+(n===S.pack?'selected':'')+'>'+n+' khẩu phần · khoảng '+Math.floor(n/S.team.length)*(reign(6)?8:6)+' nhịp</option>').join('')+'</select></label><small>Nghỉ tại chỗ không giới hạn. Lương dư được hoàn trả. Địch mạnh lên sau 72 nhịp.</small><div class="spread"><span>Tổng chi cuối ngày</span><span class="row">'+amounts(d.out)+'</span></div><small>Dự kiến '+gold+' vàng, '+food+' lương, '+d.end[2]+' thạch nếu dùng hết lương mang theo. Số âm là phần thiếu.</small></div><p>'+(floor().cavern?'Thắng nhận '+floor().reward+' vàng, '+floor().crystals+' tinh thạch. Không tăng tầng.':S.quest?'Nhiệm vụ làng · Diệt '+floor().need+' lính gác.':'Tìm làng trong sương mù để nhận nhiệm vụ.')+'</p>'+'<div class="bad sm">'+warn.join(' ')+'</div>'+'<small>Đội sẽ tự chiến đấu. Anh hùng hy sinh sẽ mất vĩnh viễn trong chiến dịch này.</small><div class="wrap">'+btn('Hồi ký','story()')+btn('Đổi đội hình','roster()')+btn('Xuất quân','start()','main grow',S.food<rations())+'</div></div>','','prep')
 }
 function npc(){
  let f=floor();
  modal(f.npc,'<div class="col"><h3>Lời nhờ cậy</h3><p>“'+esc(f.quest)+'”</p><div class="card stack"><b>Diệt '+f.need+' lính gác trong một chuyến</b><span class="gold">Thưởng '+f.reward+' vàng</span><small>Thưởng tự trao khi về sảnh. Chọn Quét sạch để ưu tiên lính gác.</small></div>'+(!S.quest&&!S.won?btn('Nhận nhiệm vụ','acceptQuest()','main'):S.won?'Đã kết thúc chiến dịch.':'<b class="good">Đã nhận nhiệm vụ</b>')+btn('Hỏi về vùng đất này','story()')+'</div>','narrow')
 }
 function acceptQuest(){if(S.quest)return;S.quest=true;log('Nhận nhiệm vụ từ '+floor().npc);refresh();closePanel();toast('Đã nhận nhiệm vụ • '+floor().need+' lính gác')}
-function pointInfo(j){modal(poi[j],'<p>'+({4:'Bên trong có vật phẩm. Đội tự nhặt khi đi qua.',3:'Bẫy đá gây '+(58+S.level*11)+' sát thương. Có thể nhận 7 tinh thạch và một vật phẩm.',7:'Đã phát hiện bẫy. Đội sẽ cố tránh hoặc tháo nó.',8:'Tiếp tế lương thực khi đến gần.',9:'Một biến cố đòi hỏi bạn quyết định.',10:'Tăng tầm nhìn của đội.',11:'Điểm nghỉ an toàn hơn. Nghỉ tại đây để hồi HP và thể lực nếu đủ lương.',12:'Có thú rừng để săn lấy khẩu phần. Đội tự thu thập khi đi qua.'})[j]+'</p>','narrow')}
+function pointInfo(j){modal(poi[j],'<p>'+({4:'Bên trong có vật phẩm. Đội tự nhặt khi đi qua.',3:'Bẫy đá gây '+(58+S.level*11)+' sát thương. Có thể nhận 7 tinh thạch và một vật phẩm.',7:'Đã phát hiện bẫy. Đội sẽ cố tránh hoặc tháo nó.',8:'Tiếp tế lương thực khi đến gần.',9:'Một biến cố đòi hỏi bạn quyết định.',10:'Tăng tầm nhìn của đội.',11:'Trên các tầng, đến trạm để lưu điểm xuất phát cho chuyến sau. Nghỉ tại đây để hồi HP và thể lực nếu đủ lương.',12:'Có thú rừng để săn lấy khẩu phần. Đội tự thu thập khi đi qua.'})[j]+'</p>','narrow')}
 function inspect(m){modal(enemyName(m),'<div class="col"><h3>'+(m.boss?floor().cavern?'Trùm hầm ngục':'Boss cuối tầng':'Lính gác')+'</h3><div class="card stack"><b>Máu '+m.hp+' / '+m.max+'</b><span>Công '+m.atk+(S.run?.arena?' · Đấu tập':' · '+styles[S.db.monsters[m.kind].style]+' · '+S.db.monsters[m.kind].gold+' vàng · '+esc(itemAt(S.db.monsters[m.kind].drop).name))+'</span></div><p>'+(S.run?.arena?'Hạ tất cả đối thủ để nhận thưởng.':m.boss&&floor().cavern?'Hạ trùm để nhận thưởng Công hội. Cẩn thận đòn đánh diện rộng mỗi ba lượt.':m.boss?'Mỗi đòn thứ ba tấn công toàn bộ anh hùng ở gần. Hạ boss để mở tầng tiếp theo.':'Tấn công khi có người trong tầm. Hộ vệ có thể thu hút đòn đánh.')+'</p></div>','narrow')}
 function journal(p=0){modal('Nhật ký hành trình','<div class="col">'+(S.guild.tales.length?btn('Xem hồi ký cuối ngày','showNight(0)'):'')+btn('‹ Mới hơn','journal('+(p-1)+')','',p===0)+btn('Cũ hơn ›','journal('+(p+1)+')','',S.logs.length<=(p+1)*8)+S.logs.slice(p*8,p*8+8).map(l=>'<div>'+esc(l)+'</div>').join('')+'</div>','narrow')}
 
@@ -2216,7 +2534,7 @@ function homeBar(){
  $('chapter').innerHTML='<div class="eyebrow">'+ico('flag')+' Ngày '+String(S.day).padStart(2,'0')+' / '+S.doom+(S.ruler>=0?' · '+esc(hero(S.ruler).name):'')+'</div><h1>Thành Vân Lĩnh</h1><div class="row">'+btn(ico('people')+' Dân tâm '+S.trust,'nextCouncil()')+btn('Thuế & dân cư · '+(S.citizens??40)+' người','taxOffice()')+btn(ico('shield')+' Tập kích sau '+(3-S.day%3)+' ngày','defenseInfo()')+'</div><div class="col summary">'+btn(ico('book')+' Hồi ký · '+chronicles[Math.min(chronicles.length-1,S.cleared)][0],'story()')+btn('Tổng chi / ngày '+amounts(ledger().out),'hall(0)')+'<div class="row">'+btn(ico('swords')+' Đấu trường · '+(3-S.arenaUsed)+'/3','arenaLobby()')+btn(ico('shield')+' Chế tạo','armory()')+'</div><div class="row">'+btn(ico('hall')+' Công hội'+(S.guild.jobs.length?' · '+S.guild.jobs.length+' đang đi':''),'guild()','joinGuild')+btn(ico('people')+' '+population()+'/'+capacity(),'roster()')+'</div></div>';
  $('feed').innerHTML='';
 }
-function deploy(){if(S.over||S.won)return ending();go('battle')}
+
 function chooseBuild(k){if($('intro').firstChild)guide(4);if(S.over||S.won)return ending();if(k===6&&!S.base[k])return modal('Tường thành','<div class="col center"><p>'+benefits[k]+' Tốn 3 vàng bảo trì mỗi ngày, không chiếm lô đất.</p>'+btn('Xây tường '+res('coin',costs[k])+res('gem',gems[k]),'fortify()','main',S.gold<costs[k]||S.gem<gems[k])+'</div>','narrow');
  if(k!==8&&k!==2&&S.base[k])return manage(k);if(S.places.length===plots.length)return toast('Đã hết đất. Bấm nhà để nâng cấp.');placing=placing===k?-1:k;dirty=true;hud()}
 function plotClick(x,y){
@@ -2236,9 +2554,9 @@ function manage(k){
 }
 function upgrade(k){if(!permit("build"))return;let l=S.base[k];if(l&&l<3&&pay(costs[k]*l,gems[k]*(l+1))){spent("build");S.base[k]++;log(buildings[k]+' đạt cấp '+(l+1));refresh();manage(k)}}
 function help(){
- modal('Sổ tay sinh tồn','<div class="col">'+(!S.run?btn('Xem lại hướng dẫn nhanh','closePanel();go(&quot;home&quot;);guide()'):'')+'<h3>1. Dựng căn cứ</h3><p>Đại điện có 2 chỗ. Hãy xây Nhà ở trước khi tuyển thêm. Để lãnh chúa thân chinh, vào Nhân sự rồi chọn Vào đội nếu nhân vật đó có khả năng chiến đấu. Mỗi cấp nhà tăng 4 chỗ. Đọc Hồi ký để ban lệnh, rồi vào Thế giới để gặp các sứ đoàn. Nhân sự cho phép tuyển quân, xem hồ sơ và bổ nhiệm dân sự. Bấm dấu + trên ô đất để chọn công trình. Tường thành bao quanh toàn vùng và không tốn lô đất. Bấm Đại điện để tuyển quân và theo dõi ngân sách. Ưu tiên thương hội để mua lương, Công hội để mở hầm ngục và lò rèn để tăng sức mạnh.</p><h3>2. Giữ thành</h3><p>Cứ 3 ngày có 3 đợt tấn công. Chọn một lệnh trước mỗi đợt. Địch tới cổng làm giảm độ bền. Cổng vỡ sẽ kết thúc trận sớm. Thiệt hại phụ thuộc vào độ bền đã mất. Mỗi cấp tường cộng 80 độ bền và 2 cung thủ. Đạt 55 uy tín để giảm nửa tổn thất. Tiền công từ 6 đến 17 vàng, khẩu phần từ 2 đến 3 mỗi người. Bảo trì 3 vàng mỗi công trình. Bấm Tổng chi để xem dự toán. Binh lính cấp 3 và tinh anh cấp 5 cần vượt thử thách trong Hồ sơ để tiến bậc. Hết dân tâm, mất toàn đội, 3 ngày thiếu tiếp tế liên tục, mọi chiến binh dưới 10 trung thành hoặc quá ngày 48 sẽ thua.</p><h3>3. Khám phá</h3><p>Bấm Chinh phạt, chọn chân dung rồi bấm vòng sáng để đổi vị trí. Tầm nhìn của đội quyết định vùng hiện trên bản đồ. Địa hình ngoài tầm nhìn biến mất. Bản đồ nhỏ lưu vệt hành quân. Đội tự tìm đường, hướng về đông bắc theo đường mòn. Mỗi 6 nhịp mỗi người ăn một khẩu phần, riêng Hải Triều là 8 nhịp. Hết đồ ăn gây mất máu, kể cả trong trận. Mỗi 72 nhịp, sát thương địch tăng 13%.</p><p>Phím cách tạm dừng. Bấm ×1 để đổi tốc độ. Mở Nhật ký để xem sự kiện. Hạ boss hoặc toàn bộ lính để thắng. Hy sinh là vĩnh viễn. Rút lui giữ chiến lợi phẩm và lương còn lại.</p><h3>4. Ấn lãnh chúa</h3><p>Hiệu ứng lãnh chúa có tác dụng cả khi ở thành. Sáu lãnh chúa chiến đấu có thể vào đội trong Nhân sự. Bốn lãnh chúa dân sự ở hậu phương. Lãnh chúa không cần chỗ ở và không lĩnh lương nhưng vẫn ăn. Mất lãnh chúa sẽ kết thúc chiến dịch.</p><h3>5. Săn quái và chế tạo</h3><p>Thể lực giảm khi di chuyển và tấn công. Khi hết thể lực, nhân vật không thể tiếp tục hành động. Nghỉ tại điểm dừng chân, cắm trại hoặc nghỉ ở lãnh địa sẽ hồi thể lực; HP chỉ hồi khi nghỉ ngơi và có đủ lương.</p><p>Quái rơi nguyên liệu. Tại Chế tạo, mở Sổ săn để xem nguồn, chọn hạng để rèn. Lò cấp 1 rèn F đến D, cấp 2 đến B, cấp 3 đến S. Mỗi chiến binh mang một vũ khí và một giáp, có thể tháo và đổi tự do ở thành.</p><h3>6. Đấu trường</h3><p>Mỗi ngày có 3 lượt chung cho cả ba võ đài. Thắng nhận thưởng. Thua hay rút lui đều không mất người, kể cả lãnh chúa. Hết lượt hãy sang ngày mới.</p><h3>7. Công hội và lịch trình</h3><p>Công hội giới thiệu tối đa 10 mạo hiểm giả mỗi ngày, có thể thuê một chuyến hoặc dài hạn. Tối đa 5 hợp đồng. Hãy dự trù khẩu phần và công nhật. Nhiệm vụ phụ có thể kéo dài 1–3 ngày. Người đi làm nhiệm vụ tự rời đội và không thể tham chiến cho tới khi trở về. Hầm ngục là bản đồ độc lập có rủi ro tử trận.</p><p>Nhấn Kết thúc ngày hoặc hoàn thành chuyến đi để đọc tổng kết, rồi chọn một quyết định cho ngày mới. Mở Nhật ký để xem lại. Khi nhận cảnh báo trong trận, chọn rút lui hoặc tiếp tục. Nếu trúng đòn chí tử, rút ngay giúp giữ lại 1 HP.</p><h3>8. Điều khiển</h3><p>Kéo để di chuyển, giữ Shift hoặc chuột phải và kéo để xoay, lăn chuột để thu phóng. La bàn đưa máy quay về đội. Bấm bánh răng để mở quản trị và nhập hoặc xuất JSON.</p>'+btn('Đã hiểu','closePanel()','main')+'</div>','','manual')
+ modal('Sổ tay sinh tồn','<div class="col">'+(!S.run?btn('Xem lại hướng dẫn nhanh','closePanel();go(&quot;home&quot;);guide()'):'')+'<h3>1. Dựng căn cứ</h3><p>Đại điện có 2 chỗ. Hãy xây Nhà ở trước khi tuyển thêm. Để lãnh chúa thân chinh, vào Nhân sự rồi chọn Vào đội nếu nhân vật đó có khả năng chiến đấu. Mỗi cấp nhà tăng 4 chỗ. Đọc Hồi ký để ban lệnh, rồi vào Thế giới để gặp các sứ đoàn. Nhân sự cho phép tuyển quân, xem hồ sơ và bổ nhiệm dân sự. Bấm dấu + trên ô đất để chọn công trình. Tường thành bao quanh toàn vùng và không tốn lô đất. Bấm Đại điện để tuyển quân và theo dõi ngân sách. Ưu tiên thương hội để mua lương, Công hội để mở hầm ngục và lò rèn để tăng sức mạnh.</p><h3>2. Giữ thành</h3><p>Cứ 3 ngày có 3 đợt tấn công. Chọn một lệnh trước mỗi đợt. Địch tới cổng làm giảm độ bền. Cổng vỡ sẽ kết thúc trận sớm. Thiệt hại phụ thuộc vào độ bền đã mất. Mỗi cấp tường cộng 80 độ bền và 2 cung thủ. Đạt 55 uy tín để giảm nửa tổn thất. Tiền công từ 6 đến 17 vàng, khẩu phần từ 2 đến 3 mỗi người. Bảo trì 3 vàng mỗi công trình. Bấm Tổng chi để xem dự toán. Binh lính cấp 3 và tinh anh cấp 5 cần vượt thử thách trong Hồ sơ để tiến bậc. Hết dân tâm, mất toàn đội, 3 ngày thiếu tiếp tế liên tục, mọi chiến binh dưới 10 trung thành hoặc quá hạn chiến dịch sẽ thua.</p><h3>3. Khám phá</h3><p>Bấm Chinh phạt, chọn chân dung rồi bấm vòng sáng để đổi vị trí. Tầm nhìn của đội quyết định vùng hiện trên bản đồ. Địa hình ngoài tầm nhìn biến mất. Bản đồ nhỏ lưu vệt hành quân. Nghỉ tại chỗ không giới hạn. Đội đi theo hướng đã chọn, tự chiến đấu trong tầm nhìn. Đến trạm để lưu điểm trở lại. Qua Ngã Ba Gió rồi lấy mật thư ở trạm kế tiếp và về thành giải mã. Chuyến sau, chọn trạm và nhánh có dấu mật thư. Trong Chinh phạt, bạn được chọn lại bất kỳ tầng đã vượt. Mỗi 6 nhịp mỗi người ăn một khẩu phần, riêng Hải Triều là 8 nhịp. Hết đồ ăn gây mất máu, kể cả trong trận. Mỗi 72 nhịp, sát thương địch tăng 13%.</p><p>Phím cách tạm dừng. Bấm ×1 để đổi tốc độ. Mở Nhật ký để xem sự kiện. Hạ boss hoặc toàn bộ lính để thắng. Hy sinh là vĩnh viễn. Rút lui giữ chiến lợi phẩm và lương còn lại.</p><h3>4. Ấn lãnh chúa</h3><p>Hiệu ứng lãnh chúa có tác dụng cả khi ở thành. Sáu lãnh chúa chiến đấu có thể vào đội trong Nhân sự. Bốn lãnh chúa dân sự ở hậu phương. Lãnh chúa không cần chỗ ở và không lĩnh lương nhưng vẫn ăn. Mất lãnh chúa sẽ kết thúc chiến dịch.</p><h3>5. Săn quái và chế tạo</h3><p>Thể lực giảm khi di chuyển và tấn công. Khi hết thể lực, nhân vật không thể tiếp tục hành động. Nghỉ tại điểm dừng chân, cắm trại hoặc nghỉ ở lãnh địa sẽ hồi thể lực; nghỉ tại chỗ hồi cả HP và thể lực, dừng ở trạm hồi nhanh hơn và tốn lương.</p><p>Quái rơi nguyên liệu. Tại Chế tạo, mở Sổ săn để xem nguồn, chọn hạng để rèn. Lò cấp 1 rèn F đến D, cấp 2 đến B, cấp 3 đến S. Mỗi chiến binh mang một vũ khí và một giáp, có thể tháo và đổi tự do ở thành.</p><h3>6. Đấu trường</h3><p>Mỗi ngày có 3 lượt chung cho cả ba võ đài. Thắng nhận thưởng. Thua hay rút lui đều không mất người, kể cả lãnh chúa. Hết lượt hãy sang ngày mới.</p><h3>7. Công hội và lịch trình</h3><p>Công hội giới thiệu tối đa 10 mạo hiểm giả mỗi ngày, có thể thuê một chuyến hoặc dài hạn. Tối đa 5 hợp đồng. Hãy dự trù khẩu phần và công nhật. Nhiệm vụ phụ có thể kéo dài 1–3 ngày. Người đi làm nhiệm vụ tự rời đội và không thể tham chiến cho tới khi trở về. Hầm ngục là bản đồ độc lập có rủi ro tử trận.</p><p>Nhấn Kết thúc ngày hoặc hoàn thành chuyến đi để đọc tổng kết, rồi chọn một quyết định cho ngày mới. Mở Nhật ký để xem lại. Khi nhận cảnh báo trong trận, chọn rút lui hoặc tiếp tục. Nếu trúng đòn chí tử, rút ngay giúp giữ lại 1 HP.</p><h3>8. Điều khiển</h3><p>Kéo để di chuyển, giữ Shift hoặc chuột phải và kéo để xoay, lăn chuột để thu phóng. La bàn đưa máy quay về đội. Bấm bánh răng để mở quản trị và nhập hoặc xuất JSON.</p>'+btn('Đã hiểu','closePanel()','main')+'</div>','','manual')
 }
-function ending(){let [title,body]=epilogue();modal(title,'<div class="col"><p>'+esc(finalMemo())+'</p><p>'+esc(body)+'</p><p>Ngày '+S.day+' · Vượt '+S.cleared+' tầng · '+S.crew.filter(u=>u.dead).length+' người hy sinh</p><p class="gold">'+S.policies.map(esc).join(' · ')+'</p>'+btn('Chơi lại','confirmReset()','main')+btn('Xem nhật ký','journal()')+btn('Dữ liệu và quản trị','settings()')+'</div>','narrow')}
+function ending(){let [title,body]=epilogue();modal(title,'<div class="col"><p>'+esc(finalMemo())+'</p><p>'+esc(body)+'</p><p>Ngày '+S.day+' · Vượt '+S.cleared+' tầng · '+S.crew.filter(u=>u.dead).length+' người hy sinh</p><p class="gold">'+S.policies.map(esc).join(' · ')+'</p>'+(S.won&&!S.over?btn('Tái chiến · Thêm 48 ngày','afterVictory()','main'):'')+btn('Chơi lại','confirmReset()','main')+btn('Xem nhật ký','journal()')+btn('Dữ liệu và quản trị','settings()')+'</div>','narrow')}
 
 
 const population=()=>alive().filter(u=>!merc(u.id)&&!ruler(u.id)).length,capacity=()=>2+S.places.reduce((n,p)=>n+(p.k===8?4*p.lv:0),0),full=()=>population()>=capacity(),built=()=>S.places.length+Number(!!S.base[6]);
@@ -2314,7 +2632,7 @@ const tutorial=[
  ['Hai người lính giữ thành','Bạn bắt đầu tại Đại điện. Hãy vượt {n} tầng trong 48 ngày. Mở Nhân sự để đưa lãnh chúa có khả năng chiến đấu vào đội. Thử sức ở Đấu trường trước khi chinh phạt.','book'],
  ['Xây nhà trước khi tuyển','Hai lính đã ở Đại điện. Lãnh chúa ở riêng. Bấm dấu + trên ô đất trống rồi chọn xây Nhà ở. Mỗi cấp nhà thêm 4 chỗ. Mở Nhân sự để tuyển người, xếp tối đa 5 chiến binh.','hall'],
  ['Giữ đủ lương và vàng','Kéo thanh thuế để xem dự báo dân số. Cứ 3 ngày, đội trong thành phải chống 3 đợt địch. Mỗi cấp tường thêm 2 cung thủ. Vào Công hội để thuê người hoặc phái đội đi 1–3 ngày. Bấm Kết thúc ngày để đọc hồi ký và ra quyết định. Thiếu tiếp tế 3 ngày liên tiếp sẽ thua.','food'],
- ['Để đội tự tìm đường','Bấm Chinh phạt ở góc dưới phải, chọn chân dung rồi chọn ô trong trại. Chọn hướng đi và mang lương trước khi xuất quân. Thể lực giảm khi di chuyển và tấn công; hãy nghỉ tại điểm dừng chân hoặc cắm trại. HP chỉ hồi khi nghỉ ngơi. Trị liệu sư ưu tiên đồng đội bị thương. Hạ boss hoặc quét hết lính để qua tầng.','swords']
+ ['Để đội tự tìm đường','Chọn Chinh phạt, tầng và hướng đi. Nghỉ tại chỗ không giới hạn. Qua Ngã Ba Gió, đến trạm tiếp theo rồi về thành giải mật thư. Chuyến sau, xuất phát từ trạm đã mở và lần theo dấu vết. Hạ boss hoặc quét sạch lính gác để qua tầng. Bạn có thể quay lại tầng đã vượt.','swords']
 ];
 function guide(step=0){
  if(S.run||S.choice)return;
@@ -2329,21 +2647,21 @@ const types=['floors','heroes','monsters','items'],titles=['Tầng & bản đồ
 const names={metal:'Hạng công hội',lord:'Ấn lãnh chúa',style:'Lối đánh',drop:'Nguyên liệu rơi',mat:'Nguyên liệu rèn',rank:'Hạng trang bị',trait:'Thuộc tính phụ',job:'Nghề',tier:'Bậc',faction:'Phe',weapon:'Vũ khí',skill:'Tay nghề dân sự',name:'Tên',role:'Lớp nhân vật',hp:'Máu',atk:'Công',intel:'Trí tuệ',sight:'Tầm nhìn',plan:'Chiến lược',decide:'Quyết đoán',will:'Ý chí',exp:'Kinh nghiệm',loyal:'Trung thành',cost:'Giá tuyển (0 = có sẵn)',face:'Chân dung',gold:'Vàng rơi',type:'Tác dụng',value:'Giá trị',price:'Giá mua',skin:'Địa hình',scale:'Sức mạnh lính (%)',story:'Cốt truyện',npc:'Tên NPC',quest:'Lời thoại nhiệm vụ',need:'Số lính cần hạ',reward:'Vàng thưởng',boss:'Boss',loot:'Đồ trong rương'};
 function valid(ok,msg='Dữ liệu không đúng định dạng.'){if(!ok)throw Error(msg)}
 function num(n,a=0,b=1e9){return Number.isInteger(n)&&n>=a&&n<=b}
-function validate(db){
+function validate(db){expandOld(db);
  valid(db&&types.every(t=>Array.isArray(db[t])&&db[t].length>0&&db[t].length<=150),'Cần từ 1 đến 150 mục trong mỗi danh sách.');
  let max={skin:2,role:6,face:139,metal:6,lord:10,style:5,rank:6,trait:4,drop:db.items.length-1,mat:db.items.length-1,tier:3,job:10,faction:6,weapon:8,skill:100,type:7,boss:db.monsters.length-1,loot:db.items.length-1,scale:500,loyal:100,exp:100,intel:100,sight:100,plan:100,decide:100,will:100};
  for(let t of types)for(let [j,v] of db[t].entries()){
   valid(v&&typeof v==='object');let where=titles[types.indexOf(t)]+' '+(j+1)+' · ';
   for(let k in sample[t][0]){
-   if(['points','extras','seed','land'].includes(k))continue;
+   if(['points','extras','seed','trail','land'].includes(k))continue;
    let text=typeof sample[t][0][k]==='string',val=v[k],lo=['hp','atk','need'].includes(k)?1:k==='price'?2:k==='scale'?10:0,hi=max[k]??99999;
    valid(text?typeof val==='string'&&val.trim().length&&val.length<=(['quest','story'].includes(k)?600:36):num(val,lo,hi),where+names[k]+(text?' không hợp lệ':' cần từ '+lo+' đến '+hi))
   }
   if(t==='floors'){
    valid(Array.isArray(v.points)&&v.points.length>=7&&v.points.length<=106&&v.need<=v.points.length-6,where+'Cần 1–100 lính và đủ lính cho nhiệm vụ.');
-   valid(num(v.seed,1,9999)&&v.land&&Array.isArray(v.land.t)&&v.land.t.length===area&&v.land.t.every(t=>num(t,0,6))&&Array.isArray(v.land.h)&&v.land.h.length===area&&v.land.h.every(h=>num(h,0,16)),where+'Cần dữ liệu độ cao 80 × 80 của bản sinh tồn.');
-   v.points.forEach((p,i)=>valid(Array.isArray(p)&&p.length===(i>=6?3:2)&&num(p[0],i?0:1,i?79:78)&&num(p[1],i?0:1,i?79:78)&&(i<6||num(p[2],0,db.monsters.length-1))&&(i===5||walk(v.land,idx(p))),where+'Vị trí '+(i+1)+' nằm trên địa hình không hợp lệ.'));
-   valid(Array.isArray(v.extras)&&v.extras.length<=300&&v.extras.every(p=>Array.isArray(p)&&p.length===4&&num(p[0],0,79)&&num(p[1],0,79)&&[4,7,8,9,10,11,12].includes(p[2])&&num(p[3],0,p[2]===4?db.items.length-1:p[2]===9?4+incidents.length:0)&&walk(v.land,idx(p))),where+'Đặt vật phẩm và sự kiện trên ô đi được.');
+   valid(num(v.seed,1,9999)&&v.land&&Array.isArray(v.land.t)&&v.land.t.length===area&&v.land.t.every(t=>num(t,0,6))&&Array.isArray(v.land.h)&&v.land.h.length===area&&v.land.h.every(h=>num(h,0,16)),where+'Cần dữ liệu độ cao 160 × 160 của bản sinh tồn.');
+   v.points.forEach((p,i)=>valid(Array.isArray(p)&&p.length===(i>=6?3:2)&&num(p[0],i?0:1,i?159:158)&&num(p[1],i?0:1,i?159:158)&&(i<6||num(p[2],0,db.monsters.length-1))&&(i===5||walk(v.land,idx(p))),where+'Vị trí '+(i+1)+' nằm trên địa hình không hợp lệ.'));
+   valid(Array.isArray(v.extras)&&v.extras.length<=300&&v.extras.every(p=>Array.isArray(p)&&p.length===4&&num(p[0],0,159)&&num(p[1],0,159)&&[4,7,8,9,10,11,12].includes(p[2])&&num(p[3],0,p[2]===4?db.items.length-1:p[2]===9?4+incidents.length:0)&&walk(v.land,idx(p))),where+'Đặt vật phẩm và sự kiện trên ô đi được.');
    valid(offsets.every(([x,y])=>stepOK(v.land,idx(v.points[0]),at(v.points[0][0]+x,v.points[0][1]+y))),where+'Cần 5 ô trống quanh trại xuất phát.');
    valid(connected(v),where+'Có mục tiêu bị cô lập. Hãy vẽ đường hoặc cầu.');
   }
@@ -2374,16 +2692,16 @@ function validateSave(s){
  valid(Array.isArray(s.base)&&s.base.length===9&&s.base.every((v,k)=>num(v,0,k===8||k===2?plots.length+2:3))&&Array.isArray(s.bag)&&s.bag.length===db.items.length&&s.bag.every(i=>num(i)));
  valid(Array.isArray(s.logs)&&s.logs.every(t=>typeof t==='string'));valid(['pack','trust','relation','tax','doom','scout','valor'].every(k=>num(s[k],0,99999))&&s.scout<=12&&s.choice===null&&Array.isArray(s.policies)&&s.policies.every(t=>typeof t==='string')&&Array.isArray(s.decisions)&&s.decisions.every(i=>num(i,0,4)));
  valid(num(s.route,0,2)&&typeof s.taught==='boolean'&&num(s.recon,0,2)&&Array.isArray(s.visits)&&s.visits.length===3&&s.visits.every(v=>num(v)));
- validateGuild(s);
+ validateGuild(s);checkTrails(s);valid(s.cleared<=db.floors.length&&s.level<=s.cleared);
  valid(Array.isArray(s.places)&&s.places.length<=plots.length&&new Set(s.places.map(p=>p.x+','+p.y)).size===s.places.length&&s.places.filter(p=>p.k===8).length===s.base[8]&&s.places.every(p=>num(p.k,0,8)&&p.k!==6&&num(p.lv,1,3)&&plots.some(([x,y])=>x===p.x&&y===p.y)&&s.base[p.k]>0));valid(!s.siege);return s
 }
 function download(name,obj,html=false){
- let blob=new Blob([html?obj:JSON.stringify(obj,null,2)],{type:html?'text/html;charset=utf-8':'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),6000)
+ let blob=new Blob([html?obj:JSON.stringify(obj)],{type:html?'text/html;charset=utf-8':'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),6000)
 }
 function settings(){
- modal('Cài đặt và dữ liệu','<div class="col"><div class="spread">'+btn('Âm thanh · '+(sound?'Bật':'Tắt'),'sound=!sound;settings()')+btn('Hướng dẫn','help()')+'</div><div class="card col"><h3>Tiến trình</h3><p class="muted">'+(storageOK?'Bản lãnh chúa V7 tự lưu riêng trên trình duyệt này. Hỗ trợ bản lưu V7, V6, V5, V4 gốc và chiến dịch V3 gốc giữa hai trận.':'Không thể tự lưu. Hãy tải bản sao về máy.')+' Hoàn tất hoặc rút khỏi trận trước khi xuất tiến trình.</p><div class="wrap">'+btn('Xuất tiến trình','backup()','',!!S.run)+btn('Nhập JSON','pickFile()','',!!S.run)+(fiveSave()?btn('Chuyển bản V5','offerFive()','',!!S.run):'')+(fourSave()?btn('Chuyển bản V4','offerFour()','',!!S.run):'')+(oldSave()?btn('Chuyển bản V3','offerThree()','',!!S.run):'')+btn('Chơi lại','confirmReset()','danger')+'</div></div><div class="card col"><h3>Quản trị game</h3><p>Chỉnh bản đồ, nhân vật, quái, vật phẩm và nhiệm vụ trên thiết bị này.</p>'+btn(ico('settings')+' Mở quản trị','adminOpen()','main',!!S.run)+btn('Xuất dữ liệu mẫu JSON','exportSample()')+'</div>'+btn('Lưu thêm một bản HTML','offline()')+'</div>','narrow','settings')
+ modal('Cài đặt và dữ liệu','<div class="col"><div class="spread">'+btn('Âm thanh · '+(sound?'Bật':'Tắt'),'sound=!sound;settings()')+btn('Hướng dẫn','help()')+'</div><div class="card col"><h3>Tiến trình</h3><p class="muted">'+(storageOK?'Bản lãnh chúa V8 tự lưu riêng trên trình duyệt này. Hỗ trợ bản lưu V8, V7, V6, V5, V4 gốc và chiến dịch V3 gốc giữa hai trận.':'Không thể tự lưu. Hãy tải bản sao về máy.')+' Hoàn tất hoặc rút khỏi trận trước khi xuất tiến trình.</p><div class="wrap">'+btn('Xuất tiến trình','backup()','',!!S.run)+btn('Nhập JSON','pickFile()','',!!S.run)+(fiveSave()?btn('Chuyển bản V5','offerFive()','',!!S.run):'')+(fourSave()?btn('Chuyển bản V4','offerFour()','',!!S.run):'')+(oldSave()?btn('Chuyển bản V3','offerThree()','',!!S.run):'')+btn('Chơi lại','confirmReset()','danger')+'</div></div><div class="card col"><h3>Quản trị game</h3><p>Chỉnh bản đồ, nhân vật, quái, vật phẩm và nhiệm vụ trên thiết bị này.</p>'+btn(ico('settings')+' Mở quản trị','adminOpen()','main',!!S.run)+btn('Xuất dữ liệu mẫu JSON','exportSample()')+'</div>'+btn('Lưu thêm một bản HTML','offline()')+'</div>','narrow','settings')
 }
-function backup(){if(!S.run)download('van-thap-ngay-'+S.day+'.json',{version:7,save:S})}
+function backup(){if(!S.run)download('van-thap-ngay-'+S.day+'.json',{version:8,save:S})}
 function offline(){download('van-thap.html',ORIGINAL,true)}
 function exportSample(){download('van-thap-mau.json',sample)}
 function pickFile(){$('file').value='';$('file').click()}
@@ -2394,8 +2712,8 @@ $('file').onchange=async e=>{
   if(d.version===3&&d.save)return offerThree(d.save);
   if(d.version===4&&d.save)return offerFour(d.save);
   if(d.version===5&&d.save){d.save=fromFive(d.save);d.version=6}
-  if(![6,7].includes(d.version)&&d.save)throw Error('Hỗ trợ bản lưu V3 tới V7 giữa hai trận.');
-  if([6,7].includes(d.version)&&d.save){loaded=validateSave(d.save);modal('Khôi phục ngày '+loaded.day+'?','<div class="col"><p>Tiến trình hiện có sẽ bị thay bằng bản lưu này.</p>'+btn('Xuất bản hiện tại','backup()')+btn('Khôi phục','installGame(loaded)','main')+'</div>','narrow')}
+  if(![6,7,8].includes(d.version)&&d.save)throw Error('Hỗ trợ bản lưu V3 tới V8 giữa hai trận.');
+  if([6,7,8].includes(d.version)&&d.save){loaded=validateSave(d.save);modal('Khôi phục ngày '+loaded.day+'?','<div class="col"><p>Tiến trình hiện có sẽ bị thay bằng bản lưu này.</p>'+btn('Xuất bản hiện tại','backup()')+btn('Khôi phục','installGame(loaded)','main')+'</div>','narrow')}
   else{if(d?.heroes?.length===110&&d.heroes.every(h=>h.metal===undefined)){
    d.heroes.forEach(h=>h.metal=0);d.heroes.push(...clone(sample.heroes.slice(110)))
   }draft=validate(d);section=record=point=0;admin();toast('Đã nhập bản nháp. Chọn Áp dụng để bắt đầu.') }
@@ -2426,7 +2744,7 @@ function removeRecord(){
 function editField(k,v){current()[k]=typeof sample[types[section]][0][k]==='number'?Number(v):v;if(k==='job'){if(+v)current().tier=3;else if(current().tier===3)current().tier=0}if(k==='tier'){if(+v===3)current().job=current().job||1;else current().job=0}if(['skin','face','job','tier'].includes(k))admin();else if(k==='name')document.querySelector('.editor select').options[record].textContent=v}
 function editorFields(){
  let obj=current(),options={metal:['Không',...metals],lord:['Không',...crowns.map(c=>c[1])],style:styles,drop:draft.items.map(o=>o.name),mat:draft.items.map(o=>o.name),rank:[...grades],trait:affixes,tier:tiers,job:jobs,faction:houses,weapon:arms,skin:['Thung lũng','Rừng phong','Núi tuyết'],role:roles,face:sample.heroes.slice().sort((a,b)=>a.face-b.face).map(h=>h.name),type:effectNames,boss:draft.monsters.map(m=>m.name),loot:draft.items.map(m=>m.name)};
- return Object.keys(sample[types[section]][0]).filter(k=>!['land','extras','points','seed'].includes(k)).map(k=>{
+ return Object.keys(sample[types[section]][0]).filter(k=>!['land','extras','points','seed','trail'].includes(k)).map(k=>{
   let v=obj[k],op=options[k],long=['story','quest'].includes(k),fn='editField(&quot;'+k+'&quot;,this.value)';
   let field=op?'<select onchange="'+fn+'">'+opts(op,v)+'</select>':long?'<textarea rows="2" maxlength="600" oninput="'+fn+'">'+esc(v)+'</textarea>':'<input '+('oninput')+'="'+fn+'" type="'+(typeof v==='string'?'text':'number')+'" maxlength="36" value="'+esc(v)+'">';
   return '<label '+(long?'style="grid-column:1/-1"':'')+'>'+names[k]+field+'</label>'
@@ -2444,7 +2762,7 @@ function applyDraft(){
 
 // Migration stays opt-in, preserving the old slot.
 function oldSave(){
- try{return JSON.parse(localStorage.getItem(key.replace(/6$/,'3')))}catch{return null}
+ try{return JSON.parse(localStorage.getItem(key.replace(/8$/,'3')))}catch{return null}
 }
 function fromThree(s){
  valid(s&&!s.run&&!s.choice,'Chỉ chuyển được bản lưu V3 ở giữa hai trận.');
@@ -2467,7 +2785,7 @@ function offerThree(s=oldSave()){
  }catch(e){toast(e.message)}
 }
 function fourSave(){
- try{return JSON.parse(localStorage.getItem(key.replace(/6$/,'4')))}catch{return null}
+ try{return JSON.parse(localStorage.getItem(key.replace(/8$/,'4')))}catch{return null}
 }
 function fromFour(s){
  valid(s&&!s.run&&!s.choice,'Chọn bản lưu giữa hai trận.');
@@ -2490,7 +2808,7 @@ function offerFour(s=fourSave()){
  }catch(e){toast(e.message)}
 }
 function fiveSave(){
- try{return JSON.parse(localStorage.getItem(key.replace(/6$/,'5')))}catch{return null}
+ try{return JSON.parse(localStorage.getItem(key.replace(/8$/,'5')))}catch{return null}
 }
 function fromFive(s){
  valid(s?.db?.heroes&&!s.run&&!s.choice,'Chọn bản lưu V5 giữa hai trận.');
@@ -2524,7 +2842,7 @@ valid(Array.isArray(g.board)&&g.board.length<=10&&g.board.every(isMerc)&&new Set
 let brush=1,brushRadius=1,paintHeight=2,variant=0,undos=[];
 const toolsList=['Biển','Đất liền','Rừng','Núi','Sông','Cầu','Đường','Nâng đất','Hạ đất','Trại xuất phát','Làng NPC','Boss','Hầm ngục','Rương đồ','Lính gác','Bẫy chông','Kho tiếp tế','Sự kiện','Tháp canh','Điểm nghỉ','Thú rừng','Xóa vật thể'];
 function mapEditor(){
- return '<div class="card col"><h3>Địa hình 3D · 80 × 80</h3><p>'+current().points.slice(6).length+' lính · '+current().extras.length+' vật thể bổ sung · Mã địa hình '+current().seed+'</p>'+btn(ico('mount')+' Vẽ bản đồ 3D','paintOpen()','main')+'<small>Tô địa hình, thay đổi độ cao và đặt đối tượng trực tiếp lên bản đồ. Kiểm tra đường đi trước khi áp dụng.</small></div>'
+ return '<div class="card col"><h3>Địa hình 3D · 160 × 160</h3><p>'+current().points.slice(6).length+' lính · '+current().extras.length+' vật thể bổ sung · Mã địa hình '+current().seed+'</p>'+btn(ico('mount')+' Vẽ bản đồ 3D','paintOpen()','main')+'<small>Tô địa hình, thay đổi độ cao và đặt đối tượng trực tiếp lên bản đồ. Kiểm tra đường đi trước khi áp dụng.</small></div>'
 }
 function paintOpen(){
  dialog='';for(let el of [$('top'),world,$('bottom')])el.inert=false;$('overlay').innerHTML='';mode='edit';world.classList.remove('inTown');resize();brush=-1;undos=[];hover=-1;world.classList.add('editorMode');resetView();editorHUD()
@@ -2543,12 +2861,12 @@ function saveUndo(){undos.push(clone(current()));if(undos.length>30)undos.shift(
 function undoPaint(){if(!undos.length)return toast('Không còn thao tác để hoàn tác.');rows()[record]=undos.pop();dirty=true;editorHUD()}
 function regen(){
  let n=Number($('seed').value);if(!num(n,1,9999))return toast('Nhập mã từ 1 đến 9999.');
- saveUndo();let f=current();generate(f,n);for(let p of f.points.slice(6))p[2]%=draft.monsters.length;f.need=Math.min(f.need,f.points.length-6);dirty=true;editorHUD();toast('Đã tạo lục địa mới. Có thể hoàn tác.')
+ saveUndo();let f=current();generate(f,n,record);for(let p of f.points.slice(6))p[2]%=draft.monsters.length;f.need=Math.min(f.need,f.points.length-6);dirty=true;editorHUD();toast('Đã tạo lục địa mới. Có thể hoàn tác.')
 }
 function verifyTerrain(){try{validate(draft);toast('Hợp lệ. Trại kết nối với boss, làng, rương và lính gác.')}catch(err){toast(err.message)}}
 function paintCell(i){
  if(i<0||brush<0)return;
- let f=current(),g=f.land,x=X(i),y=Y(i);dirty=true;
+ let f=current(),g=f.land,x=X(i),y=Y(i);dirty=true;delete f.trail;
  if(brush<=8){
   for(let a=x-brushRadius;a<=x+brushRadius;a++)for(let b=y-brushRadius;b<=y+brushRadius;b++){
    let j=at(a,b);if(!within(a,b)||dist(i,j)>brushRadius+.1)continue;
@@ -2778,7 +3096,7 @@ function decidePage(i,v){
 }
 
 S=newGame(clone(sample));
-try{let saved=localStorage.getItem(key)||localStorage.getItem('vanthap-offline-lord-v6');if(saved){S=JSON.parse(saved);S.verdict??=[0,0];paused=!!S.run}}catch{}
+try{let saved=savedState();if(saved){S=saved;S.verdict??=[0,0];paused=!!S.run}}catch{}
 normalize();
 mode=S.run?'battle':'home';if(S.run)updateSight();
 resize();hud();requestAnimationFrame(frame);
@@ -2787,6 +3105,7 @@ function adminLink(){if(location.hash==='#admin'&&!S.run&&!S.choice&&!S.night)ad
 window.addEventListener('hashchange',adminLink);adminLink();
 if(S.choice){if(S.choice.event!=null)encounter(S.choice.event);else council(S.choice.n,S.choice.after)}
 else if(S.run?.alert)showAlarm();
+else if(Number.isInteger(S.run?.station))stationPanel();else if(S.run?.atPass)passReport();
 else if(S.siege)raidPanel();else if(S.night)S.night.stage?morning():showNight();
 else if(S.ruler<0&&!dialog&&!S.over&&!S.won)coronation();
 else if(!S.run&&!S.taught&&!dialog&&!S.over&&!S.won)guide()
