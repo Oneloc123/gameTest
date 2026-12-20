@@ -2229,11 +2229,23 @@ function hire(i){
  else if(S.team.length<5)S.team.push(i);
  log('Tuyển '+h.name+' từ '+houses[h.faction]);refresh();book();toast(h.name+' · '+stateText(i))
 }
+function quickInventory(i){
+ const entries=S.db.items.map((it,j)=>S.bag[j]>0?'<div class="stack" style="min-width:72px;align-items:center"><img src="'+itemArt(it)+'" width="48" height="48" alt="'+esc(it.name)+'"><small>'+esc(it.name)+' × '+S.bag[j]+'</small>'+(!S.run&&!S.over&&it.type<4?btn('Dùng','quickUseItem('+j+','+i+')','nobr',it.type===0&&(unit(i).stamina??100)>=100||it.type===2&&unit(i).loy>=100):'')+'</div>':'').join('');
+ return '<div class="card stack"><b>Túi nhanh</b><div class="row wrap">'+(entries||'<small>Túi đồ đang trống.</small>')+'</div>'+btn('Mở toàn bộ túi đồ','bag()')+'</div>'
+}
+function quickUseItem(j,i){
+ if(!idle()||!S.bag[j]||!unit(i)?.owned||unit(i).dead)return;
+ const it=S.db.items[j];if(it.type===0){if((unit(i).stamina??100)>=100)return toast('Thể lực đã đầy.');unit(i).stamina=Math.min(100,(unit(i).stamina??100)+it.value)}
+ else if(it.type===1)S.food+=it.value;
+ else if(it.type===2){if(unit(i).loy>=100)return toast('Trung thành đã tối đa.');changes(i,it.value)}
+ else if(it.type===3)S.gem+=it.value;else return;
+ S.bag[j]--;log(hero(i).name+' sử dụng '+it.name);refresh();detail(i);toast('Đã sử dụng '+it.name)
+}
 function detail(i){
  let h=hero(i),u=unit(i),j=h.job;
  let text=h.lord?crown(i)[1]+' · '+crown(i)[4]+'. '+(j?'Chỉ điều hành tại thành.':skills[h.role]+' Nếu hy sinh, chiến dịch kết thúc.'):j?benefit(j,jobValue(i))+'. '+(station[j]<0?'Làm việc ở Đại điện.':'Cần '+buildings[station[j]]+'.')+' Mỗi nghề có một vị trí. Bổ nhiệm người mới sẽ thay người đang làm việc. Người dự bị vẫn nhận lương.':skills[h.role]+(h.weapon===7?' Thương có tầm đánh 2,4 ô.':'');
  let progression=j?'':'<div class="card col"><h3>'+tiers[u.tier]+' · '+(u.lv===limit(i)?'Đạt trần cấp':u.xp+'/100 XP')+'</h3><p class="'+(gift(i)?'gold':'muted')+'">Thiên bẩm · '+talents[h.role]+' · '+talentText[h.role]+(gift(i)?'':' (từ tinh anh)')+'</p>'+unlocks.map(([l,n,v])=>'<small class="'+(artAt(i,l)?'good':'')+'">'+(artAt(i,l)?'✓ ':'')+'Anh hùng '+l+' · '+n+' — '+v+'</small>').join('')+(u.tier<2?btn('Thử thách cấp '+limit(i)+' · '+trialNames[u.tier],'trial('+i+')','main',!idle()||!u.owned||u.dead||u.lv<limit(i)):'')+'</div>';
- modal(h.name+' · '+stateText(i),'<div class="col">'+profile(i)+(!j&&u.owned&&!u.dead?gearLine(i):'')+'<p>'+text+'</p><div class="stats card">'+[['Trí tuệ',h.intel],['Tầm nhìn',h.sight],['Chiến lược',h.plan],['Quyết đoán',h.decide],['Ý chí',h.will],['Kinh nghiệm',h.exp],['Công nhật',salary(i)],['Khẩu phần',ration(i)]].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')+'</div><small>Hữu dụng '+utility(i)+' · Hạng '+grade(i)+' · '+(j?'Tay nghề, trí tuệ và trung thành':'Chỉ số theo lớp, chiến lược, kinh nghiệm, trung thành, HP, công và bậc')+'. Các mốc E → S là 45, 55, 63, 72, 83, 95.</small>'+progression+'<div class="spread wrap">'+btn('Danh sách','book()')+actions(i)+'</div></div>','narrow','unit')
+ modal(h.name+' · '+stateText(i),'<div class="col">'+'<div class="row wrap">'+profile(i)+(!j&&u.owned&&!u.dead?gearLine(i):'')+(!j&&u.owned&&!u.dead?quickInventory(i):'')+'</div><p>'+text+'</p><div class="stats card">'+[['Trí tuệ',h.intel],['Tầm nhìn',h.sight],['Chiến lược',h.plan],['Quyết đoán',h.decide],['Ý chí',h.will],['Kinh nghiệm',h.exp],['Công nhật',salary(i)],['Khẩu phần',ration(i)]].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')+'</div><small>Hữu dụng '+utility(i)+' · Hạng '+grade(i)+' · '+(j?'Tay nghề, trí tuệ và trung thành':'Chỉ số theo lớp, chiến lược, kinh nghiệm, trung thành, HP, công và bậc')+'. Các mốc E → S là 45, 55, 63, 72, 83, 95.</small>'+progression+'<div class="spread wrap">'+btn('Danh sách','book()')+actions(i)+'</div></div>','narrow','unit')
 }
 const trialNames=['Đường qua khe lửa','Lời thề dưới tháp'];
 function trialOdds(i,k){
