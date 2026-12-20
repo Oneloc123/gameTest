@@ -204,7 +204,7 @@ logo:'<g fill="#ecc579"><path d="M12 .4 15 7l-1.5-.5V17L12 20l-1.5-3V6.5L9 7ZM6 
 compass:'<circle cx="12" cy="12" r="9" fill="#0c1a2bec" stroke="#d1ac6d" stroke-width=".5"/><path d="M12 0l2 10 10 2-10 2-2 10-2-10-10-2 10-2Z" fill="#edc485"/><path d="m12 12 5 5-5-2-5 2 2-5-2-5 5 2 5-2Z" fill="#ebce9a"/><path fill="#bf4236" d="m12 1 2 11h-4Z"/><path d="M12 12h2l-2 10Z" fill="#94703b"/><circle cx="12" cy="12" r="1.5" fill="#222435" stroke="#ffe7a8" stroke-width=".6"/>'
 };
 function ico(n){return '<svg aria-hidden="true" viewBox="0 0 24 24">'+(art[n]||'<path d="'+paths[n]+'" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/>')+'</svg>'}
-const roles=['Hộ vệ','Xạ thủ','Trị liệu','Pháp sư','Cuồng chiến','Sát thủ','Nhạc công'],rIcon=['shield','bow','heal','star','swords','swords','music'],skills=['Đỡ đòn và khiêu khích địch.','Bắn xa, ưu tiên địch ít máu.','Hồi máu cho đồng đội yếu nhất.','Gây sát thương lan bằng lửa.','Đánh mạnh hơn khi bị thương.','Ám sát kẻ yếu, dễ phản bội khi bất mãn.','Đàn tăng sát thương toàn đội.'];
+const roles=['Hộ vệ','Xạ thủ','Trị liệu','Pháp sư','Cuồng chiến','Sát thủ','Nhạc công'],rIcon=['shield','bow','heal','star','swords','swords','music'],skills=['Đỡ đòn và khiêu khích địch.','Bắn xa, ưu tiên địch ít máu.','Tăng hiệu quả hồi sức của đội khi nghỉ ngơi.','Gây sát thương lan bằng lửa.','Đánh mạnh hơn khi bị thương.','Ám sát kẻ yếu, dễ phản bội khi bất mãn.','Đàn tăng sát thương toàn đội.'];
 const tactics=['Cân bằng','Đột kích boss','Quét sạch','Thám hiểm'],plans=['Đi theo đường mòn, ưu tiên điểm tiếp tế và địch trong tầm.','Tiến nhanh về đông bắc, chỉ đánh kẻ cản đường.','Diệt hết lính gác để qua tầng mà không cần hạ boss. Bạn sẽ không nhận vàng của boss.','Tìm địa vật, đồ tiếp tế và hầm ngục. Dễ hao lương.'];
 const sample={
 heroes:[
@@ -339,6 +339,8 @@ function generate(f,seed,floorIndex=sample.floors.indexOf(f)){
  for(let [x,y] of [[33,45],[53,24],[49,s-1]])f.extras.push(P([x,y,4,f.loot]));
  for(let [x,y] of [[18,43],[26,55],[36,34],[44,27],[54,44],[63,37]])f.extras.push(P([x,y,11,0]));
  for(let [x,y] of [[20,42],[27,43],[35,mid+5],[42,mid-5],[52,38],[64,48],[36,s-5],[47,n+5]])f.extras.push(P([x,y,12,0]));
+ const occupiedPoints=new Set(f.points.map(p=>at(p[0],p[1]))),claimedExtras=new Set(),relocation=[...routeset].filter(i=>walk(g,i)).sort((a,b)=>dice(X(a),Y(a),seed+193)-dice(X(b),Y(b),seed+193));
+ for(let p of f.extras){let cell=idx(p);if(occupiedPoints.has(cell)||claimedExtras.has(cell)){let next=relocation.find(i=>!occupiedPoints.has(i)&&!claimedExtras.has(i)&&[...occupiedPoints].every(j=>dist(i,j)>1.5));if(next!==undefined){p[0]=X(next);p[1]=Y(next);cell=next}}claimedExtras.add(cell)}
  for(let [x,y] of [...f.points,...f.extras])for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){let px=x+a,py=y+b;if(px<0||py<0||px>=N||py>=N)continue;let i=at(px,py);if(routeset.has(i)||g.t[i]===4&&(a||b))continue;g.t[i]=g.t[i]===4?5:1;g.h[i]=2}
  const baseGuardCount=f.points.length-6,targetGuardCount=Math.min(100,baseGuardCount*5),baseKinds=f.points.slice(6).map(p=>p[2]);
  const occupied=new Set([...f.points,...f.extras].map(p=>at(p[0],p[1])));
@@ -686,7 +688,7 @@ function rest(){if(idle()&&!S.night)turnPage('Chỉnh đốn lãnh địa')}
 function gatherAway(){return crewNames(S.guild.jobs.flatMap(j=>j.ids).filter(i=>!unit(i).dead))}
 function turnPage(title,trip=null){
  let number=S.day,d=ledger(),notes=S.logs.filter(l=>l.startsWith('Ngày '+number+' · ')).slice(0,6),before=S.dawn.slice();
- cavePreview=null;mode='home';placing=selected=-1;day();S.restingNow=true;for(let u of alive()){u.stamina=Math.min(100,(u.stamina??100)+35+S.base[3]*10);if(!S.shortage)heal(u.id,Math.ceil(maxhp(u.id)*.18))}S.restingNow=false;let results=settleJobs();
+ cavePreview=null;mode='home';placing=selected=-1;day();S.restingNow=true;for(let u of alive()){u.stamina=Math.min(100,(u.stamina??100)+35+S.base[3]*10+(hero(u.id).role===2?15:0));if(!S.shortage)heal(u.id,Math.ceil(maxhp(u.id)*(.18+(hero(u.id).role===2?.08:0))))}S.restingNow=false;let results=settleJobs();
  for(let u of S.crew)if(u.contract&&u.dead&&!busy(u.id))releaseMerc(u.id,true);
  refreshBoard(S);checkEnd();
  let dead=S.crew.filter(u=>u.dead&&!u.remembered&&[number,S.day].includes(u.fell));
@@ -829,7 +831,7 @@ function move(a,i){
 function restStop(i){modal('Điểm dừng chân','<div class="col"><p>Đội có thể dừng hành quân để lấy lại sức. Nghỉ ngơi tiêu hao lương thực và là cách duy nhất hồi HP.</p>'+btn('Nghỉ tại đây','restParty(true,'+i+')','main')+btn('Đi tiếp','skipRest('+i+')')+'</div>','narrow')}
 function skipRest(i){if(S.run)S.run.used[i]=1;closePanel();hud();save()}
 function campRest(){if(!S.run||S.run.arena)return;modal('Dựng trại','<div class="col"><p>Cắm trại tiêu hao 6 khẩu phần mỗi thành viên để hồi một phần HP và thể lực. Không đủ lương thì chỉ hồi thể lực.</p>'+btn('Nghỉ ngơi','restParty(false,-1)','main')+btn('Tiếp tục','closePanel()')+'</div>','narrow')}
-function restParty(atStop=false,point=-1){let r=S.run;if(!r||r.arena)return;let group=members(),cost=group.length*(atStop?3:6),fed=r.food>=cost;if(point>=0)r.used[point]=1;if(fed)r.food-=cost;S.restingNow=true;for(let a of group){let u=unit(a.id);u.stamina=Math.min(100,(u.stamina??100)+(atStop?100:55)+perk(a.id,4)*3);if(fed)heal(a.id,Math.ceil(maxhp(a.id)*(atStop?0.45:0.25)))}S.restingNow=false;r.rests=(r.rests||0)+1;say(atStop?(fed?'Đã nghỉ tại điểm dừng chân, hồi HP và thể lực.':'Thiếu lương tại điểm dừng chân: chỉ hồi thể lực.'):(fed?'Đã dựng trại, hồi một phần HP và thể lực.':'Cắm trại thiếu lương: chỉ hồi thể lực.'));closePanel();paused=false;hud();save()}
+function restParty(atStop=false,point=-1){let r=S.run;if(!r||r.arena)return;let group=members(),cost=group.length*(atStop?3:6),fed=r.food>=cost,medic=group.some(a=>hero(a.id).role===2);if(point>=0)r.used[point]=1;if(fed)r.food-=cost;S.restingNow=true;for(let a of group){let u=unit(a.id);u.stamina=Math.min(100,(u.stamina??100)+(atStop?100:55)+perk(a.id,4)*3+(medic?10:0));if(fed)heal(a.id,Math.ceil(maxhp(a.id)*(atStop?0.45:0.25)*(medic?1.2:1)))}S.restingNow=false;r.rests=(r.rests||0)+1;say(atStop?(fed?'Đã nghỉ tại điểm dừng chân, hồi HP và thể lực.':'Thiếu lương tại điểm dừng chân: chỉ hồi thể lực.'):(fed?'Đã dựng trại, hồi một phần HP và thể lực.':'Cắm trại thiếu lương: chỉ hồi thể lực.'));closePanel();paused=false;hud();save()}
 function discover(a){
  let r=S.run,i=a.i,h=hero(a.id);if(r.used[i])return;
  let f=floor(),p=f.extras.find(v=>idx(v)===i),k=p?p[2]:[1,3,4].find(j=>idx(f.points[j])===i);
@@ -983,7 +985,7 @@ function royalStory(){
  let i=S.ruler,h=hero(i),f=S.db.floors[S.level];
  return '<div class="card stack">'+profile(i)+'<strong class="gold">'+crown(i)[4]+'</strong><p>'+crown(i)[5]+'</p><small>'+(h.job?'Ta trấn giữ hậu phương.':'Có thể vào đội tại Nhân sự. Ta hy sinh thì triều đại kết thúc.')+'</small></div><div class="card stack"><h3>'+esc(f.name)+' · Dấu vết trên chiến lợi phẩm</h3><p>'+esc(f.story)+'</p>'+(!S.run?btn('Xem quái và chiến lợi phẩm','armory(8)'):'')+'</div>'
 }
-const effects=['',' · Tầm nhìn +1',' · Chí mạng +7%',' · Hút 2 HP mỗi đòn',' · Hồi thêm 3 HP khi đi'];
+const effects=['',' · Tầm nhìn +1',' · Chí mạng +7%',' · Giảm 1 thể lực mỗi đòn',' · Hồi thêm 3 thể lực khi nghỉ'];
 function itemText(o){
  return o.type<6?effectNames[o.type]+(o.type===0?' +'+o.value+' thể lực':o.type<4?' +'+o.value:''):grades[o.rank]+' · '+(o.type===6?'Vũ khí · +'+o.value+' công':'Áo giáp · Giảm '+o.value+'% sát thương từ địch')+effects[o.trait]
 }
