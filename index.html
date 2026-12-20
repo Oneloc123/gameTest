@@ -78,8 +78,10 @@ h1 span{display:block;color:var(--gold);font-size:.63em;letter-spacing:.2em;marg
 </head>
 <body>
 <main class="screen intro" id="screen">
-  <video class="trailer" id="trailer" autoplay muted playsinline preload="auto" aria-label="Trailer Vân Tháp — Nam Trạm">
-    <source src="./Van-Thap-V11-Nam-Tram.mp4" type="video/mp4">
+  <video class="trailer" id="trailer" autoplay muted playsinline preload="auto"
+    data-desktop-src="./Van-Thap-V11-Nam-Tram.mp4"
+    data-mobile-src="./Van-Thap-V11-Nam-Tram-doc-nhac-hao-hung-thuyet-minh.mp4"
+    aria-label="Trailer Vân Tháp — Nam Trạm">
     Trình duyệt của bạn không hỗ trợ phát video.
   </video>
   <header class="topbar">
@@ -174,6 +176,12 @@ h1 span{display:block;color:var(--gold);font-size:.63em;letter-spacing:.2em;marg
   });
   video.addEventListener('ended', () => showLanding('ended'));
   video.addEventListener('error', () => showLanding('error'));
+
+  // Desktop keeps the original trailer; phones use the narrated version.
+  const useMobileTrailer = window.matchMedia('(max-width: 700px)').matches;
+  video.src = useMobileTrailer ? video.dataset.mobileSrc : video.dataset.desktopSrc;
+  video.load();
+  video.play().catch(() => {});
 })();
 </script>
 </body>
