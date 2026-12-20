@@ -1,18 +1,53 @@
-VÂN THÁP • HỒI KÝ LÃNH CHÚA | V3
+VÂN THÁP • HỒI KÝ LÃNH CHÚA | V6
 
-Giải nén cả thư mục, mở index.html bằng Chrome hoặc Edge. Không cần máy chủ hoặc kết nối mạng. Dùng chuột kéo bản đồ, Shift + kéo để xoay, lăn để thu phóng. Trong trận, phím cách tạm dừng.
+Giải nén, mở index.html bằng Chrome hoặc Edge. Không cần cài đặt hay kết nối mạng. Mở dấu hỏi trong lãnh địa để xem lại hướng dẫn nhanh. Kéo để di chuyển, Shift và kéo để xoay, lăn chuột để thu phóng. Nút Về toàn cảnh cho thấy cả lãnh địa.
 
-BƯỚC ĐẦU
-Bạn có Duy Khang cầm kiếm, Hạ Vy dùng cung và Đại điện. Ban đầu mỗi ngày tốn 16 vàng và 6 lương. Chọn Tổng chi / ngày để xem dự toán gồm cả tập kích vào các ngày chia hết cho 3. Luôn kiểm tra kho trước khi nghỉ, thử thách hoặc phái quân.
+CHỌN LÃNH CHÚA
+Chọn một chân dung, đọc nội tại rồi bấm Nhận ấn. Trấn Vũ, Linh San, Nguyệt Y, Xích Lân, Hồng Vũ và Hải Triều có thể vào đội từ Nhân sự. Kim Hòa, Thiết Hàn, Tử Lan và Văn Kính chỉ điều hành ở hậu phương. Nội tại có hiệu lực ngay cả khi ở thành. Lãnh chúa ăn khẩu phần hằng ngày nhưng không lĩnh lương, có chỗ riêng và không lấy chỗ ở của lính. Khi lãnh chúa chết, chiến dịch kết thúc. Ngoại lệ duy nhất là đấu trường.
 
-Một cách mở màn là chọn Hồi ký → Tôi mở kho đón dân → Đồng Lúa → Gửi gạo giống. Đạt 60 thiện cảm, bạn có thể tuyển Elara và kết minh để nhận 9 lương/ngày. Mua thêm lính khi có đủ tiền nuôi họ. Xây Thương hội để mua lương khô và dùng trong Túi đồ trước khi lên đường. Bấm biểu tượng + trên đất sau khi chọn công trình. Cân nhắc cả Nông trại và Trạm gác.
+KHỞI ĐẦU
+Bạn có Duy Khang, Hạ Vy và Đại điện. Bấm dấu + trên ô đất trống rồi chọn Nhà ở. Công trình sẽ nằm trên chính ô đã chọn. Tường thành bao quanh toàn bộ lãnh địa. Hai nút Chinh phạt và Kết thúc ngày ở góc dưới bên phải. Nhà cấp 1 tốn 65 vàng và 3 thạch, tăng sức chứa từ 2 lên 6 người. Mỗi cấp thêm 4 chỗ. Có thể xây nhiều nhà, mỗi nhà tốn 3 vàng bảo trì mỗi ngày. Người dự bị cũng chiếm chỗ và nhận lương. Tường thành bao quanh cả vùng, không tốn lô đất. Mỗi cấp giảm 30% thiệt hại do tập kích.
+
+Chọn Hồi ký → Mở kho đón dân → Đồng Lúa → Gửi gạo giống để đạt 60 thiện cảm. Bạn có thể tuyển Elara và kết minh để nhận 9 lương/ngày. Đừng quên dành ngân sách cho Thương hội để mua lương khô rồi dùng trong Túi đồ. Bấm Tổng chi / ngày để xem cả tiền công và tổn thất dự kiến vào ngày tập kích.
+
+Bấm tên màu xanh hoặc dấu ! để trò chuyện với dân trong thành. Bếp trưởng Hòa nấu cơm, Y sư Mộc trị thương và Trinh sát Tín mở rộng tầm nhìn cho trận tới. Mỗi người hỗ trợ một lần mỗi ngày.
+
+CÔNG HỘI MẠO HIỂM GIẢ
+Chọn Công hội ở bên trái sảnh. 30 người có chân dung riêng, chia đều cho 6 hạng Sắt, Đồng, Bạc, Vàng, Bạch kim và Kim cương. Chỉ số và cấp khởi đầu được tạo ngẫu nhiên theo hạng vào đầu chiến dịch. Mỗi ngày, bảng thuê bốc thăm 10 người còn tự do, hoặc tất cả nếu còn ít hơn 10. Danh sách giữ nguyên khi tải lại giữa ngày.
+
+• Một chuyến trả phí một lần, không có công nhật. Người đó phải thực sự tham gia một chuyến chinh phạt hoặc vào hầm ngục thì hợp đồng mới hết, kể cả khi rút lui. Đấu trường không tiêu hợp đồng.
+• Dài hạn trả phí ký ngay và công nhật vào cuối mỗi ngày. Vào Hợp đồng → Dừng thuê khi người đó không đi làm nhiệm vụ. Cả hai loại hợp đồng đều tiêu lương thực. Tối đa 5 hợp đồng, không cần xây thêm nhà cho người thuê. Trang bị được trả lại khi hết hợp đồng.
+• Nhiệm vụ cho phép phái 1–4 người đi trong 1–3 ngày. Có 2 lượt phái mỗi ngày, tăng thành 3 ở Công hội cấp 2. Người có hợp đồng một chuyến không thể đi làm nhiệm vụ phụ. Những người khác sẽ rời đội và không thể ra trận trước khi về. Theo dõi thời hạn ở mục Đang đi. Khi về, họ được xếp lại nếu trước đó đã ở trong đội và vẫn còn chỗ.
+• Hầm ngục là chuyến đi độc lập tốn một ngày và có thể tử trận. Hầm Muối Cổ mở ngay, Ngục Gương Lam cần Công hội cấp 1 và Mộ Vua Không Tên cần cấp 2. Chọn hướng ưu tiên, chia lương và bố trí đội như khi chinh phạt. Hạ trùm hoặc dùng chiến thuật quét sạch lính để nhận thưởng. Vượt hầm ngục không tăng tầng chính.
+• Công hội thay thế Trạm gác. Xây bằng dấu + trên ô đất trống. Mỗi cấp tăng 6 điểm phần trăm cơ hội thành công cho các nhiệm vụ có rủi ro, tối đa 98%.
+
+KẾT THÚC NGÀY
+Bấm Kết thúc ngày để xem dự toán trước khi xác nhận. Trở về từ chinh phạt, hầm ngục hoặc hoàn thành thử thách thăng bậc cũng làm thời gian trôi một ngày. Đọc hồi ký và tổng kết, sau đó chọn một trong các quyết định đầu ngày để tiếp tục. Mở Nhật ký → Xem hồi ký cuối ngày để đọc lại. Kết quả các nhiệm vụ chỉ được công bố khi tới hạn.
+
+CẢNH BÁO
+Ngoài đấu trường, trận đánh sẽ tạm dừng nếu lương không đủ cho bữa tới, HP xuống 27% trở xuống hoặc có người trúng đòn chí tử. Rút ngay giúp người trúng đòn chí tử sống với 1 HP trước khi quyết toán. Tiếp tục sau đòn chí tử đồng nghĩa chấp nhận hy sinh. Trường hợp lãnh chúa hy sinh sẽ kết thúc trò chơi. Thiếu tiếp tế khi quyết toán vẫn có thể làm chết người.
 
 NHÂN SỰ
-Trong Nhân sự → Toàn bộ, lọc 100 người bằng tên, nghề, phe, bậc hoặc hạng F–S. Hạng phản ánh mức hữu dụng. Bậc quyết định khả năng thăng tiến. Binh lính cấp 3 và tinh anh cấp 5 mở thử thách trong Hồ sơ. Anh hùng không có trần cấp, có thêm kỹ năng ở các cấp 1, 3, 5, 7 và 10. Kinh nghiệm đến từ chiến đấu, nhiệm vụ hoặc huấn luyện ở Học viện. Dân sự làm việc theo nghề. Mỗi nghề có một vị trí. Cả người dự bị vẫn tiêu hao tài nguyên.
+Mở Nhân sự → Toàn bộ để lọc 100 nhân vật và lãnh chúa đã chọn bằng tên, nghề, phe, bậc hoặc hạng F–S. Binh lính cấp 3 và tinh anh cấp 5 cần vượt thử thách trong Hồ sơ. Anh hùng không có trần cấp, mở kỹ năng tại các cấp 1, 3, 5, 7 và 10. Bổ nhiệm dân sự theo đúng nghề và kiểm tra các công trình cần thiết.
 
-THẾ GIỚI
-Có 3 tầng mẫu và 24 ngày để chinh phạt. Sau khi vượt tầng 1 và 2, mở lại Hồi ký để ban lệnh và Thế giới để gặp sứ giả mới. Bạn chỉ được chọn một phương án cho mỗi sự kiện. Trên bản đồ chiến đấu, chọn chân dung rồi chọn ô trong trại để bố trí. Mang đủ khẩu phần, mỗi người ăn một phần sau 6 nhịp. Chọn Quét sạch nếu muốn tránh boss. Hy sinh là vĩnh viễn trong chiến dịch.
+CHIẾN DỊCH
+Có 10 tầng và 48 ngày. Sau mỗi tầng, xem Hồi ký và kiểm tra các sứ đoàn trên bản đồ Thế giới. Bấm Chinh phạt, chọn chân dung rồi chọn ô trại để bố trí. Bấm Chinh phạt lần nữa để đổi chiến thuật, chọn hướng ưu tiên và chia lương. Đường giữa đi qua làng. Đèo phía bắc có đài quan sát, bờ nam có tiếp tế và hầm ngục. Đội tự tìm đường trong sương mù. Hướng ưu tiên có thể thay đổi khi phát hiện quái, bẫy hay vật phẩm. Mỗi tầng có 12 vị trí sự kiện. Mỗi chuyến chỉ gặp một phần trong số đó.
 
-DỮ LIỆU
-Bấm bánh răng để xuất tiến trình V3 giữa các trận. Nhập JSON cho phép khôi phục tiến trình V3 hoặc mở dữ liệu mẫu trong trình quản trị. Bản web và bản ngoại tuyến lưu riêng. Nên xuất tiến trình trước khi đổi máy, xóa dữ liệu trình duyệt hoặc chỉnh sửa. V3 không đọc bản lưu V2.
-Tệp van-thap-mau.json chứa 100 nhân vật, địa hình, các vị trí, quái và vật phẩm. Game đã tích hợp sẵn tệp này. Mở quản trị để sửa bản nháp, xuất hoặc áp dụng. Áp dụng dữ liệu mới sẽ khởi động lại chiến dịch trên trình duyệt hiện tại.
+Mỗi 6 nhịp (8 khi chọn Hải Triều), mỗi người ăn 1 khẩu phần. Quét sạch thường cần nhiều lương hơn đánh boss. Các cuộc chạm trán, bẫy và thiếu lương có thể khiến thành viên hy sinh vĩnh viễn. Phím cách để tạm dừng, nút ×1 để đổi tốc độ. Rút lui giữ chiến lợi phẩm nhưng mất một ngày và 8 trung thành.
+
+TRỊ LIỆU
+Cứ 5 bước ngoài giao tranh khi đoàn còn lương, mọi người tự hồi máu. Người trị liệu tự chọn đồng đội có tỉ lệ HP thấp nhất trong phạm vi dưới 7 ô để hồi thêm. Trong trận, họ ưu tiên chữa khi máu xuống dưới 85%. Chọn Nguyệt Y để tăng gấp đôi hồi phục trên đường và đưa cô vào đội nếu cần thêm một người trị liệu.
+
+CHẾ TẠO VÀ TRANG BỊ
+Vào Chế tạo → Sổ săn để xem các loài quái, vật liệu và mạch truyện từng tầng đã mở. Mỗi lính gác rơi nguyên liệu và có 24% cơ hội rơi trang bị. Trùm cho hai nguyên liệu và một trang bị. Nguyên liệu không dùng có thể bán sau khi xây Thương hội.
+
+Chọn hạng F, E, D ở lò rèn cấp 1. Nâng lên cấp 2 để chế tạo C, B và cấp 3 để chế tạo A, S. Mở Trong túi, chọn người nhận rồi bấm Trang bị. Mỗi chiến binh dùng một vũ khí và một áo giáp. Khi thay trang bị, món cũ được trả vào túi. Cấp rèn cá nhân ở Huấn luyện vẫn cộng thêm công.
+
+ĐẤU TRƯỜNG
+Có 3 lượt dùng chung mỗi ngày trong game. Vào trận trừ ngay một lượt. Mục tiêu là đánh bại mọi đối thủ trong 120 nhịp. Mỗi trận thắng ở Sân tập Vân Lĩnh, Võ đài Bạch Thành và Đài Thiên Mệnh lần lượt cho 25, 50, 85 vàng cùng 1, 2, 3 tinh thạch. Đài Thiên Mệnh còn tặng thêm trang bị theo tầng. Đội ra trận với máu hiện tại và giữ nguyên trạng thái trước trận khi về. Thua hoặc rút không nhận thưởng, không ai chết. Đấu trường không tiêu lương, thuốc hay ngày trong chiến dịch.
+
+LƯU VÀ CHUYỂN DỮ LIỆU
+Dữ liệu được lưu trên trình duyệt đang dùng. Bản web và bản ngoại tuyến có ô lưu riêng. Bấm bánh răng → Xuất tiến trình giữa hai trận để sao lưu, nhất là trước khi di chuyển thư mục hoặc đổi trình duyệt. Dùng Nhập JSON để khôi phục bản lưu V6 hoặc chuyển từ chiến dịch V3, V4, V5 giữa hai trận. Nếu trình duyệt tìm thấy bản cũ, có thể dùng nút Chuyển bản V5 hoặc V4. Khi chuyển bản V5, Trạm gác thành Công hội cùng cấp. Nếu chuyển thư mục ngoại tuyến, hãy mở phiên bản cũ để xuất tiến trình rồi nhập tệp JSON ở phiên bản mới. V4 giữ đội quân, đồ đạc và công trình khi chuyển. Với V4 cần chọn lãnh chúa sau khi chuyển. V3 sẽ được cấp nhà phù hợp với số người đang có.
+
+QUẢN TRỊ
+Tệp van-thap-mau.json là dữ liệu mẫu tích hợp, không phải bản lưu tiến trình. Chọn bánh răng → Mở quản trị. Tùy chỉnh bản đồ, nhân vật, ấn lãnh chúa, hạng công hội, quái, nguyên liệu rơi, hạng và thuộc tính trang bị. Áp dụng dữ liệu quản trị sẽ bắt đầu chiến dịch mới. Hãy xuất tiến trình trước khi áp dụng.
