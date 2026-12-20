@@ -13,7 +13,7 @@ Chọn Hồi ký → Mở kho đón dân → Đồng Lúa → Gửi gạo giốn
 Bấm tên màu xanh hoặc dấu ! để trò chuyện với dân trong thành. Bếp trưởng Hòa nấu cơm, Y sư Mộc trị thương và Trinh sát Tín mở rộng tầm nhìn cho trận tới. Mỗi người hỗ trợ một lần mỗi ngày.
 
 CÔNG HỘI MẠO HIỂM GIẢ
-Chọn Công hội ở bên trái sảnh. 30 người có chân dung riêng, chia đều cho 6 hạng Sắt, Đồng, Bạc, Vàng, Bạch kim và Kim cương. Chỉ số và cấp khởi đầu được tạo ngẫu nhiên theo hạng vào đầu chiến dịch. Mỗi ngày, bảng thuê bốc thăm 10 người còn tự do, hoặc tất cả nếu còn ít hơn 10. Danh sách giữ nguyên khi tải lại giữa ngày.
+Chọn Công hội ở bên trái sảnh. 30 người có chân dung riêng, chia đều cho 6 hạng Sắt, Đồng, Bạc, Vàng, Bạch kim và Kim cương. Chỉ số và cấp khởi đầu được tạo ngẫu nhiên theo hạng vào đầu chiến dịch. Mỗi ngày, bảng thuê bốc thăm tối đa 5 người còn tự do. Xác suất chọn hạng Vàng là 20%, Bạch kim 5% và Kim cương 1%; các hạng thấp phổ biến hơn. Nếu hạng được chọn không còn ứng viên, hệ thống chọn trong số người còn tự do. Danh sách giữ nguyên khi tải lại giữa ngày.
 
 • Một chuyến trả phí một lần, không có công nhật. Người đó phải thực sự tham gia một chuyến chinh phạt hoặc vào hầm ngục thì hợp đồng mới hết, kể cả khi rút lui. Đấu trường không tiêu hợp đồng.
 • Dài hạn trả phí ký ngay và công nhật vào cuối mỗi ngày. Vào Hợp đồng → Dừng thuê khi người đó không đi làm nhiệm vụ. Cả hai loại hợp đồng đều tiêu lương thực. Tối đa 5 hợp đồng, không cần xây thêm nhà cho người thuê. Trang bị được trả lại khi hết hợp đồng.
@@ -31,12 +31,12 @@ NHÂN SỰ
 Mở Nhân sự → Toàn bộ để lọc 100 nhân vật và lãnh chúa đã chọn bằng tên, nghề, phe, bậc hoặc hạng F–S. Binh lính cấp 3 và tinh anh cấp 5 cần vượt thử thách trong Hồ sơ. Anh hùng không có trần cấp, mở kỹ năng tại các cấp 1, 3, 5, 7 và 10. Bổ nhiệm dân sự theo đúng nghề và kiểm tra các công trình cần thiết.
 
 CHIẾN DỊCH
-Có 10 tầng và 48 ngày. Sau mỗi tầng, xem Hồi ký và kiểm tra các sứ đoàn trên bản đồ Thế giới. Bấm Chinh phạt, chọn chân dung rồi chọn ô trại để bố trí. Bấm Chinh phạt lần nữa để đổi chiến thuật, chọn hướng ưu tiên và chia lương. Đường giữa đi qua làng. Đèo phía bắc có đài quan sát, bờ nam có tiếp tế và hầm ngục. Đội tự tìm đường trong sương mù. Hướng ưu tiên có thể thay đổi khi phát hiện quái, bẫy hay vật phẩm. Mỗi tầng có 12 vị trí sự kiện. Mỗi chuyến chỉ gặp một phần trong số đó.
+Có 10 tầng và 48 ngày. Sau mỗi tầng, xem Hồi ký và kiểm tra các sứ đoàn trên bản đồ Thế giới. Bấm Chinh phạt, chọn chân dung rồi chọn ô trại để bố trí. Bấm Chinh phạt lần nữa để đổi chiến thuật, chọn hướng ưu tiên và chia lương. Đường giữa đi qua làng. Đèo phía bắc có đài quan sát, bờ nam có tiếp tế và hầm ngục. Đội tự tìm đường trong sương mù. Hướng ưu tiên có thể thay đổi khi phát hiện quái, bẫy hay vật phẩm. Mỗi tầng có vùng khám phá lớn hơn khoảng 4 lần, giữ boss, tăng số lính gác lên 5 lần, thêm 6 điểm dừng chân và 8 điểm có thú rừng để săn lương thực. Mỗi tầng có 12 vị trí sự kiện. Mỗi chuyến chỉ gặp một phần trong số đó.
 
 Mỗi 6 nhịp (8 khi chọn Hải Triều), mỗi người ăn 1 khẩu phần. Quét sạch thường cần nhiều lương hơn đánh boss. Các cuộc chạm trán, bẫy và thiếu lương có thể khiến thành viên hy sinh vĩnh viễn. Phím cách để tạm dừng, nút ×1 để đổi tốc độ. Rút lui giữ chiến lợi phẩm nhưng mất một ngày và 8 trung thành.
 
-TRỊ LIỆU
-Cứ 5 bước ngoài giao tranh khi đoàn còn lương, mọi người tự hồi máu. Người trị liệu tự chọn đồng đội có tỉ lệ HP thấp nhất trong phạm vi dưới 7 ô để hồi thêm. Trong trận, họ ưu tiên chữa khi máu xuống dưới 85%. Chọn Nguyệt Y để tăng gấp đôi hồi phục trên đường và đưa cô vào đội nếu cần thêm một người trị liệu.
+THỂ LỰC VÀ NGHỈ NGƠI
+Di chuyển và tấn công tiêu hao thể lực. Khi thể lực về 0, nhân vật kiệt sức và ngừng hành động. Nghỉ tại điểm dừng chân tốn 3 khẩu phần/người, hồi đầy thể lực và 45% HP nếu đủ lương. Cắm trại tốn 6 khẩu phần/người, hồi 55 thể lực và 25% HP nếu đủ lương. Thiếu lương thì chỉ hồi thể lực. Kết thúc ngày ở lãnh địa hồi thể lực và 18% HP nếu đủ tiếp tế. HP không tự hồi khi hành quân hoặc giao tranh. Y sư giúp cả đội hồi phục tốt hơn khi nghỉ ngơi.
 
 CHẾ TẠO VÀ TRANG BỊ
 Vào Chế tạo → Sổ săn để xem các loài quái, vật liệu và mạch truyện từng tầng đã mở. Mỗi lính gác rơi nguyên liệu và có 24% cơ hội rơi trang bị. Trùm cho hai nguyên liệu và một trang bị. Nguyên liệu không dùng có thể bán sau khi xây Thương hội.
