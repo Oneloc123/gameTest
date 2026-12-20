@@ -328,6 +328,14 @@ function generate(f,seed,floorIndex=sample.floors.indexOf(f)){
  let routeset=new Set();
  function carve(x,y){let i=at(x,y);if(i<0||i>=area)return;g.t[i]=[4,5].includes(g.t[i])?5:6;g.h[i]=2;routeset.add(i)}
  for(let road of roads)for(let j=1;j<road.length;j++){let [x,y]=P(road[j-1]),[u,v]=P(road[j]),steps=Math.max(1,Math.abs(u-x),Math.abs(v-y));for(let d=0;d<=steps;d++){let a=Math.round(x+(u-x)*d/steps),b=Math.round(y+(v-y)*d/steps);carve(a,b);if(a!==u&&b!==v)carve(Math.min(77,a+1),b)}}
+ const routeCore=[...routeset],routeCoreSet=new Set(routeCore);
+ for(let i of routeCore)for(let dx=-2;dx<=2;dx++)for(let dy2=-2;dy2<=2;dy2++){
+  if(Math.abs(dx)+Math.abs(dy2)>2)continue;
+  let xx=X(i)+dx,yy=Y(i)+dy2;if(!within(xx,yy))continue;
+  let j=at(xx,yy);if(routeCoreSet.has(j)||[0,3,4].includes(g.t[j]))continue;
+  g.t[j]=1;g.h[j]=2;routeset.add(j)
+ }
+
  let guards=[[21,50],[29,mid+2],[46,mid],[55,32],[62,25],[27,n],[54,s-3],[51,n],[33,46],[58,43],[32,s],[31,32],[60,28],[26,48]].slice(0,7+Math.floor(l*.8));
  f.points=[...[A,B,F,[57,47],[49,n],[40,mid]].map(P),...guards.map(([x,y],j)=>P([x,y,(j+seed)%3]))];
  let traps=[[19,52],[24,48],[30,mid+1],[39,mid],[53,32],[58,29],[64,24],[34,n],[55,25],[40,s],[55,48],[30,31]];
