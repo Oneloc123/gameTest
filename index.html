@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vân Tháp • Sức bền viễn chinh · V10</title>
+<title>Vân Tháp • Sức bền viễn chinh · V11</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--gold:#f2ce85;--edge:#76603d;--ink:#101923;--muted:#afbcca;--line:#35414b;--green:#75e2ad;--red:#ff9984;--serif:Georgia,'Times New Roman',serif;--top:72px;--foot:164px}
@@ -1045,7 +1045,7 @@ function generate(f,seed,floorIndex=sample.floors.indexOf(f),keepLegacy=false){
   for(let [j,item] of [7,9,8,4].entries())place(path[Math.floor(path.length*(j+1)/5)],item,item===9?1+(k+l)%4:item===4?f.loot:0)
  }
  let pool=[...road].filter(i=>!taken.has(i)&&!intro.includes(i)&&posts.every(j=>dist(i,j)>6)&&dist(start,i)>10&&dist(boss,i)>6).sort((a,b)=>dice(X(a),Y(a),seed)-dice(X(b),Y(b),seed));
- let count=Math.min(100,35+Math.floor(l*.8)*5);
+ let count=Math.min(100,45+Math.floor(l*.8)*5);
  function guard(i,sep){
   if(i==null||taken.has(i)||f.points.slice(6).some(p=>dist(i,idx(p))<sep))return;
   f.points.push([...xy(i),(f.points.length+seed)%3]);taken.add(i)
@@ -1312,7 +1312,7 @@ function campaignInit(){
 function savedState(){
  const snapshot=localStorage.getItem(key);
  if(snapshot)return JSON.parse(snapshot);
- let old=localStorage.getItem('vanthap-offline-lord-v9')||localStorage.getItem('vanthap-offline-lord-v8')||localStorage.getItem('vanthap-offline-lord-v7')||localStorage.getItem('vanthap-offline-lord-v6');
+ let old=localStorage.getItem('vanthap-offline-lord-v10')||localStorage.getItem('vanthap-offline-lord-v9')||localStorage.getItem('vanthap-offline-lord-v8')||localStorage.getItem('vanthap-offline-lord-v7')||localStorage.getItem('vanthap-offline-lord-v6');
  if(!old)return null;
  let v=JSON.parse(old);if(v.run||v.choice||v.night||v.siege)return null;
  return validateSave(v)
@@ -3011,7 +3011,7 @@ function epilogue(){
 }
 
 let timer,audioCtx,storageOK=true;
-const key='vanthap-offline-lord-v10';
+const key='vanthap-offline-lord-v11';
 function save(){try{localStorage.setItem(key,JSON.stringify(S));storageOK=true}catch{storageOK=false}}
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(timer);timer=setTimeout(()=>$('toast').style.display='none',2800)}
 function tone(freq){if(!sound)return;try{audioCtx=audioCtx||new AudioContext();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.value=.045;g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.32);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.33)}catch{}}
@@ -3302,7 +3302,7 @@ function validate(db){expandOld(db);
  valid(db.heroes.every(h=>(h.tier===3)===!!h.job),'Bậc dân sự cần chọn nghề dân sự và ngược lại.');
  return db
 }
-function validateSave(s){
+function validateSave(s,reinforce=true){
  migrateRoutes(s.db,s);migrateGear(s);let db=validate(s.db),id=i=>num(i,0,db.heroes.length-1);
  if(s.citizens!=null)valid(num(s.citizens,0,1000000));
  if(s.applicants){let list=s.applicants.ids;valid(Array.isArray(list)&&list.length<=10&&new Set(list).size===list.length&&list.every(id))}
@@ -3311,6 +3311,16 @@ function validateSave(s){
  valid(num(s.campLevel,0,3));
  for(let u of s.crew||[]){valid(num(u.endurance,0,5)&&num(u.tonics,0,3));u.stamina??=100}
  if(!s.expeditionRev){const legacySeeds=[4,6,8,13,24,19,28,31,39,45];if(db.floors.length===10&&db.floors.every((f,i)=>f.name===sample.floors[i]?.name&&f.seed===legacySeeds[i]&&f.points.length<30&&!f.extras.some(p=>p[2]===11||p[2]===12)))db.floors.forEach((f,i)=>generate(f,f.seed||legacySeeds[i],i));s.expeditionRev=2}
+ // Append guards only on unchanged campaign layouts. Preserve all old point IDs.
+ if(reinforce){
+  const original=[1187615302,688475793,3022831841,1640889406,3453584452,4222514180,211326449,3412943388,155867496,4241011544];
+  db.floors.forEach((f,l)=>{
+   const ref=sample.floors[l];
+   if(ref&&f.seed===ref.seed&&f.points.length+10===ref.points.length&&terrainSig(f)===original[l]){
+    for(const [x,y,id] of ref.points.slice(-10))f.points.push([x,y,id%db.monsters.length])
+   }
+  })
+ }
  valid(s.run===null&&num(s.level,0,db.floors.length-1)&&num(s.tactic,0,3)&&['day','gold','gem','food','shortage','cleared'].every(k=>num(s[k]))&&typeof s.over==='string'&&typeof s.won==='boolean'&&typeof s.quest==='boolean');
  valid(Array.isArray(s.crew)&&s.crew.length===db.heroes.length&&s.crew.every((u,i)=>u.id===i&&typeof u.work==="boolean"&&num(u.tier,db.heroes[i].tier,db.heroes[i].job?3:2)&&u.lv>=1&&u.lv<=[3,5,Infinity,1][u.tier]&&['owned','dead'].every(k=>typeof u[k]==='boolean')&&['life','lv','wp','xp','loy'].every(k=>num(u[k]))&&num(u.stamina,0,staminaCap(u))&&u.loy<=100&&u.xp<100));
  valid(num(s.arenaUsed,0,3)&&num(s.arenaWins)&&(s.ruler===-1||id(s.ruler)&&db.heroes[s.ruler].lord&&s.crew[s.ruler].owned&&(!s.crew[s.ruler].dead||s.over)));
@@ -3330,7 +3340,7 @@ function download(name,obj,html=false){
 function settings(){
  modal('Cài đặt và dữ liệu','<div class="col"><div class="spread">'+btn('Âm thanh · '+(sound?'Bật':'Tắt'),'sound=!sound;settings()')+btn('Hướng dẫn','help()')+'</div><div class="card col"><h3>Tiến trình</h3><p class="muted">'+(storageOK?'Bản lãnh chúa V10 tự lưu riêng trên trình duyệt này. Hỗ trợ bản lưu V10, V9, V8, V7, V6, V5, V4 gốc và chiến dịch V3 gốc giữa hai trận.':'Không thể tự lưu. Hãy tải bản sao về máy.')+' Hoàn tất hoặc rút khỏi trận trước khi xuất tiến trình.</p><div class="wrap">'+btn('Xuất tiến trình','backup()','',!!S.run)+btn('Nhập JSON','pickFile()','',!!S.run)+(fiveSave()?btn('Chuyển bản V5','offerFive()','',!!S.run):'')+(fourSave()?btn('Chuyển bản V4','offerFour()','',!!S.run):'')+(oldSave()?btn('Chuyển bản V3','offerThree()','',!!S.run):'')+btn('Chơi lại','confirmReset()','danger')+'</div></div><div class="card col"><h3>Quản trị game</h3><p>Chỉnh bản đồ, nhân vật, quái, vật phẩm và nhiệm vụ trên thiết bị này.</p>'+btn(ico('settings')+' Mở quản trị','adminOpen()','main',!!S.run)+btn('Xuất dữ liệu mẫu JSON','exportSample()')+'</div>'+btn('Lưu thêm một bản HTML','offline()')+'</div>','narrow','settings')
 }
-function backup(){if(!S.run)download('van-thap-ngay-'+S.day+'.json',{version:10,save:S})}
+function backup(){if(!S.run)download('van-thap-ngay-'+S.day+'.json',{version:11,save:S})}
 function offline(){download('van-thap.html',ORIGINAL,true)}
 function exportSample(){download('van-thap-mau.json',sample)}
 function pickFile(){$('file').value='';$('file').click()}
@@ -3341,8 +3351,8 @@ $('file').onchange=async e=>{
   if(d.version===3&&d.save)return offerThree(d.save);
   if(d.version===4&&d.save)return offerFour(d.save);
   if(d.version===5&&d.save){d.save=fromFive(d.save);d.version=6}
-  if(![6,7,8,9,10].includes(d.version)&&d.save)throw Error('Hỗ trợ bản lưu V3 tới V10 giữa hai trận.');
-  if([6,7,8,9,10].includes(d.version)&&d.save){loaded=validateSave(d.save);modal('Khôi phục ngày '+loaded.day+'?','<div class="col"><p>Tiến trình hiện có sẽ bị thay bằng bản lưu này.</p>'+btn('Xuất bản hiện tại','backup()')+btn('Khôi phục','installGame(loaded)','main')+'</div>','narrow')}
+  if(![6,7,8,9,10,11].includes(d.version)&&d.save)throw Error('Hỗ trợ bản lưu V3 tới V11 giữa hai trận.');
+  if([6,7,8,9,10,11].includes(d.version)&&d.save){loaded=validateSave(d.save,d.version<11);modal('Khôi phục ngày '+loaded.day+'?','<div class="col"><p>Tiến trình hiện có sẽ bị thay bằng bản lưu này.</p>'+btn('Xuất bản hiện tại','backup()')+btn('Khôi phục','installGame(loaded)','main')+'</div>','narrow')}
   else{if(d?.heroes?.length===110&&d.heroes.every(h=>h.metal===undefined)){
    d.heroes.forEach(h=>h.metal=0);d.heroes.push(...clone(sample.heroes.slice(110)))
   }draft=validate(d);section=record=point=0;admin();toast('Đã nhập bản nháp. Chọn Áp dụng để bắt đầu.') }
@@ -3391,7 +3401,7 @@ function applyDraft(){
 
 // Migration stays opt-in, preserving the old slot.
 function oldSave(){
- try{return JSON.parse(localStorage.getItem(key.replace(/10$/,'3')))}catch{return null}
+ try{return JSON.parse(localStorage.getItem(key.replace(/11$/,'3')))}catch{return null}
 }
 function fromThree(s){
  valid(s&&!s.run&&!s.choice,'Chỉ chuyển được bản lưu V3 ở giữa hai trận.');
@@ -3414,7 +3424,7 @@ function offerThree(s=oldSave()){
  }catch(e){toast(e.message)}
 }
 function fourSave(){
- try{return JSON.parse(localStorage.getItem(key.replace(/10$/,'4')))}catch{return null}
+ try{return JSON.parse(localStorage.getItem(key.replace(/11$/,'4')))}catch{return null}
 }
 function fromFour(s){
  valid(s&&!s.run&&!s.choice,'Chọn bản lưu giữa hai trận.');
@@ -3437,7 +3447,7 @@ function offerFour(s=fourSave()){
  }catch(e){toast(e.message)}
 }
 function fiveSave(){
- try{return JSON.parse(localStorage.getItem(key.replace(/10$/,'5')))}catch{return null}
+ try{return JSON.parse(localStorage.getItem(key.replace(/11$/,'5')))}catch{return null}
 }
 function fromFive(s){
  valid(s?.db?.heroes&&!s.run&&!s.choice,'Chọn bản lưu V5 giữa hai trận.');
