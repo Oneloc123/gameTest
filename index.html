@@ -1884,7 +1884,7 @@ function raidWave(){
  if(r.wave<3){r.wave++;S.raidState=r;modal('Tập kích lãnh địa · Đợt '+r.wave+'/3','<div class="col"><p>Đợt trước đã bị đẩy lùi. Thiệt hại tài nguyên: '+loss+' đơn vị quy đổi.</p><p>'+(wall?'Cung thủ trên tường tiếp tục bắn yểm trợ.':'Không có cung thủ trên tường thành.')+'</p>'+btn('Phòng thủ đợt '+r.wave,'raidWave()','main')+'</div>','narrow','raid-defense')}
  else{delete S.raidState;log('Đã phòng thủ xong 3 đợt tập kích.');refresh();modal('Phòng thủ thành công','<div class="col"><p>Đã kết thúc 3 đợt tấn công. Tổn thất quy đổi: '+r.losses+'. '+(wall?'Tường thành và cung thủ đã giảm thiệt hại.':'Xây tường thành để tăng khả năng phòng thủ lần sau.')+'</p>'+btn('Tiếp tục','closePanel();refresh()','main')+'</div>','narrow')}
 }
-function fortify()
+function fortify(){
  if(!idle()||S.base[6]||!pay(costs[6],gems[6]))return;
  S.base[6]=1;placing=-1;log('Hoàn thành tường thành bao quanh lãnh địa.');closePanel();overview();refresh();toast('Đã dựng tường thành · Giảm 30% tổn thất')
 }
