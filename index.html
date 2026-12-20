@@ -204,36 +204,36 @@ logo:'<g fill="#ecc579"><path d="M12 .4 15 7l-1.5-.5V17L12 20l-1.5-3V6.5L9 7ZM6 
 compass:'<circle cx="12" cy="12" r="9" fill="#0c1a2bec" stroke="#d1ac6d" stroke-width=".5"/><path d="M12 0l2 10 10 2-10 2-2 10-2-10-10-2 10-2Z" fill="#edc485"/><path d="m12 12 5 5-5-2-5 2 2-5-2-5 5 2 5-2Z" fill="#ebce9a"/><path fill="#bf4236" d="m12 1 2 11h-4Z"/><path d="M12 12h2l-2 10Z" fill="#94703b"/><circle cx="12" cy="12" r="1.5" fill="#222435" stroke="#ffe7a8" stroke-width=".6"/>'
 };
 function ico(n){return '<svg aria-hidden="true" viewBox="0 0 24 24">'+(art[n]||'<path d="'+paths[n]+'" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/>')+'</svg>'}
-const roles=['Hộ vệ','Xạ thủ','Trị liệu','Pháp sư','Cuồng chiến','Sát thủ','Nhạc công'],rIcon=['shield','bow','heal','star','swords','swords','music'],skills=['Đỡ đòn và khiêu khích địch.','Bắn xa, ưu tiên địch ít máu.','Hồi máu cho đồng đội yếu nhất.','Gây sát thương lan bằng lửa.','Đánh mạnh hơn khi bị thương.','Ám sát kẻ yếu, dễ phản bội khi bất mãn.','Đàn tăng sát thương toàn đội.'];
+const roles=['Hộ vệ','Xạ thủ','Trị liệu','Pháp sư','Cuồng chiến','Sát thủ','Nhạc công'],rIcon=['shield','bow','heal','star','swords','swords','music'],skills=['Đỡ đòn và khiêu khích địch.','Bắn xa, ưu tiên địch ít máu.','Tăng hiệu quả hồi sức của đội khi nghỉ ngơi.','Gây sát thương lan bằng lửa.','Đánh mạnh hơn khi bị thương.','Ám sát kẻ yếu, dễ phản bội khi bất mãn.','Đàn tăng sát thương toàn đội.'];
 const tactics=['Cân bằng','Đột kích boss','Quét sạch','Thám hiểm'],plans=['Đi theo đường mòn, ưu tiên điểm tiếp tế và địch trong tầm.','Tiến nhanh về đông bắc, chỉ đánh kẻ cản đường.','Diệt hết lính gác để qua tầng mà không cần hạ boss. Bạn sẽ không nhận vàng của boss.','Tìm địa vật, đồ tiếp tế và hầm ngục. Dễ hao lương.'];
 const sample={
 heroes:[
 ['Kael',0,185,24,70,65,83,80,92,62,89,0],['Lyra',1,108,31,81,96,70,89,76,58,85,0],['Elara',2,117,15,95,80,86,72,90,72,96,0],['Nyx',3,99,38,92,88,74,79,65,60,78,0],['Borin',4,172,32,51,64,57,90,82,61,71,200],['Riven',5,118,47,80,84,59,98,53,66,38,180],['Mira',6,124,21,88,82,94,71,88,65,93,230],['Orin',3,125,47,98,85,89,69,78,96,90,350],['Ren',4,185,42,71,72,78,95,87,85,82,360]
 ].map(([name,role,hp,atk,intel,sight,plan,decide,will,exp,loyal,cost],face)=>({name,role,hp,atk,intel,sight,plan,decide,will,exp,loyal,cost,face})),
 monsters:[['Sói xám',96,15,20],['Yêu tinh',132,19,28],['Kỵ sĩ đen',185,24,40],['Vua Tro Tàn',520,32,230],['Chúa Quỷ Phong',850,46,325],['Nữ hoàng Băng',1450,60,500]].map(([name,hp,atk,gold])=>({name,hp,atk,gold})),
-items:[['Bình sinh lực',0,65,40],['Túi lương khô',1,18,38],['Huy hiệu danh dự',2,18,54],['Đá cường hóa',3,3,76],['Cổ vật bạc',4,0,130]].map(([name,type,value,price])=>({name,type,value,price})),
+items:[['Bình thể lực',0,65,40],['Túi lương khô',1,18,38],['Huy hiệu danh dự',2,18,54],['Đá cường hóa',3,3,76],['Cổ vật bạc',4,0,130]].map(([name,type,value,price])=>({name,type,value,price})),
 floors:[
 {name:'Thung lũng Bình Minh',skin:0,scale:100,story:'Ngọn lửa trên Vân Tháp đã tắt. Vua Tro Tàn giữ mảnh ấn đầu tiên sau cây cầu đá.',npc:'Trưởng làng An',quest:'Sói đã chặn con đường tiếp tế. Hãy diệt ít nhất hai lính gác để mở đường cho dân làng.',need:2,reward:105,boss:3,loot:0,points:[[24,66],[30,36],[82,27],[80,72],[39,42],[49,56],[36,58,0],[62,57,1],[72,45,0],[65,72,1]]},
 {name:'Ải Phong Đỏ',skin:1,scale:135,story:'Mảnh ấn dẫn đường đến thung lũng lá phong. Quân của Chúa Quỷ Phong đã chiếm ngôi đền phía đông.',npc:'Thợ rèn Jin',quest:'Hạ ba tên lính canh. Ta sẽ chia cho các bạn tiền bán quặng mùa thu.',need:3,reward:155,boss:4,loot:3,points:[[26,73],[24,34],[84,28],[85,68],[38,37],[50,49],[34,53,1],[61,49,2],[75,42,1],[69,63,2],[32,41,0]]},
 {name:'Đỉnh Băng Vĩnh Cửu',skin:2,scale:165,story:'Nữ hoàng Băng giữ mảnh ấn cuối. Ghép lại ba mảnh và ngọn lửa dẫn đường sẽ trở về với Vân Tháp.',npc:'Người giữ lửa',quest:'Hãy tiêu diệt bốn lính canh, giải thoát linh hồn của đồng đội ta.',need:4,reward:235,boss:5,loot:4,points:[[27,71],[22,33],[81,28],[80,72],[34,39],[50,48],[37,54,2],[61,54,2],[71,42,2],[68,69,1],[36,41,1],[76,52,0]]}
 ]};
-const effectNames=['Hồi máu','Thêm lương thực','Tăng trung thành','Tăng tinh thạch','Chỉ để bán'],buildings=['Thương hội','Lò rèn','Nông trại','Trạm xá','Học viện','Mỏ đá','Tường thành','Công hội','Nhà ở'],benefits=['Mở mua bán. Mỗi cấp giảm 8% giá mua.','Mở rèn vũ khí. Mỗi cấp cho phép rèn thêm 2 bậc.','Sản xuất 10 lương thực mỗi cấp mỗi ngày.','Mỗi ngày đủ ăn hồi thêm 12 HP mỗi cấp.','Mở huấn luyện. Tăng kinh nghiệm thực chiến 10% mỗi cấp.','Mỗi ngày khai thác 4 tinh thạch mỗi cấp.','Bao quanh toàn lãnh địa. Mỗi cấp giảm 30% thiệt hại khi bị tập kích.','Mỗi cấp tăng 6 điểm phần trăm cơ hội làm nhiệm vụ và mở thêm hầm ngục. Cấp 2 thêm một lượt phái đi mỗi ngày.','Mỗi cấp thêm 4 chỗ. Có thể xây nhiều nhà để tuyển thêm người.'];
-function newGame(db){return openGuild({db,ruler:-1,arenaUsed:0,arenaWins:0,day:1,gold:650,food:132,gem:34,pack:60,trust:60,relation:20,tax:0,policies:[],choice:null,decisions:[],doom:48,taught:false,route:0,visits:[0,0,0],recon:0,places:[],bonds:[100,15,15,15,15,15,15],allies:Array(7).fill(false),envoys:Array(7).fill(0),deeds:Array(7).fill(0),oath:0,verdict:[0,0],scout:0,valor:0,edict:0,site:0,level:0,tactic:0,crew:db.heroes.map((h,i)=>({id:i,tier:h.tier,work:false,blade:-1,armor:-1,owned:!h.metal&&!h.lord&&!h.cost,life:h.hp+(h.tier===2?20:0),loy:h.loyal,lv:1,wp:0,xp:0,dead:false})),team:db.heroes.map((h,i)=>!h.metal&&!h.lord&&!h.cost&&!h.job?i:-1).filter(i=>i>=0).slice(0,2),spots:[0,1,2,3,4],bag:db.items.map((it,i)=>i===0?2:i===1?1:0),base:Array(9).fill(0),logs:['Tôi nhận ấn lãnh chúa và chìa khóa Đại điện.'],quest:false,cleared:0,shortage:0,run:null,over:'',won:false})}
+const effectNames=['Hồi thể lực','Thêm lương thực','Tăng trung thành','Tăng tinh thạch','Chỉ để bán'],buildings=['Thương hội','Lò rèn','Nông trại','Trạm xá','Học viện','Mỏ đá','Tường thành','Công hội','Nhà ở'],benefits=['Mở mua bán. Mỗi cấp giảm 8% giá mua.','Mở rèn vũ khí. Mỗi cấp cho phép rèn thêm 2 bậc.','Sản xuất 10 lương thực mỗi cấp mỗi ngày.','Mỗi lần nghỉ ở lãnh địa, thể lực hồi thêm 10 mỗi cấp.','Mở huấn luyện. Tăng kinh nghiệm thực chiến 10% mỗi cấp.','Mỗi ngày khai thác 4 tinh thạch mỗi cấp.','Bao quanh toàn lãnh địa. Mỗi cấp giảm 30% thiệt hại khi bị tập kích.','Mỗi cấp tăng 6 điểm phần trăm cơ hội làm nhiệm vụ và mở thêm hầm ngục. Cấp 2 thêm một lượt phái đi mỗi ngày.','Mỗi cấp thêm 4 chỗ. Có thể xây nhiều nhà để tuyển thêm người.'];
+function newGame(db){return openGuild({db,ruler:-1,arenaUsed:0,arenaWins:0,day:1,gold:650,food:132,gem:34,pack:60,trust:60,relation:20,tax:0,policies:[],choice:null,decisions:[],doom:48,taught:false,route:0,visits:[0,0,0],recon:0,places:[],bonds:[100,15,15,15,15,15,15],allies:Array(7).fill(false),envoys:Array(7).fill(0),deeds:Array(7).fill(0),oath:0,verdict:[0,0],scout:0,valor:0,edict:0,site:0,level:0,expeditionRev:2,tactic:0,crew:db.heroes.map((h,i)=>({id:i,tier:h.tier,work:false,blade:-1,armor:-1,owned:!h.metal&&!h.lord&&!h.cost,life:h.hp+(h.tier===2?20:0),stamina:100,loy:h.loyal,lv:1,wp:0,xp:0,dead:false})),team:db.heroes.map((h,i)=>!h.metal&&!h.lord&&!h.cost&&!h.job?i:-1).filter(i=>i>=0).slice(0,2),spots:[0,1,2,3,4],bag:db.items.map((it,i)=>i===0?2:i===1?1:0),base:Array(9).fill(0),logs:['Tôi nhận ấn lãnh chúa và chìa khóa Đại điện.'],quest:false,cleared:0,shortage:0,run:null,over:'',won:false})}
 let S=null,speed=1,paused=false,selected=-1,dialog='',sound=true;
 const hero=i=>S.crew[i]?.roll?{...S.db.heroes[i],...S.crew[i].roll}:S.db.heroes[i],unit=i=>S.crew[i],alive=()=>S.crew.filter(u=>u.owned&&!u.dead),floor=()=>S.run?.arena?.map||S.run?.cave||cavePreview||S.db.floors[S.level],maxhp=i=>hero(i).hp+(unit(i).lv-1)*20+(artAt(i,1)?20:0),attack=i=>Math.round((reign(1)?1.1:1)*(hero(i).atk+gearStat(i,"blade")+unit(i).wp*6+(unit(i).lv-1)*5)*(gift(i)?[1,1,1,1.25,1.2,1,1][hero(i).role]:1));
 const wages=()=>ledger().wage+ledger().upkeep,rations=()=>S.pack,daily=()=>alive().reduce((v,u)=>v+ration(u.id),0),worth=i=>Math.round((attack(i)*4+unit(i).life)*(.6+unit(i).loy/200)),power=()=>S.team.reduce((v,i)=>v+worth(i),0);
 function price(i){return Math.ceil(S.db.items[i].price*(1-.08*S.base[0]))}
 function log(t){S.logs.unshift('Ngày '+S.day+' · '+t);S.logs.length=Math.min(120,S.logs.length)}
 function changes(i,d){let u=unit(i);u.loy=cap(u.loy+d,0,100)}
-function earn(i,n){let u=unit(i);if(u.lv>=limit(i))return;u.xp+=bonusXp(n);while(u.xp>=100&&u.lv<limit(i)){u.xp-=100;u.lv++;if(u.lv===limit(i))u.xp=0;u.life+=20;log(hero(i).name+' lên cấp '+u.lv)}}
-function heal(i,n){let u=unit(i);if(!u.dead)u.life=Math.min(maxhp(i),u.life+n)}
+function earn(i,n){let u=unit(i);if(u.lv>=limit(i))return;u.xp+=bonusXp(n);while(u.xp>=100&&u.lv<limit(i)){u.xp-=100;u.lv++;if(u.lv===limit(i))u.xp=0;log(hero(i).name+' lên cấp '+u.lv)}}
+function heal(i,n){let u=unit(i);if(!u.dead&&S.restingNow)u.life=Math.min(maxhp(i),u.life+n)}
 function death(i,msg){let u=unit(i);u.life=0;u.dead=true;u.fell=S.day;if(ruler(i)){S.won=false;S.over="Lãnh chúa "+hero(i).name+" đã hy sinh "+msg+". Triều đại kết thúc."}log(hero(i).name+' đã hy sinh '+msg+'.')}
 function checkEnd(){S.team=S.team.filter(i=>unit(i).owned&&!unit(i).dead);if(S.ruler>=0&&unit(S.ruler).dead)return;if(S.trust<=0)S.over='Dân nổi dậy và lật đổ hội đồng.';else if(S.day>S.doom&&!S.won)S.over='Đêm dài đã nuốt chửng Vân Tháp.';else if(!fighters().length)S.over='Vân Lĩnh không còn ai có thể cầm vũ khí.';else if(S.shortage>=3)S.over='Lãnh địa đã thiếu lương hoặc tiền công ba ngày liên tiếp.';else if(fighters().every(u=>u.loy<10))S.over='Toàn đội đã mất niềm tin vào bạn.'}
 function day(){
  let d=ledger();S.day++;S.arenaUsed=0;[S.gold,S.food,S.gem]=d.end;S.trust=d.trust;
  if(d.raid)log('Tập kích! Mất '+d.lost[0]+' vàng và '+d.lost[1]+' lương.');
  S.shortage=d.lack?S.shortage+1:0;
- for(let u of alive()){changes(u.id,d.lack?-25:S.tax>40?-5:1);if(!d.lack){if(!busy(u.id))heal(u.id,recovery())}else{u.life-=18;if(u.life<=0)death(u.id,'vì thiếu tiếp tế')}}
+ for(let u of alive()){changes(u.id,d.lack?-25:S.tax>40?-5:1);if(d.lack){u.life-=18;if(u.life<=0)death(u.id,'vì thiếu tiếp tế')}}
  log('Chi phí · '+d.out.join(' / ')+' (vàng, lương, tinh thạch). '+(d.lack?'Thiếu tiếp tế! −25 trung thành và −18 HP ('+S.shortage+'/3).':'Đã quyết toán.'));checkEnd()
 }
 
@@ -266,7 +266,7 @@ const incidents=[
  ['Người mang thư','Một kỵ sĩ cần vật tư để mang thư cầu viện về biên giới.','Cấp ngựa',{gold:-46,relation:9},'Nhờ chuyển tin',{trust:3}],
  ['Đá thiên thạch','Viên đá đỏ còn nóng. Thợ rèn có thể tôi vũ khí cho cả đoàn.','Tôi thép',{gem:-4,boost:18},'Thu thập mảnh vỡ',{gem:4}]
 ];
-const effectText={gold:'vàng',food:'lương hành quân',trust:'dân tâm',relation:'uy tín',loy:'trung thành',gem:'thạch',heal:'HP',xp:'XP',scout:'tầm nhìn trận này',boost:'% công trận này'};
+const effectText={gold:'vàng',food:'lương hành quân',trust:'dân tâm',relation:'uy tín',loy:'trung thành',gem:'thạch',heal:'thể lực',xp:'XP',scout:'tầm nhìn trận này',boost:'% công trận này'};
 function describeDelta(obj){return Object.entries(obj).map(([k,v])=>(v>0?'+':'')+v+' '+effectText[k]).join(' · ')}
 function allowDelta(obj){return Object.entries(obj).every(([k,v])=>v>=0||k==='loy'||(k==='food'?S.run.food:S[k])>=-v)}
 function encounter(id){
@@ -279,14 +279,14 @@ function resolveEvent(j){
  for(let [k,v] of Object.entries(d)){
   if(k==='food')r.food+=v;
   else if(k==='boost'||k==='scout')r[k]=(r[k]||0)+v;
-  else if(['loy','heal','xp'].includes(k))for(let a of members())({loy:changes,heal,xp:earn})[k](a.id,v);
+  else if(k==='heal')for(let a of members())unit(a.id).stamina=Math.min(100,(unit(a.id).stamina??100)+v); else if(['loy','xp'].includes(k))for(let a of members())({loy:changes,xp:earn})[k](a.id,v);
   else S[k]=cap(S[k]+v,k==='trust'?1:0,k==='trust'||k==='relation'?100:9999999)
  }
  say(e[0]+' · '+(j===2?'Đi tiếp':e[2+j*2]+' · '+describeDelta(d)));S.choice=null;closePanel();updateSight();refresh()
 }
 
 const N=80,area=N*N,at=(x,y)=>y*N+x,X=i=>i%N,Y=i=>Math.floor(i/N),within=(x,y)=>x>=0&&y>=0&&x<N&&y<N,dist=(a,b)=>Math.hypot(X(a)-X(b),Y(a)-Y(b));
-const kinds=['Biển','Đồng cỏ','Rừng','Núi','Sông','Cầu','Đường'],poi=['Xuất phát','Làng','Boss','Hầm ngục','Rương','Cầu','Lính','Bẫy','Tiếp tế','Sự kiện','Tháp canh'];
+const kinds=['Biển','Đồng cỏ','Rừng','Núi','Sông','Cầu','Đường'],poi=['Xuất phát','Làng','Boss','Hầm ngục','Rương','Cầu','Lính','Bẫy','Tiếp tế','Sự kiện','Tháp canh','Điểm nghỉ','Thú rừng'];
 function dice(x,y,s=0){let v=Math.imul(x+16823,374761393)^Math.imul(668265263,y+21317)^Math.imul(461773,s+47);v=Math.imul(v^v>>>13,1274126177);return ((v^v>>>16)>>>0)/4294967296}
 const walk=(g,i)=>i>=0&&i<area&&![0,3,4].includes(g.t[i]),stepOK=(g,a,b)=>walk(g,b)&&Math.abs(g.h[a]-g.h[b])<=3;
 function adj(i){let x=X(i),y=Y(i),out=[];if(x)out.push(i-1);if(x<N-1)out.push(i+1);if(y)out.push(i-N);if(y<N-1)out.push(i+N);return out}
@@ -319,24 +319,23 @@ function townLand(){
  return g
 }
 const estate=townLand();
-function generate(f,seed){
- let g=mainland(seed),l=Math.max(0,sample.floors.indexOf(f)),dy=seed%7-3,n=24+seed%5,s=52+seed%6,mid=37+seed%4;
+function generate(f,seed,floorIndex=sample.floors.indexOf(f)){
+ let g=mainland(seed),l=Math.max(0,floorIndex),dy=seed%7-3,n=24+seed%5,s=52+seed%6,mid=37+seed%4;
+ const stretch=([x,y,...rest])=>[Math.max(2,Math.min(77,Math.round(40+(x-40)*1.5))),Math.max(2,Math.min(77,Math.round(40+(y-40)*2))),...rest];
  let A=[12,54],B=[21,48],C=[30,mid],D=[49,mid],E=[58,32],F=[66,23],north=[30,n],south=[32,s];
- const P=([x,y,...rest])=>[x,y+dy,...rest];
- let roads=[
- [A,[18,54],B,[26,48],C,D,[53,32],E,[58,27],F],
- [B,[21,35],[26,n],north,[50,n],[55,23],F],
- [[18,54],[23,s+3],south,[49,s],[57,47],[61,40],E],
- [north,[30,32],C,[34,45],south],[[50,n],D,[52,45],[49,s]],[[26,48],[34,45]],[[52,45],[61,40]],[[55,23],E]
- ];
+ const P=([x,y,...rest])=>stretch([x,y+dy,...rest]);
+ let roads=[[A,[18,54],B,[26,48],C,D,[53,32],E,[58,27],F],[B,[21,35],[26,n],north,[50,n],[55,23],F],[[18,54],[23,s+3],south,[49,s],[57,47],[61,40],E],[north,[30,32],C,[34,45],south],[[50,n],D,[52,45],[49,s]],[[26,48],[34,45]],[[52,45],[61,40]],[[55,23],E]];
  let routeset=new Set();
- function carve(x,y){
-  let i=at(x,y+dy);g.t[i]=[4,5].includes(g.t[i])?5:6;g.h[i]=2;routeset.add(i)
+ function carve(x,y){let i=at(x,y);if(i<0||i>=area)return;g.t[i]=[4,5].includes(g.t[i])?5:6;g.h[i]=2;routeset.add(i)}
+ for(let road of roads)for(let j=1;j<road.length;j++){let [x,y]=P(road[j-1]),[u,v]=P(road[j]),steps=Math.max(1,Math.abs(u-x),Math.abs(v-y));for(let d=0;d<=steps;d++){let a=Math.round(x+(u-x)*d/steps),b=Math.round(y+(v-y)*d/steps);carve(a,b);if(a!==u&&b!==v)carve(Math.min(77,a+1),b)}}
+ const routeCore=[...routeset],routeCoreSet=new Set(routeCore);
+ for(let i of routeCore)for(let dx=-2;dx<=2;dx++)for(let dy2=-2;dy2<=2;dy2++){
+  if(Math.abs(dx)+Math.abs(dy2)>2)continue;
+  let xx=X(i)+dx,yy=Y(i)+dy2;if(!within(xx,yy))continue;
+  let j=at(xx,yy);if(routeCoreSet.has(j)||[0,3,4].includes(g.t[j]))continue;
+  g.t[j]=1;g.h[j]=2;routeset.add(j)
  }
- for(let road of roads)for(let j=1;j<road.length;j++){
-  let [x,y]=road[j-1],[u,v]=road[j],L=Math.abs(u-x)+Math.abs(v-y);
-  for(let d=0;d<=L;d++){let a=Math.round(x+(u-x)*d/L),b=Math.round(y+(v-y)*d/L);carve(a,b);if(a!==u&&b!==v)carve(a+1,b)}
- }
+
  let guards=[[21,50],[29,mid+2],[46,mid],[55,32],[62,25],[27,n],[54,s-3],[51,n],[33,46],[58,43],[32,s],[31,32],[60,28],[26,48]].slice(0,7+Math.floor(l*.8));
  f.points=[...[A,B,F,[57,47],[49,n],[40,mid]].map(P),...guards.map(([x,y],j)=>P([x,y,(j+seed)%3]))];
  let traps=[[19,52],[24,48],[30,mid+1],[39,mid],[53,32],[58,29],[64,24],[34,n],[55,25],[40,s],[55,48],[30,31]];
@@ -346,14 +345,19 @@ function generate(f,seed){
  for(let [x,y] of [[25,48],[37,n],[51,mid],[25,s+2],[48,s],[58,45]])f.extras.push(P([x,y,8,0]));
  for(let [x,y] of [[29,n],[50,mid],[59,42]])f.extras.push(P([x,y,10,0]));
  for(let [x,y] of [[33,45],[53,24],[49,s-1]])f.extras.push(P([x,y,4,f.loot]));
- for(let [x,y] of [...f.points,...f.extras])for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){
-  let i=at(x+a,y+b);if(routeset.has(i)||g.t[i]===4&&(a||b))continue;
-  g.t[i]=g.t[i]===4?5:1;g.h[i]=2
- }
- for(let i of routeset)if(g.t[i]===5&&Y(i)===mid+dy){f.points[5]=[X(i),Y(i)];break}
+ for(let [x,y] of [[18,43],[26,55],[36,34],[44,27],[54,44],[63,37]])f.extras.push(P([x,y,11,0]));
+ for(let [x,y] of [[20,42],[27,43],[35,mid+5],[42,mid-5],[52,38],[64,48],[36,s-5],[47,n+5]])f.extras.push(P([x,y,12,0]));
+ const occupiedPoints=new Set(f.points.map(p=>at(p[0],p[1]))),claimedExtras=new Set(),relocation=[...routeset].filter(i=>walk(g,i)).sort((a,b)=>dice(X(a),Y(a),seed+193)-dice(X(b),Y(b),seed+193));
+ for(let p of f.extras){let cell=idx(p);if(occupiedPoints.has(cell)||claimedExtras.has(cell)){let next=relocation.find(i=>!occupiedPoints.has(i)&&!claimedExtras.has(i));if(next!==undefined){p[0]=X(next);p[1]=Y(next);cell=next}}claimedExtras.add(cell)}
+ for(let [x,y] of [...f.points,...f.extras])for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){let px=x+a,py=y+b;if(px<0||py<0||px>=N||py>=N)continue;let i=at(px,py);if(routeset.has(i)||g.t[i]===4&&(a||b))continue;g.t[i]=g.t[i]===4?5:1;g.h[i]=2}
+ const baseGuardCount=f.points.length-6,targetGuardCount=Math.min(100,baseGuardCount*5),baseKinds=f.points.slice(6).map(p=>p[2]);
+ const occupied=new Set([...f.points,...f.extras].map(p=>at(p[0],p[1])));
+ const candidates=[...routeset].filter(i=>walk(g,i)&&!occupied.has(i)).sort((a,b)=>dice(X(a),Y(a),seed+91)-dice(X(b),Y(b),seed+91));
+ for(let i of candidates){if(f.points.length-6>=targetGuardCount)break;if(f.points.some(p=>dist(idx(p),i)<2.1)||f.extras.some(p=>dist(idx(p),i)<1.4))continue;f.points.push([X(i),Y(i),baseKinds[(f.points.length-6)%baseKinds.length]]);occupied.add(i)}
+ const bridgeY=stretch([40,mid+dy])[1];for(let i of routeset)if(g.t[i]===5&&Math.abs(Y(i)-bridgeY)<=1&&!f.points.some((p,j)=>j!==5&&idx(p)===i)&&!f.extras.some(p=>idx(p)===i)){f.points[5]=[X(i),Y(i)];break}
  f.land=g;f.seed=seed;return f
 }
-sample.floors.forEach((f,i)=>generate(f,[4,6,8,13,24,19,28,31,39,45][i]));
+sample.floors.forEach((f,i)=>generate(f,[4,6,8,13,24,19,28,31,39,45][i],i));
 function idx(p){return at(p[0],p[1])}
 function connected(f){
  let g=f.land,from=idx(f.points[0]),seen=new Set([from]),q=[from];
@@ -390,7 +394,7 @@ jobs=['Chiến đấu','Quan nội vụ','Nông dân','Thợ mỏ','Thủ thư',
 arms=['Khiên','Cung','Trượng','Pháp cầu','Kiếm','Song đao','Đàn','Thương','Chùy'],
 grades='FEDCBAS',talents=['Thiết giáp','Thiện xạ','Dược tâm','Hỏa ấn','Kiếm khí','Độc thủ','Cộng hưởng'],
 talentText=['Giảm 15% sát thương từ địch','Tầm bắn +1 ô','Thêm một lần trị liệu','Tăng 25% công','Tăng 20% công','Thêm 20% chí mạng','Chiến ca kéo dài thêm 8 nhịp'],
-unlocks=[[1,'Khí phách','+20 HP'],[3,'Mắt ưng','+1 ô tầm nhìn'],[5,'Huyết kiếm','Hồi 8 HP mỗi đòn trúng'],[7,'Phá giáp','+15% chí mạng'],[10,'Bất khuất','Giảm 20% sát thương từ địch']];
+unlocks=[[1,'Khí phách','+20 HP'],[3,'Mắt ưng','+1 ô tầm nhìn'],[5,'Huyết kiếm','Giảm thể lực tiêu hao'],[7,'Phá giáp','+15% chí mạng'],[10,'Bất khuất','Giảm 20% sát thương từ địch']];
 const extraNames=('Duy Khang|Hạ Vy|Trọng Sơn|Đình Phong|Yến Chi|Hoài Nam|Thiên Thanh|Vĩnh An|Minh Thư|Bình Nguyên|Cẩm Vân|Hải Đăng|Thiết Lâm|Thanh Tùng|Hồng Liên|Bảo Long|Tường Vi|Thế Kiệt|Quốc Vinh|Tuấn Kiệt|Thu Hà|Đức Lộc|Văn Khôi|Quỳnh Mai|Sơn Hải|Đông Quân|Lâm Phong|Xuân Bắc|Bích Ngọc|Arven|Selene|Fenn|Iris|Varek|Yuna|Galen|Sora|Darin|Asha|Thorin|Neris|Cyrus|Eira|Korin|Rhea|Marek|Neve|Volen|Freya|Rolan|Talia|Lục Văn|Lan Anh|Từ Bá|Tiểu Mẫn|Trần Hạ|Ngọc Tâm|Mộc Sinh|Phú Quý|Mộc Trà|Cao Thạch|Bùi Nham|Kim Oanh|Hà Tri|Liên Hương|Hữu Lễ|Trí Đức|Tố Uyên|Thái Hòa|Trương Nghị|Ngọc Cầm|Gia Bảo|Mỹ Dung|Thành Đạt|Lý Dân|Hoài Thu|Vạn Phúc|Cẩm Tú|Bá Lợi|Tôn Y|Hương Giang|Hoàng Minh|Tuyết Mai|Đại Búa|Hồng Diệp|Thạch Tùng|Mỹ Linh|Tấn Tài|Thanh Hà|Ngô Du|Như Ý').split('|');
 sample.heroes.forEach((h,i)=>Object.assign(h,{tier:2,job:0,faction:[3,4,1,2,3,5,4,6,5][i],weapon:h.role,skill:0,cost:[285,246,189,238,215,250,250,310,330][i]}));
 extraNames.forEach((name,n)=>{
@@ -516,12 +520,7 @@ const jobLimit=()=>2+Number(S.base[7]>=2),fee=i=>Math.ceil(hero(i).cost*.22),sta
 function guildRandom(g){
  g.seed=(Math.imul(g.seed,1664525)+1013904223)>>>0;return g.seed/4294967296
 }
-function refreshBoard(s){
- for(let u of s.crew)if(s.db.heroes[u.id].metal&&!u.owned&&!u.dead)u.life=Math.min(u.roll.hp+20*u.lv,u.life+25);
- let g=s.guild,pool=s.crew.filter(u=>s.db.heroes[u.id].metal&&!u.owned&&!u.dead).map(u=>u.id);
- for(let j=pool.length-1;j>0;j--){let n=Math.floor(guildRandom(g)*(j+1));[pool[j],pool[n]]=[pool[n],pool[j]]}
- g.board=pool.slice(0,10);g.used=0
-}
+function refreshBoard(s){let g=s.guild,pool=s.crew.filter(u=>s.db.heroes[u.id].metal&&!u.owned&&!u.dead).map(u=>u.id),probabilities=[.24,.25,.25,.20,.05,.01];g.board=[];while(g.board.length<5&&pool.length){let roll=guildRandom(g),sum=0,metal=6;for(let j=0;j<probabilities.length;j++){sum+=probabilities[j];if(roll<sum){metal=j+1;break}}let choices=pool.filter(i=>s.db.heroes[i].metal===metal);if(!choices.length)choices=pool;let chosen=choices[Math.floor(guildRandom(g)*choices.length)];g.board.push(chosen);pool.splice(pool.indexOf(chosen),1)}g.used=0}
 function openGuild(s){
  let g=s.guild={seed:(Date.now()^Math.floor(performance.now()*1000))>>>0,jobs:[],completed:0,clears:[0,0,0],tales:[]};
  for(let [i,h] of s.db.heroes.entries())if(h.metal){
@@ -603,7 +602,7 @@ function guild(tab=0){
  let html='<div class="col"><div class="spread wrap"><div class="wrap">'+tabs.map((n,k)=>btn(n,'guild('+k+')',k===tab?'chosen':'')).join('')+'</div><div class="wrap">'+money()+'</div></div>';
  if(tab<2){
   let ids=tab?staff.map(u=>u.id):g.board;
-  html+='<small>'+(tab?'Hủy hợp đồng ngày bất cứ lúc nào ở thành khi không làm nhiệm vụ. Phí ký không hoàn lại. Trang bị tự trả về kho.':'Mỗi ngày bốc thăm 10 người trong số các mạo hiểm giả còn tự do. Tối đa 5 hợp đồng, không cần nhà ở. Thuê một chuyến có hiệu lực đến khi người đó đi chinh phạt hoặc vào hầm ngục. Thuê dài hạn trả phí ký và công nhật mỗi cuối ngày.')+'</small><div class="grid hires">'+ids.map(i=>{
+  html+='<small>'+(tab?'Hủy hợp đồng ngày bất cứ lúc nào ở thành khi không làm nhiệm vụ. Phí ký không hoàn lại. Trang bị tự trả về kho.':'Mỗi ngày bốc thăm tối đa 5 người trong số các mạo hiểm giả còn tự do; hạng càng cao càng hiếm (Vàng 20%, Bạch kim 5%, Kim cương 1%). Tối đa 5 hợp đồng, không cần nhà ở. Thuê một chuyến có hiệu lực đến khi người đó đi chinh phạt hoặc vào hầm ngục. Thuê dài hạn trả phí ký và công nhật mỗi cuối ngày.')+'</small><div class="grid hires">'+ids.map(i=>{
    let h=hero(i),u=unit(i),off=u.dead||u.owned||staff.length>=5;
    return '<div class="card stack"><div class="row"><div class="portrait" style="background-image:url('+ASSET[3+h.face]+')"></div><div class="stack"><b class="metal m'+h.metal+'">'+stars(i)+' · Cấp '+u.lv+'</b><h3>'+esc(h.name)+'</h3><small>'+roles[h.role]+' · '+attack(i)+' công · '+u.life+' HP</small></div></div><small>Trí '+h.intel+' · Tầm nhìn '+h.sight+' · Chiến lược '+h.plan+' · Ý chí '+h.will+' · Quyết đoán '+h.decide+' · Kinh nghiệm '+h.exp+'</small>'+(u.owned?'<span class="gold">'+(u.contract===1?'Một chuyến':fee(i)+' vàng/ngày')+' · '+(busy(i)?'Đang đi nhiệm vụ':S.team.includes(i)?'Trong đội':'Dự bị')+'</span><div class="wrap">'+btn('Hồ sơ','detail('+i+')')+(u.contract===2?btn('Dừng thuê','releaseMerc('+i+')','danger',busy(i)):'')+'</div>':u.dead?'<small>Đã hy sinh</small>':btn('Một chuyến '+res('coin',h.cost),'signMerc('+i+',1)','',off||S.gold<h.cost)+btn('Dài hạn · Ký '+fee(i)+' + '+fee(i)+' vàng/ngày','signMerc('+i+',2)','chosen',off||S.gold<fee(i)))+'</div>'
   }).join('')+'</div>'+(!ids.length?'<p>Chưa có hợp đồng.</p>':'')
@@ -697,7 +696,7 @@ function rest(){if(idle()&&!S.night)turnPage('Chỉnh đốn lãnh địa')}
 function gatherAway(){return crewNames(S.guild.jobs.flatMap(j=>j.ids).filter(i=>!unit(i).dead))}
 function turnPage(title,trip=null){
  let number=S.day,d=ledger(),notes=S.logs.filter(l=>l.startsWith('Ngày '+number+' · ')).slice(0,6),before=S.dawn.slice();
- cavePreview=null;mode='home';placing=selected=-1;day();let results=settleJobs();
+ cavePreview=null;mode='home';placing=selected=-1;day();S.restingNow=true;for(let u of alive()){u.stamina=Math.min(100,(u.stamina??100)+35+S.base[3]*10+(hero(u.id).role===2?15:0));if(!S.shortage)heal(u.id,Math.ceil(maxhp(u.id)*(.18+(hero(u.id).role===2?.08:0))))}S.restingNow=false;let results=settleJobs();
  for(let u of S.crew)if(u.contract&&u.dead&&!busy(u.id))releaseMerc(u.id,true);
  refreshBoard(S);checkEnd();
  let dead=S.crew.filter(u=>u.dead&&!u.remembered&&[number,S.day].includes(u.fell));
@@ -834,12 +833,17 @@ function search(a,goal=-1,avoid=new Set()){
 }
 function move(a,i){
  if(i<0||i===a.i||!seen[i]||!stepOK(floor().land,a.i,i)||dist(a.i,i)>1.01)return;
+ if(a.kind===undefined){let u=unit(a.id);if(!u||(u.stamina??100)<=0)return;u.stamina=Math.max(0,(u.stamina??100)-1)}
  moves[(a.kind===undefined?'a'+a.id:'m'+a.idx)]={from:a.i,t:performance.now()};a.i=i
 }
+function restStop(i){modal('Điểm dừng chân','<div class="col"><p>Đội có thể dừng hành quân để lấy lại sức. Nghỉ ngơi tiêu hao lương thực và là cách duy nhất hồi HP.</p>'+btn('Nghỉ tại đây','restParty(true,'+i+')','main')+btn('Đi tiếp','skipRest('+i+')')+'</div>','narrow')}
+function skipRest(i){if(S.run)S.run.used[i]=1;closePanel();hud();save()}
+function campRest(){if(!S.run||S.run.arena)return;modal('Dựng trại','<div class="col"><p>Cắm trại tiêu hao 6 khẩu phần mỗi thành viên để hồi một phần HP và thể lực. Không đủ lương thì chỉ hồi thể lực.</p>'+btn('Nghỉ ngơi','restParty(false,-1)','main')+btn('Tiếp tục','closePanel()')+'</div>','narrow')}
+function restParty(atStop=false,point=-1){let r=S.run;if(!r||r.arena)return;let group=members(),cost=group.length*(atStop?3:6),fed=r.food>=cost,medic=group.some(a=>hero(a.id).role===2);if(point>=0)r.used[point]=1;if(fed)r.food-=cost;S.restingNow=true;for(let a of group){let u=unit(a.id);u.stamina=Math.min(100,(u.stamina??100)+(atStop?100:55)+perk(a.id,4)*3+(medic?10:0));if(fed)heal(a.id,Math.ceil(maxhp(a.id)*(atStop?0.45:0.25)*(medic?1.2:1)))}S.restingNow=false;r.rests=(r.rests||0)+1;say(atStop?(fed?'Đã nghỉ tại điểm dừng chân, hồi HP và thể lực.':'Thiếu lương tại điểm dừng chân: chỉ hồi thể lực.'):(fed?'Đã dựng trại, hồi một phần HP và thể lực.':'Cắm trại thiếu lương: chỉ hồi thể lực.'));closePanel();paused=false;hud();save()}
 function discover(a){
  let r=S.run,i=a.i,h=hero(a.id);if(r.used[i])return;
  let f=floor(),p=f.extras.find(v=>idx(v)===i),k=p?p[2]:[1,3,4].find(j=>idx(f.points[j])===i);
- if(!k)return;r.used[i]=1;
+ if(!k)return;if(k===11){restStop(i);return}r.used[i]=1;
  if(k===1){say('Gặp '+f.npc+' tại làng.');npc()}
  if(k===3){say('Bẫy đá trong hầm ngục!');if(Math.random()>(h.intel+h.plan)/265)take(a,58+S.level*11,'trong hầm ngục');if(!unit(a.id).dead&&!a.falling){loot(f.loot);S.gem+=7;r.gems+=7}}
  if(k===4)loot(p?p[3]:f.loot);
@@ -848,23 +852,13 @@ function discover(a){
  if(k===9&&p[3]>=5)return encounter(p[3]-5);
  if(k===9){let n=p[3]||1+((S.level+r.days)%3);if(!S.decisions.includes(n)){S.pendingIssue=n;say('Sứ giả xin trình việc sau khi về thành.')}else{r.food+=7;say('Người đi đường tặng 7 khẩu phần.')}}
  if(k===10){S.scout=Math.max(S.scout,Math.min(3,S.scout+1));say('Đài quan sát đã tăng tầm nhìn.')}
+ if(k===12){let food=14+Math.floor(S.level*1.5)+Math.floor(dice(X(i),Y(i),S.level+17)*9);r.food+=food;say(h.name+' săn được thú rừng · +'+food+' khẩu phần.')}
 }
 function step(){
  if(!S.run||paused||dialog||S.choice||S.run.alert)return;
  if(!checkDanger())advanceBattle()
 }
-function recoverColumn(group,r){
- if(!r.food)return;
- for(let a of group){
-  let i=a.id,u=unit(i),n=Math.min(maxhp(i)-u.life,(3+Math.floor(hero(i).will/35)+perk(i,4)*3)*(reign(3)?2:1));
-  if(n>0){heal(i,n);fly(a,'+'+n,'#88ffbc')}
- }
- for(let a of group.filter(b=>hero(b.id).role===2)){
-  let b=injured(a);if(!b)continue;
-  let n=Math.min(maxhp(b.id)-unit(b.id).life,Math.ceil(attack(a.id)*.6+hero(a.id).intel/10)*(reign(3)?2:1));
-  heal(b.id,n);beam(a,b,'#86ffd1');fly(b,'+'+n,'#90ffbd');say(hero(a.id).name+' trị thương cho '+hero(b.id).name+' · +'+n+' HP')
- }
-}
+function recoverColumn(group,r){}
 function injured(a){
  const ratio=b=>unit(b.id).life/maxhp(b.id);
  return members().filter(b=>b!==a&&ratio(b)<1&&dist(a.i,b.i)<7).sort((b,c)=>ratio(b)-ratio(c))[0]
@@ -890,7 +884,7 @@ function advanceBattle(){
  updateSight();
  let visible=r.mobs.filter(m=>m.hp>0&&lit.has(m.i)),fight=visible.filter(m=>S.tactic===1?!m.boss?group.some(a=>dist(a.i,m.i)<4.5):true:S.tactic===2?!m.boss:true);
  let command=a=>{let h=hero(a.id);return h.plan+h.intel+h.will*.35+h.exp*.5+h.decide*.35+h.sight*.25+unit(a.id).lv*2};
- let leader=group.reduce((a,b)=>command(a)>command(b)?a:b),front=group.find(a=>hero(a.id).role===0)||leader;
+ let rested=group.filter(a=>(unit(a.id).stamina??100)>0),eligible=rested.length?rested:group,leader=eligible.reduce((a,b)=>command(a)>command(b)?a:b),front=eligible.find(a=>hero(a.id).role===0)||leader;
  fight=fight.filter(m=>(m.boss||dist(front.i,m.i)<9||group.some(a=>dist(a.i,m.i)<4))&&search(front,m.i)>=0);
  if(r.arena)fight=visible;
  if(fight.length)r.intent=-1;
@@ -902,7 +896,7 @@ function advanceBattle(){
   else{
    let busy=new Set(group.map(a=>a.i));
    move(front,plan);
-   if(front.i!==old){r.marched=(r.marched||0)+1;if(r.marched%5===0)recoverColumn(group,r)}
+   if(front.i!==old)r.marched=(r.marched||0)+1
    r.visits[plan]=(r.visits[plan]||0)+1;
    let tail=old;busy.add(plan);
    for(let a of group.filter(a=>a!==front).sort((a,b)=>dist(a.i,old)-dist(b.i,old))){
@@ -915,16 +909,10 @@ function advanceBattle(){
  for(let a of group){
   if(a.out||unit(a.id).dead)continue;
   let i=a.id,u=unit(i),h=hero(i),role=h.role,hp=u.life/maxhp(i);
-  if(!r.arena&&hp<.34){
-   let potion=S.db.items.findIndex((it,j)=>it.type===0&&S.bag[j]>0);
-   if(potion>=0&&h.intel+h.exp>=95){S.bag[potion]--;heal(i,S.db.items[potion].value);fly(a,'+HP','#7ef4aa');say(h.name+' dùng '+S.db.items[potion].name)}
-   else if(!ruler(i)&&hp<.23&&h.will+u.loy<119){a.out=true;changes(i,-8);say(h.name+' mất ý chí và rút lui.');continue}
-  }
+  if(u.stamina<=0){if(r.tick%24===0)say(h.name+' đã kiệt sức, cần nghỉ ngơi.');continue}
+  if(!r.arena&&hp<.23&&!ruler(i)&&h.will+u.loy<119){a.out=true;changes(i,-8);say(h.name+' mất ý chí và rút lui.');continue}
   if(!fight.length)continue;
-  a.cd--;let weakest=injured(a)||a;
-  if(a.cd<=0&&role===2&&(a.heals||0)<(gift(i)?3:2)&&weakest&&unit(weakest.id).life<maxhp(weakest.id)*.85&&dist(a.i,weakest.i)<7){
-   let v=Math.round(attack(i)*1.1+h.intel/6);heal(weakest.id,v);beam(a,weakest,'#8bffd7');fly(weakest,'+'+v,'#9effbd');a.heals=(a.heals||0)+1;a.cd=4;say(h.name+' hồi máu cho '+hero(weakest.id).name);continue
-  }
+  a.cd--;
   if(role===6&&r.buff<=r.tick){r.buff=r.tick+(gift(i)?23:15);say(h.name+' tấu khúc chiến ca • +30% công');fly(a,'♪ +30%','#f5c5ff');a.cd=2}
   let score=m=>dist(a.i,m.i)+m.hp/m.max*(role===1||role===5?4:h.plan/55)-(S.tactic===1&&m.boss?7:0);
   let target=fight.filter(m=>m.hp>0).sort((b,d)=>score(b)-score(d))[0];if(!target)continue;
@@ -935,7 +923,7 @@ function advanceBattle(){
   if(a.cd>0)continue;
   a.heals=0;
   let crit=Math.random()<perk(i,2)*.07+(reign(5)?.12:0)+(h.exp+u.lv*2+h.intel)/970+(role===5?.24+(gift(i)?.2:0):0)+(artAt(i,7)?.15:0);
-  heal(i,(artAt(i,5)?8:0)+2*perk(i,3));let damage=Math.round(attack(i)*(crit?1.65:1)*(r.buff>r.tick?1.3:1)*(role===4?1.6-.6*hp:1)*(1+(S.valor+(r.boost||0))*.01));
+  u.stamina=Math.max(0,(u.stamina??100)-(perk(i,3)||artAt(i,5)?1:2));let damage=Math.round(attack(i)*(crit?1.65:1)*(r.buff>r.tick?1.3:1)*(role===4?1.6-.6*hp:1)*(1+(S.valor+(r.boost||0))*.01));
   let targets=[target,...(role===3?visible.filter(m=>m.hp>0&&m!==target&&dist(m.i,target.i)<3):[])];
   for(let m of targets){
    let v=Math.ceil(damage*(m===target?1:.45)*(reign(4)&&m.boss?1.22:1)*(S.db.monsters[m.kind].style===3?.82:1));m.hp-=v;
@@ -1005,9 +993,9 @@ function royalStory(){
  let i=S.ruler,h=hero(i),f=S.db.floors[S.level];
  return '<div class="card stack">'+profile(i)+'<strong class="gold">'+crown(i)[4]+'</strong><p>'+crown(i)[5]+'</p><small>'+(h.job?'Ta trấn giữ hậu phương.':'Có thể vào đội tại Nhân sự. Ta hy sinh thì triều đại kết thúc.')+'</small></div><div class="card stack"><h3>'+esc(f.name)+' · Dấu vết trên chiến lợi phẩm</h3><p>'+esc(f.story)+'</p>'+(!S.run?btn('Xem quái và chiến lợi phẩm','armory(8)'):'')+'</div>'
 }
-const effects=['',' · Tầm nhìn +1',' · Chí mạng +7%',' · Hút 2 HP mỗi đòn',' · Hồi thêm 3 HP khi đi'];
+const effects=['',' · Tầm nhìn +1',' · Chí mạng +7%',' · Giảm 1 thể lực mỗi đòn',' · Hồi thêm 3 thể lực khi nghỉ'];
 function itemText(o){
- return o.type<6?effectNames[o.type]+(o.type<4?' +'+o.value:''):grades[o.rank]+' · '+(o.type===6?'Vũ khí · +'+o.value+' công':'Áo giáp · Giảm '+o.value+'% sát thương từ địch')+effects[o.trait]
+ return o.type<6?effectNames[o.type]+(o.type===0?' +'+o.value+' thể lực':o.type<4?' +'+o.value:''):grades[o.rank]+' · '+(o.type===6?'Vũ khí · +'+o.value+' công':'Áo giáp · Giảm '+o.value+'% sát thương từ địch')+effects[o.trait]
 }
 const gearKey=o=>o.type===6?'blade':'armor';
 function gearLine(i,inside=false){
@@ -1481,9 +1469,9 @@ function draw(time){
    let i=at(x,y);if(!edit&&(!lit.has(i)||r?.used[i]||k===7&&!r?.traps[i]||[0,2,5,6].includes(k)))continue;
    let [u,v]=where(i,k===1?2.2:1.45);
    if(edit){
-    let [a,b]=where(i,.2),col=['#6fe8ff','#f1d36d','#ff6253','#a890ff','#ffcb50','#deb880','#fa856f','#ed9359','#78dd85','#d5a8ff','#addefa'][k];
+    let [a,b]=where(i,.2),col=['#6fe8ff','#f1d36d','#ff6253','#a890ff','#ffcb50','#deb880','#fa856f','#ed9359','#78dd85','#d5a8ff','#addefa','#e7c77b','#88d69a'][k];
     if(scale>40)label(a,b-20,poi[k],col,12);
-    else{c.fillStyle='#0a1729';c.beginPath();c.arc(a,b,k===2?10:7.5,0,tau);c.fill();c.strokeStyle=col;c.lineWidth=1.3;c.stroke();c.textAlign='center';c.textBaseline='middle';c.font='bold 11px Arial';c.fillStyle=col;c.fillText(['⚑','!','♛','◆','▤','≡','×','△','✚','?','♜'][k],a,b)}
+    else{c.fillStyle='#0a1729';c.beginPath();c.arc(a,b,k===2?10:7.5,0,tau);c.fill();c.strokeStyle=col;c.lineWidth=1.3;c.stroke();c.textAlign='center';c.textBaseline='middle';c.font='bold 11px Arial';c.fillStyle=col;c.fillText(['⚑','!','♛','◆','▤','≡','×','△','✚','?','♜','♨','♞'][k],a,b)}
     continue
    }
    marker(u,v,k===1?'!':poi[k],()=>k===1?npc():pointInfo(k),k===7?'#ff9573':'#ffdf9a')
@@ -1636,7 +1624,7 @@ window.onkeydown=e=>{
 function refresh(){save();hud();dirty=true}
 function battleHud(){
  let r=S.run;if(!r)return;dirty=true;
- if($('supplies')){$('supplies').textContent=r.arena?'Nhịp '+r.tick+' / 120':'Lương '+r.food+' · Nhịp '+r.tick;$('supplies').style.color=!r.arena&&r.food<S.team.length*3?'#ff9280':''}document.querySelectorAll('.slot .hp i').forEach((el,k)=>{let i=S.team[k];el.style.width=unit(i).life/maxhp(i)*100+'%'});
+ if($('supplies')){$('supplies').textContent=r.arena?'Nhịp '+r.tick+' / 120':'Lương '+r.food+' · Nhịp '+r.tick;$('supplies').style.color=!r.arena&&r.food<S.team.length*3?'#ff9280':''}document.querySelectorAll('.slot .hp i').forEach((el,k)=>{let i=S.team[k];el.style.width=unit(i).life/maxhp(i)*100+'%'});document.querySelectorAll('.slot .stamina i').forEach((el,k)=>{let i=S.team[k];el.style.width=(unit(i).stamina??100)+'%'});
  document.querySelector('.strategy .gold').innerHTML=ico('swords')+' '+power().toLocaleString('vi-VN');
  document.querySelector('.strategy>span').textContent=(r.arena?'Giao đấu':tactics[S.tactic])+' · '+r.kills+' đã hạ';
  document.querySelectorAll('.resources .res').forEach((el,k)=>el.lastChild.textContent=[S.gold,S.food,S.gem][k].toLocaleString('vi-VN'));
@@ -1658,13 +1646,13 @@ function hud(){
  let slots='';
  for(let k=0;k<5;k++){
   let i=team[k];if(i==null){slots+=btn(ico('plus'),'selectSlot('+k+')','slot empty',!!r,'Thêm nhân vật');continue}
-  let h=hero(i);slots+='<button class="slot '+(selected===k?'selected':'')+'" title="'+esc(h.name)+' · '+roles[h.role]+'" onclick="selectSlot('+k+')" style="background-image:url('+ASSET[3+h.face]+')"><span class="role">'+ico(rIcon[h.role])+'</span><b>'+esc(h.name)+'</b>'+hpbar(i)+'</button>'
+  let h=hero(i);slots+='<button class="slot '+(selected===k?'selected':'')+'" title="'+esc(h.name)+' · '+roles[h.role]+'" onclick="selectSlot('+k+')" style="background-image:url('+ASSET[3+h.face]+')"><span class="role">'+ico(rIcon[h.role])+'</span><b>'+esc(h.name)+'</b>'+hpbar(i)+staminaBar(i)+'</button>'
  }
- let controls=r?'<div class="wrap">'+btn(ico(paused?'play':'pause'),"pauseRun()","icon",false,paused?'Tiếp tục':'Tạm dừng')+btn('×'+speed,'cycleSpeed()')+btn('Rút lui','retreat()','danger')+'</div>':'<label>Chiến thuật<select onchange="S.tactic=+this.value;refresh()">'+opts(tactics,S.tactic)+'</select></label>';
+ let controls=r?'<div class="wrap">'+btn(ico(paused?'play':'pause'),"pauseRun()","icon",false,paused?'Tiếp tục':'Tạm dừng')+btn('×'+speed,'cycleSpeed()')+(!r.arena?btn('Cắm trại','campRest()'):'')+btn('Rút lui','retreat()','danger')+'</div>':'<label>Chiến thuật<select onchange="S.tactic=+this.value;refresh()">'+opts(tactics,S.tactic)+'</select></label>';
  let cta=S.won?'Tổng kết':S.over?'Thất bại':f.cavern?'Hầm ngục':'Chinh phạt';
  $('bottom').innerHTML='<div class="squad"><div class="spread"><h3>'+ico('people')+' Đội hình <span>'+team.length+'/5</span></h3>'+btn(ico('info')+(r?'Chi tiết':'Bố trí'),'roster()','link')+'</div><div class="slots">'+slots+'</div></div><div class="strategy"><div class="spread"><span class="muted sm">Lực chiến</span><b class="gold">'+ico('swords')+' '+power().toLocaleString('vi-VN')+'</b></div>'+(r?'<span>'+(r.arena?'Giao đấu':tactics[S.tactic])+' · '+r.kills+' đã hạ</span>':controls)+'</div><div class="action">'+(r?'<div id="supplies" class="gold">'+(r.arena?'Nhịp '+r.tick+' / 120':'Lương '+r.food)+'</div>'+controls:btn(ico('swords')+cta,'prepare()','main big')+'<div class="row cost" style="justify-content:center"><span class="muted sm">Mang theo</span>'+res('food',rations())+'<span class="muted sm">Chi</span>'+amounts(ledger(rations()).out)+'</div>')+'</div>'
 }
-function hpbar(i){return '<div class="hp"><i style="width:'+unit(i).life/maxhp(i)*100+'%"></i></div>'}
+function hpbar(i){return '<div class="hp"><i style="width:'+unit(i).life/maxhp(i)*100+'%"></i></div>'}function staminaBar(i){let v=unit(i).stamina??100;return '<div class="stamina" title="Thể lực '+v+'/100" style="height:4px;width:100%;background:#263744;border-radius:8px;overflow:hidden;margin-top:2px"><i style="display:block;height:100%;width:'+v+'%;background:'+(v<25?'#ff9984':'#7bd9f1')+'"></i></div>'}
 function pauseRun(){paused=!paused;hud()}
 function cycleSpeed(){speed=speed===4?1:speed*2;hud()}
 function retreat(){if(S.run?.arena)return modal('Rời đấu trường?','<p>Lượt đã dùng sẽ mất. Đội về thành an toàn và không nhận thưởng.</p>'+btn('Rời sàn đấu','closePanel();end(false,true)','danger'),'narrow');modal('Rút quân?','<div class="col"><p>Giữ vật phẩm đã nhặt. Đội mất một ngày và 8 điểm trung thành. Quái sẽ xuất hiện lại khi trở về tầng này.</p>'+btn('Xác nhận rút lui','closePanel();end(false,true)','danger')+'</div>','narrow')}
@@ -1683,27 +1671,27 @@ function prepare(){
  if(!S.oath)warn.push('Bạn còn một quyết định trong Hồi ký lãnh chúa ở lãnh địa.');
  if(food<0||gold<0)warn.push('Có thể thiếu tiếp tế cuối ngày. Trung thành sẽ giảm 25.');
  if(S.team.some(i=>unit(i).loy<40))warn.push('Có thành viên có thể bỏ cuộc hoặc phản bội.');
- if(S.team.some(i=>unit(i).life<maxhp(i)*.55))warn.push('Có người đang trọng thương. Hãy dùng bình máu.');
+ if(S.team.some(i=>unit(i).life<maxhp(i)*.55))warn.push('Có người đang trọng thương. Hãy nghỉ ngơi để hồi HP.');if(S.team.some(i=>(unit(i).stamina??100)<45))warn.push('Có thành viên thiếu thể lực; hãy nghỉ trước khi xuất quân.');
  if(!S.team.some(i=>hero(i).role===2))warn.push('Đội chưa có người trị liệu.');
  if(S.tactic===2&&S.pack<40*S.team.length)warn.push('Quét sạch thường phải vòng qua nhiều cầu. Nên dành ít nhất 40 khẩu phần mỗi người.');
  if(S.pack<(reign(6)?15:20)*S.team.length)warn.push('Lương dự trữ dưới 120 nhịp. Đội có thể chết đói trên đường.');
  if(S.food<rations())warn.push('Không đủ khẩu phần xuất quân. Giảm lượng mang theo hoặc mua lương khô.');
  let expected=Math.round((705+S.level*335)*(floor().cavern?.85+floor().k*.41:1));
- modal(floor().cavern?'Thám hiểm hầm ngục':'Chuẩn bị chinh phạt','<div class="col"><h3>'+esc(floor().name)+'</h3><p>'+esc(floor().story)+'</p><div class="card col"><div class="spread"><span>Lực chiến / đề xuất</span><b class="'+(power()<expected?'bad':'good')+'">'+power()+' / '+expected+'</b></div><p>'+S.team.map(i=>esc(hero(i).name)).join(' · ')+'</p><label>Chiến thuật<select onchange="S.tactic=+this.value;refresh();prepare()">'+opts(tactics,S.tactic)+'</select></label><small>'+plans[S.tactic]+'</small><label>Hướng ưu tiên<select onchange="S.route=+this.value;refresh();prepare()">'+opts(floor().cavern?caveRoutes:routes,S.route)+'</select></label><small>'+(floor().cavern?caveNotes:routeNotes)[S.route]+(S.recon?' · Trinh sát +2 tầm nhìn':'')+'</small><label>Lương mang theo · Kho còn '+S.food+'<select onchange="S.pack=+this.value;refresh();prepare()">'+Array.from(new Set([6,15,30,45,60,75,90,105,120,135,150,180,210,240,S.pack,Math.max(1,S.food)])).sort((a,b)=>a-b).map(n=>'<option value="'+n+'" '+(n===S.pack?'selected':'')+'>'+n+' khẩu phần · khoảng '+Math.floor(n/S.team.length)*(reign(6)?8:6)+' nhịp</option>').join('')+'</select></label><small>Còn lương thì đội tự hồi HP sau mỗi 5 nhịp hành quân ngoài giao tranh. Hết lương sẽ mất máu. Lương dư được hoàn trả. Địch mạnh dần sau mỗi 72 nhịp.</small><div class="spread"><span>Tổng chi cuối ngày</span><span class="row">'+amounts(d.out)+'</span></div><small>Dự kiến '+gold+' vàng, '+food+' lương, '+d.end[2]+' thạch nếu dùng hết lương mang theo. Số âm là phần thiếu.</small></div><p>'+(floor().cavern?'Thắng nhận '+floor().reward+' vàng, '+floor().crystals+' tinh thạch. Không tăng tầng.':S.quest?'Nhiệm vụ làng · Diệt '+floor().need+' lính gác.':'Tìm làng trong sương mù để nhận nhiệm vụ.')+'</p>'+warn.map(w=>'<div class="bad">'+w+'</div>').join('')+'<small>Đội sẽ tự chiến đấu. Anh hùng hy sinh sẽ mất vĩnh viễn trong chiến dịch này.</small><div class="wrap">'+btn('Hồi ký','story()')+btn('Đổi đội hình','roster()')+btn('Xuất quân','start()','main grow',S.food<rations())+'</div></div>','narrow','prep')
+ modal(floor().cavern?'Thám hiểm hầm ngục':'Chuẩn bị chinh phạt','<div class="col"><h3>'+esc(floor().name)+'</h3><p>'+esc(floor().story)+'</p><div class="card col"><div class="spread"><span>Lực chiến / đề xuất</span><b class="'+(power()<expected?'bad':'good')+'">'+power()+' / '+expected+'</b></div><p>'+S.team.map(i=>esc(hero(i).name)).join(' · ')+'</p><label>Chiến thuật<select onchange="S.tactic=+this.value;refresh();prepare()">'+opts(tactics,S.tactic)+'</select></label><small>'+plans[S.tactic]+'</small><label>Hướng ưu tiên<select onchange="S.route=+this.value;refresh();prepare()">'+opts(floor().cavern?caveRoutes:routes,S.route)+'</select></label><small>'+(floor().cavern?caveNotes:routeNotes)[S.route]+(S.recon?' · Trinh sát +2 tầm nhìn':'')+'</small><label>Lương mang theo · Kho còn '+S.food+'<select onchange="S.pack=+this.value;refresh();prepare()">'+Array.from(new Set([6,15,30,45,60,75,90,105,120,135,150,180,210,240,S.pack,Math.max(1,S.food)])).sort((a,b)=>a-b).map(n=>'<option value="'+n+'" '+(n===S.pack?'selected':'')+'>'+n+' khẩu phần · khoảng '+Math.floor(n/S.team.length)*(reign(6)?8:6)+' nhịp</option>').join('')+'</select></label><small>Di chuyển và tấn công tiêu hao thể lực. Khi cạn thể lực, nhân vật không thể tiếp tục hành động. Cắm trại hoặc nghỉ tại điểm dừng chân để hồi sức; HP chỉ hồi khi nghỉ ngơi và có đủ lương. Lương dư được hoàn trả. Địch mạnh dần sau mỗi 72 nhịp.</small><div class="spread"><span>Tổng chi cuối ngày</span><span class="row">'+amounts(d.out)+'</span></div><small>Dự kiến '+gold+' vàng, '+food+' lương, '+d.end[2]+' thạch nếu dùng hết lương mang theo. Số âm là phần thiếu.</small></div><p>'+(floor().cavern?'Thắng nhận '+floor().reward+' vàng, '+floor().crystals+' tinh thạch. Không tăng tầng.':S.quest?'Nhiệm vụ làng · Diệt '+floor().need+' lính gác.':'Tìm làng trong sương mù để nhận nhiệm vụ.')+'</p>'+warn.map(w=>'<div class="bad">'+w+'</div>').join('')+'<small>Đội sẽ tự chiến đấu. Anh hùng hy sinh sẽ mất vĩnh viễn trong chiến dịch này.</small><div class="wrap">'+btn('Hồi ký','story()')+btn('Đổi đội hình','roster()')+btn('Xuất quân','start()','main grow',S.food<rations())+'</div></div>','narrow','prep')
 }
 function npc(){
  let f=floor();
  modal(f.npc,'<div class="col"><h3>Lời nhờ cậy</h3><p>“'+esc(f.quest)+'”</p><div class="card stack"><b>Diệt '+f.need+' lính gác trong một chuyến</b><span class="gold">Thưởng '+f.reward+' vàng</span><small>Thưởng tự trao khi về sảnh. Chọn Quét sạch để ưu tiên lính gác.</small></div>'+(!S.quest&&!S.won?btn('Nhận nhiệm vụ','acceptQuest()','main'):S.won?'Đã kết thúc chiến dịch.':'<b class="good">Đã nhận nhiệm vụ</b>')+btn('Hỏi về vùng đất này','story()')+'</div>','narrow')
 }
 function acceptQuest(){S.quest=true;log('Nhận nhiệm vụ từ '+floor().npc);refresh();closePanel();toast('Đã nhận nhiệm vụ • '+floor().need+' lính gác')}
-function pointInfo(j){modal(poi[j],'<p>'+({4:'Bên trong có vật phẩm. Đội tự nhặt khi đi qua.',3:'Bẫy đá gây '+(58+S.level*11)+' sát thương. Có thể nhận 7 tinh thạch và một vật phẩm.',7:'Đã phát hiện bẫy. Đội sẽ cố tránh hoặc tháo nó.',8:'Tiếp tế lương thực khi đến gần.',9:'Một biến cố đòi hỏi bạn quyết định.',10:'Tăng tầm nhìn của đội.'})[j]+'</p>','narrow')}
+function pointInfo(j){modal(poi[j],'<p>'+({4:'Bên trong có vật phẩm. Đội tự nhặt khi đi qua.',3:'Bẫy đá gây '+(58+S.level*11)+' sát thương. Có thể nhận 7 tinh thạch và một vật phẩm.',7:'Đã phát hiện bẫy. Đội sẽ cố tránh hoặc tháo nó.',8:'Tiếp tế lương thực khi đến gần.',9:'Một biến cố đòi hỏi bạn quyết định.',10:'Tăng tầm nhìn của đội.',11:'Điểm nghỉ an toàn hơn. Nghỉ tại đây để hồi HP và thể lực nếu đủ lương.',12:'Có thú rừng để săn lấy khẩu phần. Đội tự thu thập khi đi qua.'})[j]+'</p>','narrow')}
 function inspect(m){modal(enemyName(m),'<div class="col"><h3>'+(m.boss?floor().cavern?'Trùm hầm ngục':'Boss cuối tầng':'Lính gác')+'</h3><div class="card stack"><b>Máu '+m.hp+' / '+m.max+'</b><span>Công '+m.atk+(S.run?.arena?' · Đấu tập':' · '+styles[S.db.monsters[m.kind].style]+' · '+S.db.monsters[m.kind].gold+' vàng · '+esc(itemAt(S.db.monsters[m.kind].drop).name))+'</span></div><p>'+(S.run?.arena?'Hạ tất cả đối thủ để nhận thưởng.':m.boss&&floor().cavern?'Hạ trùm để nhận thưởng Công hội. Cẩn thận đòn đánh diện rộng mỗi ba lượt.':m.boss?'Mỗi đòn thứ ba tấn công toàn bộ anh hùng ở gần. Hạ boss để mở tầng tiếp theo.':'Tấn công khi có người trong tầm. Hộ vệ có thể thu hút đòn đánh.')+'</p></div>','narrow')}
 function journal(){modal('Nhật ký hành trình','<div class="col">'+(S.guild.tales.length?btn('Xem hồi ký cuối ngày','showNight(0)'):'')+S.logs.map(l=>'<div>'+esc(l)+'</div>').join('')+'</div>','narrow')}
 
 function bag(){
- modal('Túi đồ','<div class="col"><div class="wrap">'+money()+btn('Trang bị & chế tạo','armory()','chosen',!!S.run)+'</div>'+(S.run?'<p>Trong trận, anh hùng tự dùng bình máu khi cần. Giao dịch sẽ mở lại khi về sảnh.</p>':'')+S.db.items.map((it,i)=>{
+ modal('Túi đồ','<div class="col"><div class="wrap">'+money()+btn('Trang bị & chế tạo','armory()','chosen',!!S.run)+'</div>'+(S.run?'<p>Trong chuyến đi, vật phẩm không tự hồi HP; hãy nghỉ ngơi để hồi sức. Giao dịch sẽ mở lại khi về sảnh.</p>':'')+S.db.items.map((it,i)=>{
   if(!S.bag[i])return '';
-  return '<div class="card stack"><div class="spread"><h3>'+esc(it.name)+' × '+S.bag[i]+'</h3>'+btn('Bán · '+res('coin',Math.floor(it.price/2)),'sell('+i+')','',!!S.run||!!S.over||!S.base[0])+'</div><small>'+itemText(it)+'</small>'+(!S.run&&!S.over&&it.type<4?'<div class="row">'+([0,2].includes(it.type)?'<select aria-label="Người nhận" id="recipient'+i+'">'+alive().filter(u=>!busy(u.id)).map(u=>'<option value="'+u.id+'">'+esc(hero(u.id).name)+' · '+(it.type===0?u.life+'/'+maxhp(u.id)+' HP':u.loy+' trung thành')+'</option>').join('')+'</select>':'')+btn('Sử dụng','useItem('+i+')','nobr main')+'</div>':'')+'</div>'
+  return '<div class="card stack"><div class="spread"><h3>'+esc(it.name)+' × '+S.bag[i]+'</h3>'+btn('Bán · '+res('coin',Math.floor(it.price/2)),'sell('+i+')','',!!S.run||!!S.over||!S.base[0])+'</div><small>'+itemText(it)+'</small>'+(!S.run&&!S.over&&it.type<4?'<div class="row">'+([0,2].includes(it.type)?'<select aria-label="Người nhận" id="recipient'+i+'">'+alive().filter(u=>!busy(u.id)).map(u=>'<option value="'+u.id+'">'+esc(hero(u.id).name)+' · '+(it.type===0?(u.stamina??100)+'/100 thể lực':u.loy+' trung thành')+'</option>').join('')+'</select>':'')+btn('Sử dụng','useItem('+i+')','nobr main')+'</div>':'')+'</div>'
  }).join('')+(!S.bag.some(Boolean)?'<p>Túi trống.</p>':'')+btn('Đến cửa hàng','hall(2)','',!!S.run)+'</div>','narrow','bag')
 }
 function sell(i){if(S.bag[i]&&!S.run&&S.base[0]){S.bag[i]--;S.gold+=Math.floor(S.db.items[i].price/2);refresh();bag()}}
@@ -1711,7 +1699,7 @@ function useItem(i){
  if(!S.bag[i]||S.run||!alive().length)return;
  let it=S.db.items[i],j=+($('recipient'+i)?.value||0);
  if([0,2].includes(it.type)&&(!unit(j)?.owned||unit(j).dead||busy(j)))return;
- if(it.type===0){if(unit(j).life>=maxhp(j))return toast('Người này đã đầy máu.');heal(j,it.value)}
+ if(it.type===0){if((unit(j).stamina??100)>=100)return toast('Thể lực đã đầy.');unit(j).stamina=Math.min(100,(unit(j).stamina??100)+it.value)}
  if(it.type===1)S.food+=it.value;
  if(it.type===2){if(unit(j).loy===100)return toast('Trung thành đã tối đa.');changes(j,it.value)}
  if(it.type===3)S.gem+=it.value;
@@ -1781,7 +1769,7 @@ function manage(k){
 }
 function upgrade(k){let l=S.base[k];if(l&&l<3&&pay(costs[k]*l,gems[k]*(l+1))){S.base[k]++;log(buildings[k]+' đạt cấp '+(l+1));refresh();manage(k)}}
 function help(){
- modal('Sổ tay sinh tồn','<div class="col">'+(!S.run?btn('Xem lại hướng dẫn nhanh','closePanel();go(&quot;home&quot;);guide()'):'')+'<h3>1. Dựng căn cứ</h3><p>Đại điện có 2 chỗ. Hãy xây Nhà ở trước khi tuyển thêm. Để lãnh chúa thân chinh, vào Nhân sự rồi chọn Vào đội nếu nhân vật đó có khả năng chiến đấu. Mỗi cấp nhà tăng 4 chỗ. Đọc Hồi ký để ban lệnh, rồi vào Thế giới để gặp các sứ đoàn. Nhân sự cho phép tuyển quân, xem hồ sơ và bổ nhiệm dân sự. Bấm dấu + trên ô đất để chọn công trình. Tường thành bao quanh toàn vùng và không tốn lô đất. Bấm Đại điện để tuyển quân và theo dõi ngân sách. Ưu tiên thương hội để mua lương, Công hội để mở hầm ngục và lò rèn để tăng sức mạnh.</p><h3>2. Giữ thành</h3><p>Cứ 3 ngày, kẻ địch cướp tối đa 105 vàng, 24 lương và làm giảm 8 dân tâm. Xây tường hoặc kết minh để hạn chế tổn thất. Tiền công từ 6 đến 17 vàng, khẩu phần từ 2 đến 3 mỗi người. Bảo trì 3 vàng mỗi công trình. Bấm Tổng chi để xem dự toán. Binh lính cấp 3 và tinh anh cấp 5 cần vượt thử thách trong Hồ sơ để tiến bậc. Hết dân tâm, mất toàn đội, 3 ngày thiếu tiếp tế liên tục, mọi chiến binh dưới 10 trung thành hoặc quá ngày 48 sẽ thua.</p><h3>3. Khám phá</h3><p>Bấm Chinh phạt, chọn chân dung rồi bấm vòng sáng để đổi vị trí. Tầm nhìn của đội quyết định vùng hiện trên bản đồ. Địa hình ngoài tầm nhìn biến mất. Bản đồ nhỏ lưu vệt hành quân. Đội tự tìm đường, hướng về đông bắc theo đường mòn. Mỗi 6 nhịp mỗi người ăn một khẩu phần, riêng Hải Triều là 8 nhịp. Hết đồ ăn gây mất máu, kể cả trong trận. Mỗi 72 nhịp, sát thương địch tăng 13%.</p><p>Phím cách tạm dừng. Bấm ×1 để đổi tốc độ. Mở Nhật ký để xem sự kiện. Hạ boss hoặc toàn bộ lính để thắng. Hy sinh là vĩnh viễn. Rút lui giữ chiến lợi phẩm và lương còn lại.</p><h3>4. Ấn lãnh chúa</h3><p>Hiệu ứng lãnh chúa có tác dụng cả khi ở thành. Sáu lãnh chúa chiến đấu có thể vào đội trong Nhân sự. Bốn lãnh chúa dân sự ở hậu phương. Lãnh chúa không cần chỗ ở và không lĩnh lương nhưng vẫn ăn. Mất lãnh chúa sẽ kết thúc chiến dịch.</p><h3>5. Săn quái và chế tạo</h3><p>Cứ 5 nhịp, khi đang tiến quân và còn lương, đội tự hồi máu. Người trị liệu tự chữa thêm cho đồng đội yếu nhất trong tầm. Trong giao tranh họ ưu tiên chữa khi đồng đội dưới 85% HP.</p><p>Quái rơi nguyên liệu. Tại Chế tạo, mở Sổ săn để xem nguồn, chọn hạng để rèn. Lò cấp 1 rèn F đến D, cấp 2 đến B, cấp 3 đến S. Mỗi chiến binh mang một vũ khí và một giáp, có thể tháo và đổi tự do ở thành.</p><h3>6. Đấu trường</h3><p>Mỗi ngày có 3 lượt chung cho cả ba võ đài. Thắng nhận thưởng. Thua hay rút lui đều không mất người, kể cả lãnh chúa. Hết lượt hãy sang ngày mới.</p><h3>7. Công hội và lịch trình</h3><p>Công hội giới thiệu 10 mạo hiểm giả mỗi ngày, có thể thuê một chuyến hoặc dài hạn. Tối đa 5 hợp đồng. Hãy dự trù khẩu phần và công nhật. Nhiệm vụ phụ có thể kéo dài 1–3 ngày. Người đi làm nhiệm vụ tự rời đội và không thể tham chiến cho tới khi trở về. Hầm ngục là bản đồ độc lập có rủi ro tử trận.</p><p>Nhấn Kết thúc ngày hoặc hoàn thành chuyến đi để đọc tổng kết, rồi chọn một quyết định cho ngày mới. Mở Nhật ký để xem lại. Khi nhận cảnh báo trong trận, chọn rút lui hoặc tiếp tục. Nếu trúng đòn chí tử, rút ngay giúp giữ lại 1 HP.</p><h3>8. Điều khiển</h3><p>Kéo để di chuyển, giữ Shift hoặc chuột phải và kéo để xoay, lăn chuột để thu phóng. La bàn đưa máy quay về đội. Bấm bánh răng để mở quản trị và nhập hoặc xuất JSON.</p>'+btn('Đã hiểu','closePanel()','main')+'</div>','narrow')
+ modal('Sổ tay sinh tồn','<div class="col">'+(!S.run?btn('Xem lại hướng dẫn nhanh','closePanel();go(&quot;home&quot;);guide()'):'')+'<h3>1. Dựng căn cứ</h3><p>Đại điện có 2 chỗ. Hãy xây Nhà ở trước khi tuyển thêm. Để lãnh chúa thân chinh, vào Nhân sự rồi chọn Vào đội nếu nhân vật đó có khả năng chiến đấu. Mỗi cấp nhà tăng 4 chỗ. Đọc Hồi ký để ban lệnh, rồi vào Thế giới để gặp các sứ đoàn. Nhân sự cho phép tuyển quân, xem hồ sơ và bổ nhiệm dân sự. Bấm dấu + trên ô đất để chọn công trình. Tường thành bao quanh toàn vùng và không tốn lô đất. Bấm Đại điện để tuyển quân và theo dõi ngân sách. Ưu tiên thương hội để mua lương, Công hội để mở hầm ngục và lò rèn để tăng sức mạnh.</p><h3>2. Giữ thành</h3><p>Cứ 3 ngày, kẻ địch cướp tối đa 105 vàng, 24 lương và làm giảm 8 dân tâm. Xây tường hoặc kết minh để hạn chế tổn thất. Tiền công từ 6 đến 17 vàng, khẩu phần từ 2 đến 3 mỗi người. Bảo trì 3 vàng mỗi công trình. Bấm Tổng chi để xem dự toán. Binh lính cấp 3 và tinh anh cấp 5 cần vượt thử thách trong Hồ sơ để tiến bậc. Hết dân tâm, mất toàn đội, 3 ngày thiếu tiếp tế liên tục, mọi chiến binh dưới 10 trung thành hoặc quá ngày 48 sẽ thua.</p><h3>3. Khám phá</h3><p>Bấm Chinh phạt, chọn chân dung rồi bấm vòng sáng để đổi vị trí. Tầm nhìn của đội quyết định vùng hiện trên bản đồ. Địa hình ngoài tầm nhìn biến mất. Bản đồ nhỏ lưu vệt hành quân. Đội tự tìm đường, hướng về đông bắc theo đường mòn. Mỗi 6 nhịp mỗi người ăn một khẩu phần, riêng Hải Triều là 8 nhịp. Hết đồ ăn gây mất máu, kể cả trong trận. Mỗi 72 nhịp, sát thương địch tăng 13%.</p><p>Phím cách tạm dừng. Bấm ×1 để đổi tốc độ. Mở Nhật ký để xem sự kiện. Hạ boss hoặc toàn bộ lính để thắng. Hy sinh là vĩnh viễn. Rút lui giữ chiến lợi phẩm và lương còn lại.</p><h3>4. Ấn lãnh chúa</h3><p>Hiệu ứng lãnh chúa có tác dụng cả khi ở thành. Sáu lãnh chúa chiến đấu có thể vào đội trong Nhân sự. Bốn lãnh chúa dân sự ở hậu phương. Lãnh chúa không cần chỗ ở và không lĩnh lương nhưng vẫn ăn. Mất lãnh chúa sẽ kết thúc chiến dịch.</p><h3>5. Săn quái và chế tạo</h3><p>Thể lực giảm khi di chuyển và tấn công. Khi hết thể lực, nhân vật không thể tiếp tục hành động. Nghỉ tại điểm dừng chân, cắm trại hoặc nghỉ ở lãnh địa sẽ hồi thể lực; HP chỉ hồi khi nghỉ ngơi và có đủ lương.</p><p>Quái rơi nguyên liệu. Tại Chế tạo, mở Sổ săn để xem nguồn, chọn hạng để rèn. Lò cấp 1 rèn F đến D, cấp 2 đến B, cấp 3 đến S. Mỗi chiến binh mang một vũ khí và một giáp, có thể tháo và đổi tự do ở thành.</p><h3>6. Đấu trường</h3><p>Mỗi ngày có 3 lượt chung cho cả ba võ đài. Thắng nhận thưởng. Thua hay rút lui đều không mất người, kể cả lãnh chúa. Hết lượt hãy sang ngày mới.</p><h3>7. Công hội và lịch trình</h3><p>Công hội giới thiệu tối đa 5 mạo hiểm giả mỗi ngày, có thể thuê một chuyến hoặc dài hạn. Tối đa 5 hợp đồng. Hãy dự trù khẩu phần và công nhật. Nhiệm vụ phụ có thể kéo dài 1–3 ngày. Người đi làm nhiệm vụ tự rời đội và không thể tham chiến cho tới khi trở về. Hầm ngục là bản đồ độc lập có rủi ro tử trận.</p><p>Nhấn Kết thúc ngày hoặc hoàn thành chuyến đi để đọc tổng kết, rồi chọn một quyết định cho ngày mới. Mở Nhật ký để xem lại. Khi nhận cảnh báo trong trận, chọn rút lui hoặc tiếp tục. Nếu trúng đòn chí tử, rút ngay giúp giữ lại 1 HP.</p><h3>8. Điều khiển</h3><p>Kéo để di chuyển, giữ Shift hoặc chuột phải và kéo để xoay, lăn chuột để thu phóng. La bàn đưa máy quay về đội. Bấm bánh răng để mở quản trị và nhập hoặc xuất JSON.</p>'+btn('Đã hiểu','closePanel()','main')+'</div>','narrow')
 }
 function ending(){let [title,body]=epilogue();modal(title,'<div class="col"><p>'+esc(finalMemo())+'</p><p>'+esc(body)+'</p><p>Ngày '+S.day+' · Vượt '+S.cleared+' tầng · '+S.crew.filter(u=>u.dead).length+' người hy sinh</p><p class="gold">'+S.policies.map(esc).join(' · ')+'</p>'+btn('Chơi lại','confirmReset()','main')+btn('Xem nhật ký','journal()')+btn('Dữ liệu và quản trị','settings()')+'</div>','narrow')}
 
@@ -1789,17 +1777,17 @@ function ending(){let [title,body]=epilogue();modal(title,'<div class="col"><p>'
 const population=()=>alive().filter(u=>!merc(u.id)&&!ruler(u.id)).length,capacity=()=>2+S.places.reduce((n,p)=>n+(p.k===8?4*p.lv:0),0),full=()=>population()>=capacity(),built=()=>S.places.length+Number(!!S.base[6]);
 const tenants=[
  [28,35,4,'Bếp trưởng Hòa','Đội đi xa không sợ thiếu vàng bằng thiếu gạo. Còn nấm rừng đây, tôi nấu một nồi cho quân nhé?','Nấu cơm · 15 vàng → 18 lương'],
- [40,42,2,'Y sư Mộc','Nếu họ còn đứng được, tôi sẽ băng vết thương. Hãy để những người kiệt sức ở lại thành.','Băng bó cả đội · 2 thạch → 35 HP'],
+ [40,42,2,'Y sư Mộc','Nếu họ còn đứng được, tôi sẽ giúp những người kiệt sức lấy lại thể lực.','Tiếp sức cả đội · 2 thạch → 35 thể lực'],
  [42,28,1,'Trinh sát Tín','Tôi đã đánh dấu đường qua đèo. Nếu ngài đưa tôi ít lương, tôi sẽ trinh sát tuyến trước.','Trinh sát · 6 lương → +2 tầm nhìn trận tới']
 ];
 function resident(i){
- let [x,y,r,name,line,deal]=tenants[i],done=S.visits[i]===S.day,off=[S.gold<15,S.gem<2||!S.team.some(k=>unit(k).life<maxhp(k)),S.food<6||S.recon][i];
+ let [x,y,r,name,line,deal]=tenants[i],done=S.visits[i]===S.day,off=[S.gold<15,S.gem<2||!S.team.some(k=>(unit(k).stamina??100)<100),S.food<6||S.recon][i];
  modal(name,'<div class="col"><div class="row"><div class="portrait" style="background-image:url('+ASSET[3+[72,89,26][i]]+')"></div><p>“'+line+'”</p></div><div class="wrap">'+money()+'</div><small>Mỗi ngày một lần · Ngày '+S.day+(i===1?' · Cần người bị thương trong đội hình.':'')+'</small>'+btn(done?'Hôm nay đã hỗ trợ':i===2&&S.recon?'Đã chuẩn bị trinh sát':deal,'assist('+i+')','main',done||off||!idle())+btn('Về lãnh địa','closePanel()')+'</div>','narrow')
 }
 function assist(i){
  if(!idle()||S.visits[i]===S.day)return;
  if(i===0){if(!pay(15))return;S.food+=18}
- if(i===1){if(!S.team.some(k=>unit(k).life<maxhp(k))||!pay(0,2))return;S.team.forEach(k=>heal(k,35))}
+ if(i===1){if(!S.team.some(k=>(unit(k).stamina??100)<100)||!pay(0,2))return;S.team.forEach(k=>unit(k).stamina=Math.min(100,(unit(k).stamina??100)+35))}
  if(i===2){if(S.food<6||S.recon)return;S.recon=2;S.food-=6}
  S.visits[i]=S.day;let msg=tenants[i][3]+' · '+tenants[i][5];log(msg);closePanel();refresh();toast(msg)
 }
@@ -1839,7 +1827,7 @@ const tutorial=[
  ['Hai người lính giữ thành','Bạn bắt đầu tại Đại điện. Hãy vượt {n} tầng trong 48 ngày. Mở Nhân sự để đưa lãnh chúa có khả năng chiến đấu vào đội. Thử sức ở Đấu trường trước khi chinh phạt.','book'],
  ['Xây nhà trước khi tuyển','Hai lính đã ở Đại điện. Lãnh chúa ở riêng. Bấm dấu + trên ô đất trống rồi chọn xây Nhà ở. Mỗi cấp nhà thêm 4 chỗ. Mở Nhân sự để tuyển người, xếp tối đa 5 chiến binh.','hall'],
  ['Giữ đủ lương và vàng','Bấm Tổng chi / ngày để xem lương, bảo trì và tập kích. Vào Công hội để thuê người hoặc phái đội đi 1–3 ngày. Bấm Kết thúc ngày để đọc hồi ký và ra quyết định. Thiếu tiếp tế 3 ngày liên tiếp sẽ thua.','food'],
- ['Để đội tự tìm đường','Bấm Chinh phạt ở góc dưới phải, chọn chân dung rồi chọn ô trong trại. Chọn hướng đi và mang lương trước khi xuất quân. Còn lương thì đội tự hồi máu trên đường. Trị liệu sư ưu tiên đồng đội bị thương. Hạ boss hoặc quét hết lính để qua tầng.','swords']
+ ['Để đội tự tìm đường','Bấm Chinh phạt ở góc dưới phải, chọn chân dung rồi chọn ô trong trại. Chọn hướng đi và mang lương trước khi xuất quân. Thể lực giảm khi di chuyển và tấn công; hãy nghỉ tại điểm dừng chân hoặc cắm trại. HP chỉ hồi khi nghỉ ngơi. Trị liệu sư ưu tiên đồng đội bị thương. Hạ boss hoặc quét hết lính để qua tầng.','swords']
 ];
 function guide(step=0){
  if(S.run||S.choice)return;
@@ -1868,7 +1856,7 @@ function validate(db){
    valid(Array.isArray(v.points)&&v.points.length>=7&&v.points.length<=106&&v.need<=v.points.length-6,where+'Cần 1–100 lính và đủ lính cho nhiệm vụ.');
    valid(num(v.seed,1,9999)&&v.land&&Array.isArray(v.land.t)&&v.land.t.length===area&&v.land.t.every(t=>num(t,0,6))&&Array.isArray(v.land.h)&&v.land.h.length===area&&v.land.h.every(h=>num(h,0,16)),where+'Cần dữ liệu độ cao 80 × 80 của bản sinh tồn.');
    v.points.forEach((p,i)=>valid(Array.isArray(p)&&p.length===(i>=6?3:2)&&num(p[0],i?0:1,i?79:78)&&num(p[1],i?0:1,i?79:78)&&(i<6||num(p[2],0,db.monsters.length-1))&&(i===5||walk(v.land,idx(p))),where+'Vị trí '+(i+1)+' nằm trên địa hình không hợp lệ.'));
-   valid(Array.isArray(v.extras)&&v.extras.length<=300&&v.extras.every(p=>Array.isArray(p)&&p.length===4&&num(p[0],0,79)&&num(p[1],0,79)&&[4,7,8,9,10].includes(p[2])&&num(p[3],0,p[2]===4?db.items.length-1:p[2]===9?4+incidents.length:0)&&walk(v.land,idx(p))),where+'Đặt vật phẩm và sự kiện trên ô đi được.');
+   valid(Array.isArray(v.extras)&&v.extras.length<=300&&v.extras.every(p=>Array.isArray(p)&&p.length===4&&num(p[0],0,79)&&num(p[1],0,79)&&[4,7,8,9,10,11,12].includes(p[2])&&num(p[3],0,p[2]===4?db.items.length-1:p[2]===9?4+incidents.length:0)&&walk(v.land,idx(p))),where+'Đặt vật phẩm và sự kiện trên ô đi được.');
    valid(offsets.every(([x,y])=>stepOK(v.land,idx(v.points[0]),at(v.points[0][0]+x,v.points[0][1]+y))),where+'Cần 5 ô trống quanh trại xuất phát.');
    valid(connected(v),where+'Có mục tiêu bị cô lập. Hãy vẽ đường hoặc cầu.');
   }
@@ -1883,8 +1871,10 @@ function validate(db){
 }
 function validateSave(s){
  let db=validate(s.db),id=i=>num(i,0,db.heroes.length-1);
+ for(let u of s.crew||[])u.stamina=num(u.stamina,0,100)?u.stamina:100;
+ if(!s.expeditionRev){const legacySeeds=[4,6,8,13,24,19,28,31,39,45];if(db.floors.length===10&&db.floors.every((f,i)=>f.name===sample.floors[i]?.name&&f.seed===legacySeeds[i]&&f.points.length<30&&!f.extras.some(p=>p[2]===11||p[2]===12)))db.floors.forEach((f,i)=>generate(f,f.seed||legacySeeds[i],i));s.expeditionRev=2}
  valid(s.run===null&&num(s.level,0,db.floors.length-1)&&num(s.tactic,0,3)&&['day','gold','gem','food','shortage','cleared'].every(k=>num(s[k]))&&typeof s.over==='string'&&typeof s.won==='boolean'&&typeof s.quest==='boolean');
- valid(Array.isArray(s.crew)&&s.crew.length===db.heroes.length&&s.crew.every((u,i)=>u.id===i&&typeof u.work==="boolean"&&num(u.tier,db.heroes[i].tier,db.heroes[i].job?3:2)&&u.lv>=1&&u.lv<=[3,5,Infinity,1][u.tier]&&['owned','dead'].every(k=>typeof u[k]==='boolean')&&['life','lv','wp','xp','loy'].every(k=>num(u[k]))&&u.loy<=100&&u.xp<100));
+ valid(Array.isArray(s.crew)&&s.crew.length===db.heroes.length&&s.crew.every((u,i)=>u.id===i&&typeof u.work==="boolean"&&num(u.tier,db.heroes[i].tier,db.heroes[i].job?3:2)&&u.lv>=1&&u.lv<=[3,5,Infinity,1][u.tier]&&['owned','dead'].every(k=>typeof u[k]==='boolean')&&['life','lv','wp','xp','loy'].every(k=>num(u[k]))&&num(u.stamina,0,100)&&u.loy<=100&&u.xp<100));
  valid(num(s.arenaUsed,0,3)&&num(s.arenaWins)&&(s.ruler===-1||id(s.ruler)&&db.heroes[s.ruler].lord&&s.crew[s.ruler].owned&&(!s.crew[s.ruler].dead||s.over)));
  valid(s.crew.every((u,i)=>(!db.heroes[i].lord||u.owned===(i===s.ruler)&&!u.work)&&['blade','armor'].every((v,j)=>u[v]===-1||num(u[v])&&db.items[u[v]]?.type===6+j)));
  valid(Array.isArray(s.team)&&s.team.length<=5&&new Set(s.team).size===s.team.length&&s.team.every(i=>id(i)&&!db.heroes[i].job&&s.crew[i].owned&&!s.crew[i].dead));
@@ -2025,9 +2015,9 @@ function offerFive(){
  }catch(e){toast(e.message)}
 }
 function validateGuild(s){
- let g=s.guild,isMerc=i=>num(i)&&!!s.db.heroes[i]?.metal;
+ let g=s.guild,isMerc=i=>num(i)&&!!s.db.heroes[i]?.metal;if(Array.isArray(g?.board)&&g.board.length>5)g.board=g.board.slice(0,5);
  valid(g&&!s.night&&num(g.seed,0,4294967295)&&num(g.used,0,3)&&num(g.completed)&&Array.isArray(g.clears)&&g.clears.length===3&&g.clears.every(i=>num(i))&&Array.isArray(s.dawn)&&s.dawn.length===4&&s.dawn.every(i=>num(i)));
- valid(Array.isArray(g.board)&&g.board.length<=10&&g.board.every(isMerc)&&new Set(g.board).size===g.board.length);
+ if(Array.isArray(g.board)&&g.board.length>5)g.board=g.board.slice(0,5);valid(Array.isArray(g.board)&&g.board.length<=5&&g.board.every(isMerc)&&new Set(g.board).size===g.board.length);
  valid(Array.isArray(g.tales)&&g.tales.length<=48&&g.tales.every(e=>num(e.number)&&[e.before,e.after,e.out,e.lost].every(a=>Array.isArray(a)&&a.every(v=>num(v)))&&[e.dead,e.results,e.notes].every(Array.isArray)&&(!e.trip||[e.trip.kills,e.trip.gold,e.trip.food,e.trip.gem].every(v=>num(v)))));
  valid(Array.isArray(g.jobs)&&g.jobs.length<=9);let away=new Set();
  for(let j of g.jobs){
@@ -2041,7 +2031,7 @@ function validateGuild(s){
 }
 
 let brush=1,brushRadius=1,paintHeight=2,variant=0,undos=[];
-const toolsList=['Biển','Đất liền','Rừng','Núi','Sông','Cầu','Đường','Nâng đất','Hạ đất','Trại xuất phát','Làng NPC','Boss','Hầm ngục','Rương đồ','Lính gác','Bẫy chông','Kho tiếp tế','Sự kiện','Tháp canh','Xóa vật thể'];
+const toolsList=['Biển','Đất liền','Rừng','Núi','Sông','Cầu','Đường','Nâng đất','Hạ đất','Trại xuất phát','Làng NPC','Boss','Hầm ngục','Rương đồ','Lính gác','Bẫy chông','Kho tiếp tế','Sự kiện','Tháp canh','Điểm nghỉ','Thú rừng','Xóa vật thể'];
 function mapEditor(){
  return '<div class="card col"><h3>Địa hình 3D · 80 × 80</h3><p>'+current().points.slice(6).length+' lính · '+current().extras.length+' vật thể bổ sung · Mã địa hình '+current().seed+'</p>'+btn(ico('mount')+' Vẽ bản đồ 3D','paintOpen()','main')+'<small>Tô địa hình, thay đổi độ cao và đặt đối tượng trực tiếp lên bản đồ. Kiểm tra đường đi trước khi áp dụng.</small></div>'
 }
@@ -2078,7 +2068,7 @@ function paintCell(i){
   }
   return
  }
- if(brush===19){
+ if(brush===21){
   f.extras=f.extras.filter(p=>idx(p)!==i);
   f.points=f.points.filter((p,k)=>k<6||idx(p)!==i);return
  }
@@ -2124,7 +2114,7 @@ function stateText(i){
 }
 function profile(i){
  let h=hero(i),u=unit(i);
- return '<div class="row"><div class="portrait" style="background-image:url('+ASSET[3+h.face]+')"><b class="grade g'+grade(i)+'">'+grade(i)+'</b></div><div class="grow stack"><h3>'+esc(h.name)+'</h3><small>'+houses[h.faction]+' · '+(h.job?jobs[h.job]:tiers[u.tier]+' '+u.lv+'/'+(limit(i)===Infinity?'∞':limit(i)))+'</small><span class="gold sm">'+(h.job?'Tay nghề '+h.skill:arms[h.weapon]+' · '+roles[h.role]+' · '+attack(i)+' công')+'</span>'+hpbar(i)+'<small>'+u.life+'/'+maxhp(i)+' HP · Trung thành '+u.loy+'</small></div></div>'
+ return '<div class="row"><div class="portrait" style="background-image:url('+ASSET[3+h.face]+')"><b class="grade g'+grade(i)+'">'+grade(i)+'</b></div><div class="grow stack"><h3>'+esc(h.name)+'</h3><small>'+houses[h.faction]+' · '+(h.job?jobs[h.job]:tiers[u.tier]+' '+u.lv+'/'+(limit(i)===Infinity?'∞':limit(i)))+'</small><span class="gold sm">'+(h.job?'Tay nghề '+h.skill:arms[h.weapon]+' · '+roles[h.role]+' · '+attack(i)+' công')+'</span>'+hpbar(i)+staminaBar(i)+'<small>'+u.life+'/'+maxhp(i)+' HP · Trung thành '+u.loy+'</small></div></div>'
 }
 const idle=()=>!S.run&&!S.over&&!S.won;
 function actions(i){
