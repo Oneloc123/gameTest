@@ -346,7 +346,7 @@ function generate(f,seed,floorIndex=sample.floors.indexOf(f)){
  const occupied=new Set([...f.points,...f.extras].map(p=>at(p[0],p[1])));
  const candidates=[...routeset].filter(i=>walk(g,i)&&!occupied.has(i)).sort((a,b)=>dice(X(a),Y(a),seed+91)-dice(X(b),Y(b),seed+91));
  for(let i of candidates){if(f.points.length-6>=targetGuardCount)break;if(f.points.some(p=>dist(idx(p),i)<2.1)||f.extras.some(p=>dist(idx(p),i)<1.4))continue;f.points.push([X(i),Y(i),baseKinds[(f.points.length-6)%baseKinds.length]]);occupied.add(i)}
- const bridgeY=stretch([40,mid+dy])[1];for(let i of routeset)if(g.t[i]===5&&Math.abs(Y(i)-bridgeY)<=1){f.points[5]=[X(i),Y(i)];break}
+ const bridgeY=stretch([40,mid+dy])[1];for(let i of routeset)if(g.t[i]===5&&Math.abs(Y(i)-bridgeY)<=1&&!f.points.some((p,j)=>j!==5&&idx(p)===i)&&!f.extras.some(p=>idx(p)===i)){f.points[5]=[X(i),Y(i)];break}
  f.land=g;f.seed=seed;return f
 }
 sample.floors.forEach((f,i)=>generate(f,[4,6,8,13,24,19,28,31,39,45][i],i));
